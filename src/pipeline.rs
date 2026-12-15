@@ -1,0 +1,402 @@
+//! Rayon-parallel scene-referred RAW-to-final-edit processing pipeline:
+//! Linear EV + Bradford CAT -> Gamut Compression -> Linear Halation/Bloom ->
+//! AgX View Transform -> OKLab/OKLCh Perceptual Grading -> Optical Finish.
+
+use crate::analyzer::{analyze_scene, SceneAnalysis};
+use crate::color_science::{
+    agx_tonemap, artist_hue_to_oklch, build_bradford_wb_matrix, build_calibration_matrix,
+    build_curve_lut, eval_lut, gamut_compress_linear, linear_srgb_to_oklab, mat3_mul, mat3_mul_vec,
+    oklab_to_linear_srgb, oklab_to_oklch, oklch_hue_weight, oklch_to_oklab,
+};
+use crate::config::{HSLBand, LookProfile};
+use crate::image_buf::{
+    gaussian_blur_plane, linear_to_srgb_scalar, srgb_to_linear_scalar, RgbBuffer,
+};
+use rand::rngs::StdRng;
+use rand::SeedableRng;
+use rand_distr::{Distribution, StandardNormal};
+use rayon::prelude::*;
+
+pub struct PipelineResult {
+    pub srgb: RgbBuffer,
+    pub analysis: SceneAnalysis,
+}
+
+pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> PipelineResult {
+    let analysis = analyze_scene(linear, &look.auto_exposure, &look.white_balance);
+    let w = linear.width;
+    let h = linear.height;
+
+    // ========================================================================
+    // Stage 1: Linear Exposure + Bradford Chromatic Adaptation + Gamut Compress
+    // ========================================================================
+    let ev_mult = 2.0f32.powf(analysis.recommended_ev);
+    let wb_mat = build_bradford_wb_matrix(
+        analysis.wb_gains,
+        look.white_balance.temp_shift,
+        look.white_balance.tint_shift,
+    );
+    let cal_mat = build_calibration_matrix(
+        look.calibration.red_hue,
+        look.calibration.red_sat,
+        look.calibration.green_hue,
+        look.calibration.green_sat,
+        look.calibration.blue_hue,
+        look.calibration.blue_sat,
+    );
+    let combined_mat = mat3_mul(&cal_mat, &wb_mat);
+
+    let mut work = linear.clone();
+    work.data.par_chunks_exact_mut(3).for_each(|px| {
+        let scaled = [px[0] * ev_mult, px[1] * ev_mult, px[2] * ev_mult];
+        let adapted = mat3_mul_vec(&combined_mat, scaled);
+        let safe = gamut_compress_linear(adapted);
+        px[0] = safe[0];
+        px[1] = safe[1];
+        px[2] = safe[2];
+    });
+
+    // ========================================================================
+    // Stage 2: Linear-Space Halation & Specular Bloom (before tone mapping!)
+    // ========================================================================
+    let hal_s = look.optics.halation_strength;
+    let bloom_s = look.optics.bloom_strength;
+    if hal_s > 0.001 || bloom_s > 0.001 {
+        let scale = (w.max(h) as f32) / 2048.0;
+        let thresh = look.optics.halation_threshold;
+        let n = work.num_pixels();
+        let mut hl_r = vec![0.0f32; n];
+        let mut hl_g = vec![0.0f32; n];
+        let mut hl_b = vec![0.0f32; n];
+
+        hl_r.par_iter_mut()
+            .zip(hl_g.par_iter_mut())
+            .zip(hl_b.par_iter_mut())
+            .zip(work.data.par_chunks_exact(3))
+            .for_each(|(((hr, hg), hb), px)| {
+                let luma = 0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2];
+                let excess = (luma - thresh).max(0.0);
+                if excess > 0.0 {
+                    let k = excess / (luma + 1e-5);
+                    *hr = px[0] * k;
+                    *hg = px[1] * k;
+                    *hb = px[2] * k;
+                }
+            });
+
+        if hal_s > 0.001 {
+            let sigma = (look.optics.halation_radius * scale).max(1.0);
+            let br = gaussian_blur_plane(&hl_r, w, h, sigma);
+            let bg = gaussian_blur_plane(&hl_g, w, h, (sigma * 0.65).max(0.8));
+            let bb = gaussian_blur_plane(&hl_b, w, h, (sigma * 0.35).max(0.5));
+            let factor = hal_s * 0.80;
+            work.data
+                .par_chunks_exact_mut(3)
+                .enumerate()
+                .for_each(|(i, px)| {
+                    px[0] += br[i] * factor;
+                    px[1] += bg[i] * (0.30 * factor);
+                    px[2] += bb[i] * (0.06 * factor);
+                });
+        }
+
+        if bloom_s > 0.001 {
+            let sigma_b = (look.optics.bloom_radius * scale).max(2.0);
+            let br = gaussian_blur_plane(&hl_r, w, h, sigma_b);
+            let bg = gaussian_blur_plane(&hl_g, w, h, sigma_b);
+            let bb = gaussian_blur_plane(&hl_b, w, h, sigma_b);
+            let factor = bloom_s * 0.50;
+            work.data
+                .par_chunks_exact_mut(3)
+                .enumerate()
+                .for_each(|(i, px)| {
+                    px[0] += br[i] * factor;
+                    px[1] += bg[i] * factor;
+                    px[2] += bb[i] * factor;
+                });
+        }
+    }
+
+    // ========================================================================
+    // Stage 3: Linear Shadow Shaping + Troy Sobotka's AgX View Transform
+    // ========================================================================
+    let sh_lift = look.tone.shadow_lift;
+    if sh_lift.abs() > 1e-4 {
+        work.data.par_chunks_exact_mut(3).for_each(|px| {
+            let luma = (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]).max(1e-6);
+            let sw = (-luma / 0.14).exp();
+            let gain = 2.0f32.powf(sh_lift * 1.4 * sw);
+            px[0] *= gain;
+            px[1] *= gain;
+            px[2] *= gain;
+        });
+    }
+
+    let dr_adapt = ((6.2 - analysis.dynamic_range_stops) * 0.018).clamp(-0.05, 0.07);
+    let eff_contrast = (look.tone.contrast + dr_adapt).max(0.78);
+    let hl_roll = look.tone.highlight_rolloff;
+    let bp = look.tone.black_point;
+
+    let mut srgb = RgbBuffer::new(w, h);
+    srgb.data
+        .par_chunks_exact_mut(3)
+        .zip(work.data.par_chunks_exact(3))
+        .for_each(|(dst, src)| {
+            // AgX maps linear scene-referred RGB -> display sRGB with natural highlight rolloff
+            let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.84);
+            if bp > 0.0 {
+                let denom = (1.0 - bp).max(1e-3);
+                mapped[0] = ((mapped[0] - bp) / denom).clamp(0.0, 1.0);
+                mapped[1] = ((mapped[1] - bp) / denom).clamp(0.0, 1.0);
+                mapped[2] = ((mapped[2] - bp) / denom).clamp(0.0, 1.0);
+            }
+            dst[0] = mapped[0];
+            dst[1] = mapped[1];
+            dst[2] = mapped[2];
+        });
+
+    // ========================================================================
+    // Stage 4: Custom Per-Channel & Master Tone Curves (Lightroom PV2012-style)
+    //          + Luminance-Only Micro-Contrast
+    // ========================================================================
+    let lut_r = build_curve_lut(&look.curves.red);
+    let lut_g = build_curve_lut(&look.curves.green);
+    let lut_b = build_curve_lut(&look.curves.blue);
+    let lut_m = build_curve_lut(&look.curves.master);
+    if lut_r.is_some() || lut_g.is_some() || lut_b.is_some() || lut_m.is_some() {
+        srgb.data.par_chunks_exact_mut(3).for_each(|px| {
+            if let Some(ref lr) = lut_r {
+                px[0] = eval_lut(lr, px[0]);
+            }
+            if let Some(ref lg) = lut_g {
+                px[1] = eval_lut(lg, px[1]);
+            }
+            if let Some(ref lb) = lut_b {
+                px[2] = eval_lut(lb, px[2]);
+            }
+            if let Some(ref lm) = lut_m {
+                px[0] = eval_lut(lm, px[0]);
+                px[1] = eval_lut(lm, px[1]);
+                px[2] = eval_lut(lm, px[2]);
+            }
+        });
+    }
+
+    if look.tone.micro_contrast.abs() > 1e-4 {
+        let sigma = ((w.max(h) as f32) / 140.0).max(4.0);
+        let luma = srgb.luminance();
+        let blurred = gaussian_blur_plane(&luma, w, h, sigma);
+        let mc = look.tone.micro_contrast * 1.05;
+        srgb.data
+            .par_chunks_exact_mut(3)
+            .enumerate()
+            .for_each(|(i, px)| {
+                let y = luma[i];
+                let detail = y - blurred[i];
+                let mid_mask = (4.0 * y * (1.0 - y)).clamp(0.0, 1.0);
+                let y_adj = (y + detail * mc * mid_mask).clamp(0.0, 1.0);
+                let sc = (y_adj / y.max(1e-4)).clamp(0.55, 1.75);
+                px[0] = (px[0] * sc).clamp(0.0, 1.0);
+                px[1] = (px[1] * sc).clamp(0.0, 1.0);
+                px[2] = (px[2] * sc).clamp(0.0, 1.0);
+            });
+    }
+
+    // ========================================================================
+    // Stage 5: OKLab / OKLCh Perceptual Grading
+    // (6-Axis Color Mixer + Skin Shield + Subtractive Density + 3-Way Split Tone)
+    // ========================================================================
+    // Perceptual OKLCh centers for standard artist bands
+    let hsl_centers: [(&str, f32); 6] = [
+        ("red", 29.0),
+        ("orange", 55.0),
+        ("yellow", 105.0),
+        ("green", 142.0),
+        ("cyan", 195.0),
+        ("blue", 264.0),
+    ];
+    let active_bands: Vec<(f32, HSLBand)> = hsl_centers
+        .iter()
+        .filter_map(|&(name, center)| {
+            look.color.hsl.get(name).and_then(|b| {
+                if b.hue_shift != 0.0 || b.sat_scale != 1.0 || b.lum_shift != 0.0 {
+                    Some((center, b.clone()))
+                } else {
+                    None
+                }
+            })
+        })
+        .collect();
+
+    let st = &look.split_tone;
+    let st_piv = (0.52 + st.balance * 0.35).clamp(0.28, 0.76);
+    let sh_rad = artist_hue_to_oklch(st.shadow_hue).to_radians();
+    let mid_rad = artist_hue_to_oklch(st.midtone_hue).to_radians();
+    let hl_rad = artist_hue_to_oklch(st.highlight_hue).to_radians();
+
+    srgb.data.par_chunks_exact_mut(3).for_each(|px| {
+        let lin = [
+            srgb_to_linear_scalar(px[0]),
+            srgb_to_linear_scalar(px[1]),
+            srgb_to_linear_scalar(px[2]),
+        ];
+        let lab = linear_srgb_to_oklab(lin);
+        let [mut l, mut c, mut hh] = oklab_to_oklch(lab);
+
+        // Perceptual skin-tone shield (OKLCh warm skin hue ~44° +/- 24°, moderate chroma)
+        let skin_w = oklch_hue_weight(hh, 44.0, 24.0)
+            * (c / 0.04).clamp(0.0, 1.0)
+            * ((0.18 - c) / 0.12).clamp(0.0, 1.0)
+            * (l / 0.25).clamp(0.0, 1.0);
+        let skin_shield = 1.0 - look.color.skin_protect * skin_w;
+
+        // 1. 6-Axis Perceptual OKLCh Color Mixer
+        let mut h_delta = 0.0f32;
+        let mut c_mult = 1.0f32;
+        let mut l_delta = 0.0f32;
+        for (center, band) in &active_bands {
+            let wt = oklch_hue_weight(hh, *center, 44.0);
+            if wt > 0.0 {
+                h_delta += wt * band.hue_shift;
+                c_mult *= 1.0 + wt * (band.sat_scale - 1.0);
+                l_delta += wt * band.lum_shift;
+            }
+        }
+        hh = (hh + h_delta).rem_euclid(360.0);
+
+        // 2. Global Saturation + Perceptual Vibrance
+        let vib = 1.0 + look.color.vibrance * (1.0 - (c / 0.22).clamp(0.0, 1.0)) * skin_shield;
+        c = (c * c_mult * look.color.saturation * vib).clamp(0.0, 0.37);
+
+        // 3. Subtractive Film Color Density (rich chroma deepens perceptual lightness L)
+        if look.color.color_density > 0.0 {
+            l *= 1.0 - look.color.color_density * 0.45 * c.powf(1.3);
+        }
+        // Band lightness shift weighted by chroma so neutrals stay untouched
+        l = (l + l_delta * 0.32 * (c / 0.08).clamp(0.0, 1.0)).clamp(0.0, 1.0);
+
+        let mut graded_lab = oklch_to_oklab([l, c, hh]);
+
+        // 4. 3-Way Perceptual Split Toning in OKLab (a, b) — zero luminance distortion!
+        let sh_w = ((st_piv - l) / st_piv.max(1e-3)).clamp(0.0, 1.0).powf(1.5);
+        let hl_w = ((l - st_piv) / (1.0 - st_piv).max(1e-3))
+            .clamp(0.0, 1.0)
+            .powf(1.5);
+        let mid_w = (1.0 - sh_w - hl_w).clamp(0.0, 1.0);
+        // Smooth taper at pure black/white
+        let end_taper = (4.0 * l * (1.0 - l) + 0.12).clamp(0.0, 1.0);
+
+        let mut da = 0.0f32;
+        let mut db = 0.0f32;
+        if st.shadow_sat > 1e-4 {
+            let amp = sh_w * skin_shield * st.shadow_sat * 0.14;
+            da += sh_rad.cos() * amp;
+            db += sh_rad.sin() * amp;
+        }
+        if st.midtone_sat > 1e-4 {
+            let amp = mid_w * skin_shield * st.midtone_sat * 0.11;
+            da += mid_rad.cos() * amp;
+            db += mid_rad.sin() * amp;
+        }
+        if st.highlight_sat > 1e-4 {
+            let amp = hl_w * st.highlight_sat * 0.12;
+            da += hl_rad.cos() * amp;
+            db += hl_rad.sin() * amp;
+        }
+        graded_lab[1] += da * end_taper;
+        graded_lab[2] += db * end_taper;
+
+        let out_lin = oklab_to_linear_srgb(graded_lab);
+        px[0] = linear_to_srgb_scalar(out_lin[0]);
+        px[1] = linear_to_srgb_scalar(out_lin[1]);
+        px[2] = linear_to_srgb_scalar(out_lin[2]);
+    });
+
+    // ========================================================================
+    // Stage 6: Matte Toe Lift + Optical Vignette + Organic Film Grain + Sharpen
+    // ========================================================================
+    let matte = look.tone.matte_lift;
+    if matte > 0.0 {
+        srgb.data.par_iter_mut().for_each(|v| {
+            *v = (matte + *v * (1.0 - matte)).clamp(0.0, 1.0);
+        });
+    }
+
+    let vig_s = look.optics.vignette_strength;
+    if vig_s > 1e-4 {
+        let inv_w = 2.0 / (w.max(2) - 1) as f32;
+        let inv_h = 2.0 / (h.max(2) - 1) as f32;
+        srgb.data
+            .par_chunks_exact_mut(w * 3)
+            .enumerate()
+            .for_each(|(y, row)| {
+                let ny = y as f32 * inv_h - 1.0;
+                for x in 0..w {
+                    let nx = x as f32 * inv_w - 1.0;
+                    let r2 = ((nx * nx + ny * ny) * 0.5).clamp(0.0, 1.5);
+                    let vig = 1.0 - vig_s * r2.powf(1.35);
+                    let idx = x * 3;
+                    row[idx] = (row[idx] * vig).clamp(0.0, 1.0);
+                    row[idx + 1] = (row[idx + 1] * vig).clamp(0.0, 1.0);
+                    row[idx + 2] = (row[idx + 2] * vig).clamp(0.0, 1.0);
+                }
+            });
+    }
+
+    let grain_amt = look.optics.grain_amount;
+    if grain_amt > 1e-4 {
+        let g_size = look.optics.grain_size.max(1.0);
+        let gh = ((h as f32 / g_size).round() as usize).max(16);
+        let gw = ((w as f32 / g_size).round() as usize).max(16);
+
+        let mut rng = StdRng::seed_from_u64(seed);
+        let mut grid = vec![0.0f32; gw * gh * 3];
+        for px in grid.chunks_exact_mut(3) {
+            let mono: f32 = StandardNormal.sample(&mut rng);
+            let cr: f32 = StandardNormal.sample(&mut rng);
+            let cg: f32 = StandardNormal.sample(&mut rng);
+            let cb: f32 = StandardNormal.sample(&mut rng);
+            px[0] = mono + 0.20 * cr;
+            px[1] = mono + 0.20 * cg;
+            px[2] = mono + 0.20 * cb;
+        }
+
+        let scale_y = (gh - 1) as f32 / (h.max(2) - 1) as f32;
+        let scale_x = (gw - 1) as f32 / (w.max(2) - 1) as f32;
+        srgb.data
+            .par_chunks_exact_mut(w * 3)
+            .enumerate()
+            .for_each(|(y, row)| {
+                let gy = ((y as f32 * scale_y).round() as usize).min(gh - 1);
+                for x in 0..w {
+                    let gx = ((x as f32 * scale_x).round() as usize).min(gw - 1);
+                    let gidx = (gy * gw + gx) * 3;
+                    let idx = x * 3;
+                    let luma = 0.2126 * row[idx] + 0.7152 * row[idx + 1] + 0.0722 * row[idx + 2];
+                    let mask = (4.0 * luma * (1.0 - luma)).clamp(0.12, 1.0) * grain_amt;
+                    row[idx] = (row[idx] + grid[gidx] * mask).clamp(0.0, 1.0);
+                    row[idx + 1] = (row[idx + 1] + grid[gidx + 1] * mask).clamp(0.0, 1.0);
+                    row[idx + 2] = (row[idx + 2] + grid[gidx + 2] * mask).clamp(0.0, 1.0);
+                }
+            });
+    }
+
+    if look.optics.output_sharpen > 1e-4 {
+        let luma = srgb.luminance();
+        let blur = gaussian_blur_plane(&luma, w, h, 0.9);
+        let amt = look.optics.output_sharpen * 1.3;
+        srgb.data
+            .par_chunks_exact_mut(3)
+            .enumerate()
+            .for_each(|(i, px)| {
+                let y = luma[i];
+                let y_sharp = (y + (y - blur[i]) * amt).clamp(0.0, 1.0);
+                let ratio = (y_sharp / y.max(1e-4)).clamp(0.7, 1.4);
+                px[0] = (px[0] * ratio).clamp(0.0, 1.0);
+                px[1] = (px[1] * ratio).clamp(0.0, 1.0);
+                px[2] = (px[2] * ratio).clamp(0.0, 1.0);
+            });
+    }
+
+    PipelineResult { srgb, analysis }
+}

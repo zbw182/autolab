@@ -1,0 +1,128 @@
+name: balmy
+description: Imported from Lightroom XMP preset (Balmy I.xmp).
+auto_exposure:
+  enabled: true
+  target_key: 0.165
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 2.5
+  max_ev_cut: -2.0
+  highlight_protect: 0.9
+  ev_bias: 0.0
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.0
+  tint_shift: 0.0
+calibration:
+  red_hue: 45.0
+  red_sat: -10.0
+  green_hue: 100.0
+  green_sat: -5.0
+  blue_hue: -5.0
+  blue_sat: -10.0
+tone:
+  contrast: 1.0
+  shadow_lift: 0.126
+  highlight_rolloff: 0.49400002
+  black_point: 0.0078000003
+  matte_lift: 0.0
+  micro_contrast: -0.060000002
+curves:
+  master:
+  - - 0.0
+    - 13.0
+  - - 41.0
+    - 50.0
+  - - 135.0
+    - 136.0
+  - - 217.0
+    - 213.0
+  - - 255.0
+    - 255.0
+  red:
+  - - 0.0
+    - 0.0
+  - - 22.0
+    - 5.0
+  - - 66.0
+    - 42.0
+  - - 116.0
+    - 128.0
+  - - 181.0
+    - 201.0
+  - - 255.0
+    - 255.0
+  green:
+  - - 0.0
+    - 0.0
+  - - 22.0
+    - 6.0
+  - - 65.0
+    - 43.0
+  - - 116.0
+    - 128.0
+  - - 181.0
+    - 199.0
+  - - 255.0
+    - 255.0
+  blue:
+  - - 0.0
+    - 0.0
+  - - 22.0
+    - 6.0
+  - - 66.0
+    - 43.0
+  - - 118.0
+    - 127.0
+  - - 181.0
+    - 199.0
+  - - 255.0
+    - 255.0
+split_tone:
+  shadow_hue: 24.0
+  shadow_sat: 0.24
+  midtone_hue: 136.0
+  midtone_sat: 0.02
+  highlight_hue: 203.0
+  highlight_sat: 0.08
+  balance: 0.5
+color:
+  saturation: 1.0
+  vibrance: 0.040000003
+  color_density: 0.18
+  skin_protect: 0.72
+  hsl:
+    blue:
+      hue_shift: -2.8
+      sat_scale: 0.76
+      lum_shift: -0.079
+    cyan:
+      hue_shift: -4.2
+      sat_scale: 1.12
+      lum_shift: 0.033
+    green:
+      hue_shift: -4.2
+      sat_scale: 1.09
+      lum_shift: 0.205
+    orange:
+      hue_shift: 2.5
+      sat_scale: 0.79
+      lum_shift: -0.026
+    red:
+      hue_shift: 2.1
+      sat_scale: 0.74
+      lum_shift: -0.031
+    yellow:
+      hue_shift: -10.8
+      sat_scale: 0.75
+      lum_shift: -0.018
+optics:
+  halation_strength: 0.120000005
+  halation_threshold: 0.78
+  halation_radius: 14.0
+  bloom_strength: 0.099999994
+  bloom_radius: 28.0
+  grain_amount: 0.01925
+  grain_size: 1.4200001
+  vignette_strength: 0.14
+  output_sharpen: 0.12

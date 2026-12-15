@@ -1,0 +1,8 @@
+/target/
+/demo_out/
+/edits/
+/autolab_out/
+*.ARW
+*.arw
+*.autolab.json
+.DS_Store
