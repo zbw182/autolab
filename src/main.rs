@@ -14,7 +14,7 @@ use anyhow::{bail, Result};
 use clap::{Parser, Subcommand};
 use config::{list_builtin_looks, load_look, LookOverrides, LookProfile};
 use image_buf::linear_to_srgb_buf;
-use io_raw::{is_supported_path, load_image, save_image};
+use io_raw::{is_supported_path, load_image, load_preview_linear, save_image};
 use kitty::{
     clear_via_rawcat, display_image_via_rawcat, make_comparison_image, make_grid_2x2,
     preview_file_via_rawcat, rgb_buf_to_image,
@@ -245,19 +245,27 @@ fn collect_inputs(inputs: &[PathBuf], recursive: bool) -> Vec<PathBuf> {
                 files.push(item.clone());
             }
         } else if item.is_dir() {
-            let walker = if recursive {
-                WalkDir::new(item)
+            if !recursive {
+                // Fast path: std::fs::read_dir checks extension on filename without extra stat() syscalls
+                let mut dir_files: Vec<PathBuf> = std::fs::read_dir(item)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|e| e.ok())
+                    .map(|e| e.path())
+                    .filter(|p| is_supported_path(p))
+                    .collect();
+                dir_files.sort();
+                files.extend(dir_files);
             } else {
-                WalkDir::new(item).max_depth(1)
-            };
-            let mut dir_files: Vec<PathBuf> = walker
-                .into_iter()
-                .filter_map(|e| e.ok())
-                .map(|e| e.into_path())
-                .filter(|p| p.is_file() && is_supported_path(p))
-                .collect();
-            dir_files.sort();
-            files.extend(dir_files);
+                let mut dir_files: Vec<PathBuf> = WalkDir::new(item)
+                    .into_iter()
+                    .filter_map(|e| e.ok())
+                    .map(|e| e.into_path())
+                    .filter(|p| is_supported_path(p) && p.is_file())
+                    .collect();
+                dir_files.sort();
+                files.extend(dir_files);
+            }
         }
     }
     files
@@ -498,8 +506,8 @@ fn main() -> Result<()> {
                 None
             };
             let t0 = Instant::now();
-            let loaded = load_image(&path, true)?;
-            let small = loaded.linear_rgb.downsample_to_max_edge(560);
+            let loaded = load_preview_linear(&path, 520)?;
+            let small = loaded.linear_rgb;
             let fname = loaded.metadata.filename.clone();
             let seed = hash_seed(&fname);
             let names = ["kohki", "mighty", "halsbana", "neutral_film"];
@@ -717,13 +725,10 @@ fn main() -> Result<()> {
                 );
             }
 
-            let loaded = load_image(&path, !full_res)?;
             let work_linear = if full_res {
-                loaded.linear_rgb
+                load_image(&path, false)?.linear_rgb
             } else {
-                loaded
-                    .linear_rgb
-                    .downsample_to_max_edge((max_width as usize).max(960))
+                load_preview_linear(&path, max_width.max(720))?.linear_rgb
             };
             let overrides = LookOverrides {
                 ev,

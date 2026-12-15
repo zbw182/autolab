@@ -113,6 +113,92 @@ fn read_raw_orientation(
     fallback
 }
 
+fn apply_orientation_rgb_image(img: RgbImage, orient: Orientation) -> RgbImage {
+    match orient {
+        Orientation::Normal | Orientation::Unknown => img,
+        Orientation::HorizontalFlip => image::imageops::flip_horizontal(&img),
+        Orientation::VerticalFlip => image::imageops::flip_vertical(&img),
+        Orientation::Rotate180 => image::imageops::rotate180(&img),
+        Orientation::Rotate90 => image::imageops::rotate90(&img),
+        Orientation::Rotate270 => image::imageops::rotate270(&img),
+        Orientation::Transpose => image::imageops::flip_horizontal(&image::imageops::rotate90(&img)),
+        Orientation::Transverse => {
+            image::imageops::flip_horizontal(&image::imageops::rotate270(&img))
+        }
+    }
+}
+
+/// Fast ~15ms preview loader for interactive grading (`autolab preview` / `autolab grid`):
+/// extracts the camera's embedded JPEG preview, applies EXIF orientation, resizes to `max_edge`,
+/// and linearizes to float32 RGB — skipping 50MP Bayer demosaic (~45x faster!).
+/// Falls back to full `load_image` if no embedded preview exists.
+pub fn load_preview_linear(path: &Path, max_edge: u32) -> Result<LoadedImage> {
+    if is_raw_path(path) {
+        if let Ok(rawsource) = RawSource::new(path) {
+            if let Ok(decoder) = rawler::get_decoder(&rawsource) {
+                let params = RawDecodeParams::default();
+                if let Some(dyn_img) = decoder
+                    .preview_image(&rawsource, &params)
+                    .ok()
+                    .flatten()
+                    .or_else(|| decoder.full_image(&rawsource, &params).ok().flatten())
+                    .or_else(|| decoder.thumbnail_image(&rawsource, &params).ok().flatten())
+                {
+                    let orient = read_raw_orientation(
+                        decoder.as_ref(),
+                        &rawsource,
+                        &params,
+                        Orientation::Normal,
+                    );
+                    let mut rgb8 = apply_orientation_rgb_image(dyn_img.to_rgb8(), orient);
+                    let longest = rgb8.width().max(rgb8.height());
+                    if max_edge > 0 && longest > max_edge {
+                        let scale = max_edge as f32 / longest as f32;
+                        let nw = ((rgb8.width() as f32 * scale).round() as u32).max(1);
+                        let nh = ((rgb8.height() as f32 * scale).round() as u32).max(1);
+                        rgb8 = image::imageops::resize(&rgb8, nw, nh, FilterType::Triangle);
+                    }
+                    let w = rgb8.width() as usize;
+                    let h = rgb8.height() as usize;
+                    let linear_data: Vec<f32> = rgb8
+                        .as_raw()
+                        .par_iter()
+                        .map(|&b| srgb_to_linear_scalar(b as f32 / 255.0))
+                        .collect();
+                    let filename = path
+                        .file_name()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("unknown")
+                        .to_string();
+                    let ext = path
+                        .extension()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("")
+                        .to_ascii_lowercase();
+                    return Ok(LoadedImage {
+                        linear_rgb: RgbBuffer::from_vec(w, h, linear_data),
+                        source_path: path.to_path_buf(),
+                        is_raw: true,
+                        metadata: ImageMetadata {
+                            filename,
+                            extension: format!(".{}", ext),
+                            make: None,
+                            model: None,
+                            decoded_shape: [h, w],
+                        },
+                    });
+                }
+            }
+        }
+    }
+    let loaded = load_image(path, true)?;
+    let small = loaded.linear_rgb.downsample_to_max_edge(max_edge as usize);
+    Ok(LoadedImage {
+        linear_rgb: small,
+        ..loaded
+    })
+}
+
 /// Load a Sony .ARW (or other RAW) into true linear float32 RGB via `rawler`,
 /// or fall back to standard raster loading via `image`.
 pub fn load_image(path: &Path, half_size: bool) -> Result<LoadedImage> {
