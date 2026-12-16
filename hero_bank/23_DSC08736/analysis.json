@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC08736.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 12.85,
+  "exif": "DSC08736.ARW | SONY ILCE-1M2 \u00b7 E 70-180mm F2.8 A065 \u00b7 85mm \u00b7 f/2.8 \u00b7 1/400s \u00b7 ISO 200 \u00b7 2025-12-07 23:49 | embedded 640x958 (Rotate270) | decode=26ms | tx=2ms | 1284 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 1.3600000143051147,
+      "crushed_shadow_pct": 0.009999999776482582,
+      "dynamic_range_stops": 6.880000114440918,
+      "log_mean_luma": 0.05996999889612198,
+      "median_luma": 0.05948999896645546,
+      "p01": 0.008369999937713146,
+      "p05": 0.011490000411868095,
+      "p95": 0.8909400105476379,
+      "p99": 0.9869300127029419,
+      "p995": 0.9965000152587891,
+      "recommended_ev": 0.28299999237060547,
+      "regime": "balanced",
+      "sharpness_score": 1187.6500244140625,
+      "wb_gains": [
+        0.9990000128746033,
+        1.0,
+        0.9966999888420105
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "DSC08736.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC08736.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "A photographer with a backpack standing on an arched stone bridge over a reflective pond, framed by arching tree branches and autumn foliage; figure seen from back/side with minimal visible skin tone.",
+    "lighting": "Diffused overcast daylight with soft environmental atmospheric haze; bright specular sky peeking through upper canopy.",
+    "dominant_colors": [
+      "moss green",
+      "willow yellow",
+      "stone gray",
+      "deep pond reflection",
+      "overcast off-white"
+    ],
+    "mood": "Contemplative, serene Japanese garden aesthetic with tranquil seasonal mist."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Balanced exposure with a slightly dense midtone (median luma ~0.059) and 1.36% highlight clipping primarily from the bright overcast sky visible through the canopy.",
+    "contrast_and_atmosphere": "Low-to-moderate dynamic range (6.88 stops) with noticeable atmospheric veil and haze typical of humid parklands, tending toward a washed-out look if not anchored.",
+    "white_balance_assessment": "Neutral daylight capture (WB gains nearly balanced at ~1.00), slightly neutral-cool due to overcast sky conditions.",
+    "dynamic_range_notes": "Highlights hit p995 at 0.996; sky gaps will blow easily if exposure is pushed without highlight rolloff.",
+    "risks_to_avoid": [
+      "Over-lifting exposure or shadows, which will turn tree branches and reflections into milky gray sludge.",
+      "Blown sky patches bleeding unnaturally into fine branch tracery.",
+      "Oversaturating yellow-greens into neon turf."
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.15,
+    "contrast": 1.22,
+    "black_point": 0.018,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.005,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.14,
+    "temp_shift": 0.02,
+    "tint_shift": -0.03,
+    "rationale": "Slight negative EV bias and anchored black point cut through ambient atmospheric milkiness, while high highlight rolloff protects the delicate sky foliage transitions and micro-contrast recovers textural definition in the stone bridge and bark."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I brings out the luminous Japanese editorial aesthetic perfectly suited for this tranquil garden scene, rendering greens with muted emerald elegance and anchoring the deep pond reflections with clean cinematic contrast.",
+    "color_story": "Deep slate-teal shadow reflections, warm muted golden-yellow willows in the midtones, and soft, clean pearlescent off-white sky highlights.",
+    "hsl_focus": [
+      "Shift foliage yellows slightly toward warm gold to accentuate the late autumn feel.",
+      "Pull yellow-greens slightly toward deep emerald and desaturate harsh bright greens by 10%.",
+      "Anchor cyan and blue luminance in water reflections for richer tonal separation."
+    ],
+    "optics_guidance": {
+      "halation": "Subtle 0.15 around high-contrast branch-sky borders to soften digital sharpness.",
+      "bloom": "Low 0.10 to maintain edge fidelity in the stone bridge structure.",
+      "grain": "Fine 35mm grain (amount 0.20, roughness 0.35) to give tactile substance to the mist.",
+      "vignette": "Gentle mechanical falloff (-0.25, roundness 0.8) to draw the viewer inward toward the bridge."
+    },
+    "summary_recommendations": [
+      "Anchor the black point firmly around 0.018 to prevent the pond reflection and tree bark from flattening into gray haze.",
+      "Use high highlight rolloff (0.55) to softly compress the bright overcast sky without hard fringing along leaves.",
+      "Introduce a touch of emerald tint shift (-0.03) to evoke the classic Kohki film palette in the canopy.",
+      "Keep shadow lift near zero or slightly negative to preserve the natural depth of the dark arch beneath the bridge."
+    ]
+  }
+}

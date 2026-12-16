@@ -39,7 +39,7 @@ def render_with_yaml(
         cmd.append("--half-size")
     if max_edge:
         cmd.extend(["--max-edge", str(max_edge)])
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
     if res.returncode != 0:
         raise RuntimeError(f"autolab process failed: {res.stderr.strip() or res.stdout.strip()}")
 
@@ -114,6 +114,7 @@ def main() -> None:
             history_notes=history_notes,
             best_jpg_bytes=best_jpg.read_bytes() if best_jpg else None,
             best_score=best_score if best_jpg else None,
+            best_recipe=best_recipe if best_jpg else None,
             model=args.model,
         )
         crit_s = round(time.time() - t_c, 2)

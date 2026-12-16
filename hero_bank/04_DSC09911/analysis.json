@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09911.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 16.41,
+  "exif": "DSC09911.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 30mm \u00b7 f/22 \u00b7 1/4s \u00b7 ISO 100 \u00b7 2025-12-22 20:54 | embedded 640x428 (Normal) | decode=24ms | tx=1ms | 478 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.019999999552965164,
+      "crushed_shadow_pct": 2.2799999713897705,
+      "dynamic_range_stops": 7.699999809265137,
+      "log_mean_luma": 0.0437299981713295,
+      "median_luma": 0.03361000120639801,
+      "p01": 0.004360000137239695,
+      "p05": 0.006479999981820583,
+      "p95": 0.8517699837684631,
+      "p99": 0.9040499925613403,
+      "p995": 0.912909984588623,
+      "recommended_ev": 0.1809999942779541,
+      "regime": "night_urban",
+      "sharpness_score": 133.36000061035156,
+      "wb_gains": [
+        1.0113999843597412,
+        1.0,
+        0.9769999980926514
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2880,
+        4320
+      ],
+      "extension": ".arw",
+      "filename": "DSC09911.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09911.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "A young East Asian woman in traditional white floral kimono holding a white lace parasol, centered and sharply poised amidst motion-blurred pedestrian crowds on an old Japanese street; delicate fair skin tones present.",
+    "lighting": "Diffused late-afternoon / twilight ambient skylight in a shaded narrow street, with open sky glowing softly above between rooftops.",
+    "dominant_colors": [
+      "creamy lace white",
+      "weathered timber charcoal",
+      "soft emerald green",
+      "pale porcelain skin tone"
+    ],
+    "mood": "Cinematic, ethereal, and serene stillness contrasting against the bustling urban movement."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Telemetry indicates low median luma (0.033) primarily driven by dark traditional architecture and dark winter clothing, while the lace umbrella and white kimono reach upper percentiles (p99 0.904). Naive auto-EV (+0.18) could easily push the delicate white lace into blown clipping.",
+    "contrast_and_atmosphere": "The 1/4s shutter creates intentional kinetic motion blur around the subject. Raw contrast is somewhat flat with deep architectural shadows, requiring gentle contrast shaping rather than heavy lifting.",
+    "white_balance_assessment": "Neutral daylight balance in shade with slight cool cast. Skin tones require luminous preservation without turning sallow.",
+    "dynamic_range_notes": "7.7 stops DR. Sky and top of parasol sit near highlight ceiling, while dark clothing sits near shadows.",
+    "risks_to_avoid": [
+      "Blowing out intricate lace details on the parasol with excessive exposure push",
+      "Crushing traditional wood architecture into muddy pure black",
+      "Warming up skin excessively, which ruins the ethereal porcelain feel"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.1,
+    "contrast": 1.16,
+    "black_point": 0.012,
+    "shadow_lift": 0.04,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.52,
+    "micro_contrast": 0.1,
+    "temp_shift": 0.02,
+    "tint_shift": -0.02,
+    "rationale": "Holding exposure tightly protects the delicate white parasol highlights, while gentle shadow lift and soft highlight roll-off reveal fine wooden textures and retain smooth skin gradations."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I is designed specifically for Japanese street portraiture, delivering luminous porcelain skin tones, refined creamy whites on the kimono, and muted deep tones that enhance the cinematic motion blur.",
+    "color_story": "Clean, luminous neutral highlights on parasol and kimono, subtle split-tone cool shadows on dark coats and asphalt, with gentle warmth in the facial skin tones and restrained signage hues.",
+    "hsl_focus": [
+      "Protect and isolate orange/peach hues for radiant, porcelain facial skin tones",
+      "Desaturate distracting peripheral neon/green jacket tones to keep gaze locked on subject",
+      "Deepen dark neutrals and wood tones with a subtle cool indigo split-tone"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm halation around the parasol edge against the sky",
+      "bloom": "Low bloom (0.08) to preserve fine lace embroidery details",
+      "grain": "Fine 35mm organic film grain to blend motion blur smoothly",
+      "vignette": "Gentle mechanical falloff (-0.15) to naturally draw focus into the center"
+    },
+    "summary_recommendations": [
+      "Prioritize highlight protection to preserve intricate textures in the white lace umbrella.",
+      "Employ Kohki KS Classic I color separation to allow the subject to pop from the blurred crowd.",
+      "Apply high skin protection (0.85) to maintain natural, creamy Japanese editorial skin tones.",
+      "Keep black point anchored so street textures and traditional cedar facades remain rich and grounded."
+    ]
+  }
+}

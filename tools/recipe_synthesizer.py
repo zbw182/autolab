@@ -7,6 +7,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from hero_bank import load_taste_rules, retrieve_hero_references
 from photo_analyzer import DEFAULT_MODEL, load_api_key
 
 LOOKS_DIR = Path("/root/Projects/autolab/looks")
@@ -283,8 +284,22 @@ def synthesize_recipe(
         (analysis.get("creative_direction") or {}).get("recommended_base_look") or "neutral_film"
     )
     base_look = load_base_look(base_name)
+    hero_refs = retrieve_hero_references(analysis, top_k=2)
+    taste_rules = load_taste_rules()
+
+    rag_ctx = ""
+    if taste_rules:
+        rag_ctx += f"PHOTOGRAPHER TASTE RULES (MANDATORY):\n{taste_rules}\n\n"
+    if hero_refs:
+        rag_ctx += "CLOSEST APPROVED HERO RECIPES FROM THIS PHOTOGRAPHER'S BANK (use as style/tonal anchor):\n"
+        for ref in hero_refs:
+            rag_ctx += (
+                f"--- Approved Hero {ref['id']} (genre={ref['genre']}, look={ref['base_look']}, score={ref['score']}) ---\n"
+                f"{ref['recipe_excerpt']}\n\n"
+            )
 
     prompt = (
+        f"{rag_ctx}"
         f"BASE LOOK ({base_name}):\n{json.dumps(base_look, indent=2)}\n\n"
         f"PHOTO ANALYSIS & EDIT PLAN:\n{json.dumps(analysis, indent=2)}\n\n"
         "Synthesize the tailored `autolab` look JSON now."

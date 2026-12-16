@@ -1,0 +1,145 @@
+[
+  {
+    "id": "02_DSC09407",
+    "filename": "DSC09407.ARW",
+    "genre": "street_night",
+    "lighting": "Low ambient dusk/night alley with wet reflective pavement, warm practical lanterns on storefronts, overhead lantern fixture, and a slightly hazy overcast sky peeking through narrow rooflines.",
+    "mood": "Cinematic, moody, solitary, and atmospheric rainy urban alleyway.",
+    "base_look": "kohki",
+    "score": null,
+    "recipe_path": "02_DSC09407/recipe.yaml",
+    "thumb_path": "02_DSC09407/thumb.jpg"
+  },
+  {
+    "id": "03_DSC09098",
+    "filename": "DSC09098.ARW",
+    "genre": "travel_documentary",
+    "lighting": "Diffused overcast skylight filtered down through dense vertical canopy, creating soft low-contrast illumination with a bright sky overhead.",
+    "mood": "Surreal, serene, and otherworldly eco-adventure with striking complementary nature tones.",
+    "base_look": "kohki",
+    "score": null,
+    "recipe_path": "03_DSC09098/recipe.yaml",
+    "thumb_path": "03_DSC09098/thumb.jpg"
+  },
+  {
+    "id": "04_DSC09911",
+    "filename": "DSC09911.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Diffused late-afternoon / twilight ambient skylight in a shaded narrow street, with open sky glowing softly above between rooftops.",
+    "mood": "Cinematic, ethereal, and serene stillness contrasting against the bustling urban movement.",
+    "base_look": "kohki",
+    "score": null,
+    "recipe_path": "04_DSC09911/recipe.yaml",
+    "thumb_path": "04_DSC09911/thumb.jpg"
+  },
+  {
+    "id": "05_DSC08689",
+    "filename": "DSC08689.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Diffused overcast/misty daylight filtering through the canopy, backlit by a pale luminous lake and sky",
+    "mood": "Quiet, contemplative, majestic natural scale with a tranquil cinematic atmosphere",
+    "base_look": "kohki",
+    "score": null,
+    "recipe_path": "05_DSC08689/recipe.yaml",
+    "thumb_path": "05_DSC08689/thumb.jpg"
+  },
+  {
+    "id": "07_DSC00646",
+    "filename": "DSC00646.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Night urban waterfront with soft frontal key light from street/promenade fixtures, set against deep night sky and glittering out-of-focus city skyline bokeh.",
+    "mood": "Cinematic, introspective, modern nocturnal Tokyo/Shanghai street editorial.",
+    "base_look": "kohki",
+    "score": null,
+    "recipe_path": "07_DSC00646/recipe.yaml",
+    "thumb_path": "07_DSC00646/thumb.jpg"
+  },
+  {
+    "id": "09_DSC09296",
+    "filename": "DSC09296.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Overcast, rainy daylight with flat diffused ambient sky, reflective wet surfaces, and warm storefront practical lights in the background.",
+    "mood": "Cinematic, moody urban Japanese street portrait on a rainy day.",
+    "base_look": "kohki",
+    "score": 8.57,
+    "recipe_path": "09_DSC09296/recipe.yaml",
+    "thumb_path": "09_DSC09296/thumb.jpg"
+  },
+  {
+    "id": "10_DSC01904",
+    "filename": "DSC01904.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Night urban ambient light with abundant out-of-focus bokeh from streetlights, shop fronts, neon signs, and vehicle headlights creating creamy, shallow depth-of-field backlight",
+    "mood": "Cinematic, alluring, modern Tokyo/East Asian editorial nightlife aesthetic",
+    "base_look": "kohki",
+    "score": 8.94,
+    "recipe_path": "10_DSC01904/recipe.yaml",
+    "thumb_path": "10_DSC01904/thumb.jpg"
+  },
+  {
+    "id": "11_DSC09089",
+    "filename": "DSC09089.ARW",
+    "genre": "landscape_nature",
+    "lighting": "Diffused overcast daylight filtering through autumn foliage canopy, creating soft low-contrast lighting with bright sky patches peeking through branches.",
+    "mood": "Quiet, ethereal, surreal, and melancholic autumnal woodland atmosphere.",
+    "base_look": "ks_classic_2",
+    "score": 8.31,
+    "recipe_path": "11_DSC09089/recipe.yaml",
+    "thumb_path": "11_DSC09089/thumb.jpg"
+  },
+  {
+    "id": "15_DSC00578",
+    "filename": "DSC00578.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Night urban exterior with hazy skyline bokeh, mixed warm architectural tungsten and cool neon spill, backlit river reflections",
+    "mood": "Cinematic, contemplative, moody modern metropolitan night",
+    "base_look": "kohki",
+    "score": 8.6,
+    "recipe_path": "15_DSC00578/recipe.yaml",
+    "thumb_path": "15_DSC00578/thumb.jpg"
+  },
+  {
+    "id": "16_DSC09770",
+    "filename": "DSC09770.ARW",
+    "genre": "travel_documentary",
+    "lighting": "Strong late-afternoon directional sunlight breaking through the dense forest canopy, creating harsh specular patches on the stone path and illuminated pillars against deep natural shadow framing.",
+    "mood": "Mystical, contemplative, and cinematic Japanese architectural depth.",
+    "base_look": "kohki",
+    "score": 7.21,
+    "recipe_path": "16_DSC09770/recipe.yaml",
+    "thumb_path": "16_DSC09770/thumb.jpg"
+  },
+  {
+    "id": "17_DSC09491",
+    "filename": "DSC09491.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Night urban illumination with warm lantern glow, bright white overhead signage, and vibrant Japanese street neon",
+    "mood": "Vibrant, intimate Japanese nightlife street portrait with cinematic urban atmosphere",
+    "base_look": "kohki",
+    "score": 8.64,
+    "recipe_path": "17_DSC09491/recipe.yaml",
+    "thumb_path": "17_DSC09491/thumb.jpg"
+  },
+  {
+    "id": "18_DSC09073",
+    "filename": "DSC09073.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Diffused overcast flat daylight filtering through tall canopy; muted, soft contrast with bright overcast sky peaks through branches",
+    "mood": "Immersive, serene, slightly surreal autumnal outdoor voyage",
+    "base_look": "kohki",
+    "score": 8.0,
+    "recipe_path": "18_DSC09073/recipe.yaml",
+    "thumb_path": "18_DSC09073/thumb.jpg"
+  },
+  {
+    "id": "23_DSC08736",
+    "filename": "DSC08736.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Diffused overcast daylight with soft environmental atmospheric haze; bright specular sky peeking through upper canopy.",
+    "mood": "Contemplative, serene Japanese garden aesthetic with tranquil seasonal mist.",
+    "base_look": "kohki",
+    "score": 8.67,
+    "recipe_path": "23_DSC08736/recipe.yaml",
+    "thumb_path": "23_DSC08736/thumb.jpg"
+  }
+]

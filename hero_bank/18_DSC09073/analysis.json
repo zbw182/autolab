@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09073.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 13.38,
+  "exif": "DSC09073.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 16mm \u00b7 f/8 \u00b7 1/80s \u00b7 ISO 125 \u00b7 2025-12-11 21:11 | embedded 640x428 (Normal) | decode=37ms | tx=2ms | 592 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 3.3399999141693115,
+      "dynamic_range_stops": 8.140000343322754,
+      "log_mean_luma": 0.035590000450611115,
+      "median_luma": 0.029750000685453415,
+      "p01": 0.0024800000246614218,
+      "p05": 0.005909999832510948,
+      "p95": 0.44075000286102295,
+      "p99": 0.6980299949645996,
+      "p995": 0.7803000211715698,
+      "recommended_ev": 0.2849999964237213,
+      "regime": "night_urban",
+      "sharpness_score": 742.6099853515625,
+      "wb_gains": [
+        1.0044000148773193,
+        1.0,
+        0.9793000221252441
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2880,
+        4320
+      ],
+      "extension": ".arw",
+      "filename": "DSC09073.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09073.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Woman seen from behind paddling a kayak through a bald cypress swamp; profile of face visible with subtle skin tones",
+    "lighting": "Diffused overcast flat daylight filtering through tall canopy; muted, soft contrast with bright overcast sky peaks through branches",
+    "dominant_colors": [
+      "rust red foliage",
+      "algae green duckweed water",
+      "violet purple life vest",
+      "slate brown tree trunks"
+    ],
+    "mood": "Immersive, serene, slightly surreal autumnal outdoor voyage"
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Slightly underexposed midtones due to tall cypress canopy and bright overcast sky; telemetry shows low median luma (~0.03) with ample highlight headroom (0% clipped).",
+    "contrast_and_atmosphere": "Flat natural overcast light produces low native micro-contrast, making the water and foliage look dense without clear separation.",
+    "white_balance_assessment": "Neutral RAW capture slightly leaning cool gray; needs delicate warmth to enliven the rust needles without shifting the vibrant green pond to sickly yellow.",
+    "dynamic_range_notes": "Well contained 8.14 stops dynamic range; sky through the canopy approaches p995 (~0.78) while water edges touch shadows.",
+    "risks_to_avoid": [
+      "Blowing out the delicate overcast sky between tree branches",
+      "Over-saturating the purple life vest into a digital neon distraction",
+      "Lifting shadows too hard, causing murky gray water and muddy cypress trunks"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.45,
+    "contrast": 1.18,
+    "black_point": 0.015,
+    "shadow_lift": 0.04,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.12,
+    "temp_shift": 0.04,
+    "tint_shift": -0.02,
+    "rationale": "Gently lift overall exposure to bring out subject details while anchoring deep bark tones and retaining soft highlight roll-off in the overcast sky."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I brings out luminous clean tones in the skin and hair, gracefully complements red-orange autumn leaves, and harmonizes green algae into an elegant editorial palette.",
+    "color_story": "Rich rust-crimson canopy balanced against muted deep teal-green water, grounded by dark umber trunks, with the purple vest providing a distinct contemporary pop.",
+    "hsl_focus": [
+      "Warm the red and orange channels to give foliage a rich amber-crimson depth",
+      "Shift yellow-green duckweed slightly toward organic moss/emerald, pulling back harsh neon saturation",
+      "Tame the purple life vest luminance slightly to keep visual focus balanced with the subject's face and scenery"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle edge warmth along high-contrast canopy silhouettes against the sky",
+      "bloom": "Low (0.05) to preserve the sharp architectural lines of the vertical trees",
+      "grain": "Fine, organic 35mm film grain to blend the flat overcast sky naturally",
+      "vignette": "Gentle corner vignette (-0.15) to pull viewer focus toward the kayaker in the center"
+    },
+    "summary_recommendations": [
+      "Lift exposure slightly to illuminate the subject and kayak without blowing out canopy sky openings.",
+      "Anchor black levels cleanly to avoid muddy water reflections and maintain depth in the dense tree trunks.",
+      "Apply Kohki base look to harmonize the contrasting red leaves, green duckweed, and purple life vest into a cohesive filmic look.",
+      "Protect subject's facial profile skin tones from unwanted green water reflections using skin protection masking."
+    ]
+  }
+}

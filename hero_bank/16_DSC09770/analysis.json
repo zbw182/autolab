@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09770.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 12.42,
+  "exif": "DSC09770.ARW | SONY ILCE-1M2 \u00b7 FE 50mm F1.2 GM \u00b7 50mm \u00b7 f/1.4 \u00b7 1/320s \u00b7 ISO 250 \u00b7 2025-12-22 17:15 | embedded 640x958 (Rotate270) | decode=72ms | tx=12ms | 812 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 1.159999966621399,
+      "crushed_shadow_pct": 7.28000020980835,
+      "dynamic_range_stops": 8.770000457763672,
+      "log_mean_luma": 0.02005000039935112,
+      "median_luma": 0.014530000276863575,
+      "p01": 0.0023300000466406345,
+      "p05": 0.004350000061094761,
+      "p95": 0.30643001198768616,
+      "p99": 1.0143799781799316,
+      "p995": 1.120919942855835,
+      "recommended_ev": 0.03999999910593033,
+      "regime": "night_urban",
+      "sharpness_score": 179.5500030517578,
+      "wb_gains": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "DSC09770.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC09770.ARW"
+  },
+  "scene_context": {
+    "genre": "travel_documentary",
+    "subject": "Tunnel of vibrant vermilion torii gates at Fushimi Inari, leading the eye down stone steps with dappled sunlight. No human skin tones present.",
+    "lighting": "Strong late-afternoon directional sunlight breaking through the dense forest canopy, creating harsh specular patches on the stone path and illuminated pillars against deep natural shadow framing.",
+    "dominant_colors": [
+      "vermilion orange",
+      "deep charcoal black",
+      "warm amber gold",
+      "stone gray"
+    ],
+    "mood": "Mystical, contemplative, and cinematic Japanese architectural depth."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Telemetry shows low median luma (0.0145) and 7.28% crushed shadow, but high-end highlights (p995 at 1.12, 1.16% clipped) due to direct sunlight hitting the center path and rear gates. The image acts like a high-contrast corridor.",
+    "contrast_and_atmosphere": "Naturally extreme contrast between the top/foreground gate framing in dark shadow and the glowing center gates illuminated by sun.",
+    "white_balance_assessment": "Neutral base gains (1.0, 1.0, 1.0) with very saturated warm vermilion; needs slight balance to ensure the stone path does not turn overly warm or muddy.",
+    "dynamic_range_notes": "8.77 stops dynamic range. Careful management is needed to avoid blowing out the sunlit patches while keeping foreground framing legible and deep.",
+    "risks_to_avoid": [
+      "Over-lifting the foreground shadows which will introduce noise and destroy the tunnel framing effect.",
+      "Oversaturating the vermilion reds/oranges into fluorescent digital clipping.",
+      "Allowing sun-drenched stone highlights in the center to blow out to pure harsh white."
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.15,
+    "contrast": 1.18,
+    "black_point": 0.012,
+    "shadow_lift": 0.04,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.12,
+    "temp_shift": -0.03,
+    "tint_shift": 0.02,
+    "rationale": "Slight negative EV bias and smooth highlight rolloff protect the sunlit stone floor, while a gentle shadow lift and refined black point maintain deep, rich black framing without crushing fine wood carving details."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I provides the quintessential cinematic Japanese tonal response: soft highlight rolloff, muted yet rich vermilion/amber tones, and clean cool-leaning deep shadows that balance the intense warm wood.",
+    "color_story": "Warm, luminous amber-orange gate pillars framed by cool charcoal shadows and neutral gray stone paths with delicate dappled light.",
+    "hsl_focus": [
+      "Shift orange slightly toward deep vermilion red-orange and temper saturation to prevent neon clipping.",
+      "Keep yellows in the back sunlit pillars soft and creamy.",
+      "Subtly cool the stone grays and dark bases with slate tones for separation."
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm halation around the intensely sunlit pillars in the background to emphasize atmospheric dust and depth.",
+      "bloom": "Low (0.10) to preserve edge definition on the inscribed kanji characters.",
+      "grain": "Fine, organic 35mm film grain to blend transitions across shadow zones.",
+      "vignette": "Very gentle natural edge falloff to reinforce the tunnel perspective."
+    },
+    "summary_recommendations": [
+      "Anchor the dark foreground archway with clean black point rather than trying to fully illuminate it.",
+      "Protect specular highlight patches on the stone walkway using high highlight rolloff.",
+      "Refine orange/red saturation curves to give the torii gates an authentic lacquered vermilion patina.",
+      "Use micro-contrast to bring out the carved black kanji calligraphy along the pillars."
+    ]
+  }
+}

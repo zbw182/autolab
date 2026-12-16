@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC08689.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 16.23,
+  "exif": "DSC08689.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 20mm \u00b7 f/5 \u00b7 1/40s \u00b7 ISO 125 \u00b7 2025-12-07 23:11 | embedded 640x958 (Rotate270) | decode=35ms | tx=2ms | 1193 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.2800000011920929,
+      "crushed_shadow_pct": 3.930000066757202,
+      "dynamic_range_stops": 8.0,
+      "log_mean_luma": 0.02394000068306923,
+      "median_luma": 0.01802000030875206,
+      "p01": 0.003599999938160181,
+      "p05": 0.005439999978989363,
+      "p95": 0.5131000280380249,
+      "p99": 0.9213500022888184,
+      "p995": 0.9678599834442139,
+      "recommended_ev": 0.21899999678134918,
+      "regime": "night_urban",
+      "sharpness_score": 1470.3800048828125,
+      "wb_gains": [
+        1.000499963760376,
+        1.0,
+        0.9879000186920166
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "DSC08689.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/asia_shibori_selects/DSC08689.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "A massive ancient spreading tree dominating the lakeside promenade, with two figures in coats and an art installation silhouetted beneath the canopy",
+    "lighting": "Diffused overcast/misty daylight filtering through the canopy, backlit by a pale luminous lake and sky",
+    "dominant_colors": [
+      "deep forest green",
+      "warm tree bark amber",
+      "misty lake gray-blue",
+      "neutral stone slate"
+    ],
+    "mood": "Quiet, contemplative, majestic natural scale with a tranquil cinematic atmosphere"
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "The scene is metered for the bright misty lake background, leaving the dense tree foliage and foreground pavement slightly underexposed (low median luma of 0.018) while highlights in the sky are near the shoulder (p995 at 0.968).",
+    "contrast_and_atmosphere": "Naturally low contrast in the misty background, but high dynamic challenge due to deep canopy shadows against the bright water. Risk of murky, flat shadows if unmanaged.",
+    "white_balance_assessment": "Neutral daylight with slight cool overcast tone; raw wb gains are balanced. Needs a touch of warm amber in the wood tones without losing crisp water coolness.",
+    "dynamic_range_notes": "8.0 stops DR. Highlights have slight clipping (0.28%) around the brightest lake reflections; shadows are safe with 3.9% deep black in the thickest crevices.",
+    "risks_to_avoid": [
+      "Over-lifting the foreground pavement and shadows into noisy, washed-out gray",
+      "Blowing the delicate overcast mist across the distant lake shore",
+      "Over-saturating greens into radioactive neon tones"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.25,
+    "contrast": 1.18,
+    "black_point": 0.018,
+    "shadow_lift": 0.04,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.12,
+    "temp_shift": 0.03,
+    "tint_shift": -0.02,
+    "rationale": "Slightly lifts the deep foliage and foreground texture while protecting the bright misty water, anchoring deep trunk blacks and bringing micro-texture into the twisting branches."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I brings out luminous Japanese film separation: creamy smooth highlight roll-off for the pale misty lake, cool-tinted shadows, and muted organic emerald greens that suit traditional lakeside landscapes perfectly.",
+    "color_story": "Muted jade and emerald green foliage, rich cedar brown tree trunk, cool silver-blue lake reflections, and clean neutral stone pavement.",
+    "hsl_focus": [
+      "Shift foliage greens toward muted emerald and cyan, slightly reducing yellow saturation",
+      "Enrich orange and yellow luminance to reveal bark texture on the central trunk",
+      "Keep cyan and blue in the lake subtle and cool for a soft painterly wash"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle edge glow along tree branches silhouetted against the bright overcast sky",
+      "bloom": "Low bloom (0.04) to enhance the misty atmospheric lake without washing out canopy detail",
+      "grain": "Fine organic 35mm grain to add texture to the smooth sky and paved promenade",
+      "vignette": "Gentle perimeter falloff (-0.15) to focus visual weight on the trunk and figures"
+    },
+    "summary_recommendations": [
+      "Apply Kohki base look to achieve signature muted emerald foliage and cinematic split-toning.",
+      "Use micro-contrast to emphasize the intricate graphic linework of the twisting branches.",
+      "Anchor the black point firmly to keep the tree silhouette powerful against the luminous water.",
+      "Preserve the soft overcast atmosphere across the lake by rolling off highlights smoothly."
+    ]
+  }
+}

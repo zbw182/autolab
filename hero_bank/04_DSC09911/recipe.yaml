@@ -1,0 +1,91 @@
+name: "final"
+description: "Definitive Kohki Kyoto monograph grade: fully recovered machiya cedar shadows, muted peripheral jackets, and glowing porcelain portrait core."
+auto_exposure:
+  enabled: true
+  target_key: 0.16
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 1.5
+  max_ev_cut: -1.5
+  highlight_protect: 0.95
+  ev_bias: -0.05
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.018
+  tint_shift: -0.012
+calibration:
+  red_hue: 35.0
+  red_sat: -5.0
+  green_hue: 50.0
+  green_sat: -10.0
+  blue_hue: -25.0
+  blue_sat: -10.0
+tone:
+  contrast: 1.1
+  shadow_lift: 0.54
+  highlight_rolloff: 0.58
+  black_point: 0.008
+  matte_lift: 0.006
+  micro_contrast: 0.07
+curves:
+  master: [[0.0, 22.0], [63.0, 69.0], [130.0, 137.0], [191.0, 210.0], [255.0, 255.0]]
+  red: [[0.0, 0.0], [39.0, 12.0], [89.0, 66.0], [127.0, 123.0], [197.0, 206.0], [255.0, 255.0]]
+  green: [[0.0, 0.0], [39.0, 12.0], [91.0, 66.0], [130.0, 122.0], [198.0, 205.0], [255.0, 255.0]]
+  blue: [[0.0, 0.0], [40.0, 14.0], [88.0, 67.0], [128.0, 122.0], [197.0, 206.0], [255.0, 255.0]]
+split_tone:
+  shadow_hue: 222.0
+  shadow_sat: 0.07
+  midtone_hue: 0.0
+  midtone_sat: 0.0
+  highlight_hue: 42.0
+  highlight_sat: 0.035
+  balance: 0.12
+color:
+  saturation: 0.98
+  vibrance: 0.07
+  color_density: 0.24
+  skin_protect: 0.88
+  hsl:
+    blue:
+      hue_shift: 0.0
+      sat_scale: 0.72
+      lum_shift: 0.0
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 0.6
+      lum_shift: -0.06
+    green:
+      hue_shift: 4.0
+      sat_scale: 0.6
+      lum_shift: -0.18
+    orange:
+      hue_shift: 2.0
+      sat_scale: 0.9
+      lum_shift: 0.08
+    red:
+      hue_shift: 1.0
+      sat_scale: 0.92
+      lum_shift: 0.04
+    yellow:
+      hue_shift: 1.0
+      sat_scale: 0.85
+      lum_shift: 0.03
+optics:
+  halation_strength: 0.11
+  halation_threshold: 0.77
+  halation_radius: 12.0
+  bloom_strength: 0.06
+  bloom_radius: 20.0
+  grain_amount: 0.02
+  grain_size: 1.05
+  vignette_strength: 0.14
+  output_sharpen: 0.12
+local:
+  sky_ev: -0.45
+  sky_temp: 0.015
+  sky_end_y: 0.32
+  subject_cx: 0.5
+  subject_cy: 0.52
+  subject_radius: 0.32
+  subject_ev: 0.4
+  subject_warmth: 0.03

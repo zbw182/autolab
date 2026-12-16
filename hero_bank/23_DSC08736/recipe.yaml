@@ -1,0 +1,91 @@
+name: "final"
+description: "Gallery-grade Kohki print with transparent watery reflections, luminous golden foliage separation, and immaculate highlight rolloff."
+auto_exposure:
+  enabled: true
+  target_key: 0.16
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 1.5
+  max_ev_cut: -1.5
+  highlight_protect: 0.94
+  ev_bias: -0.02
+white_balance:
+  auto_correct_strength: 0.12
+  temp_shift: 0.02
+  tint_shift: -0.02
+calibration:
+  red_hue: 35.0
+  red_sat: -5.0
+  green_hue: 50.0
+  green_sat: -10.0
+  blue_hue: -25.0
+  blue_sat: -10.0
+tone:
+  contrast: 1.1
+  shadow_lift: 0.4
+  highlight_rolloff: 0.66
+  black_point: 0.008
+  matte_lift: 0.004
+  micro_contrast: 0.12
+curves:
+  master: [[0.0, 20.0], [63.0, 65.0], [130.0, 134.0], [191.0, 209.0], [255.0, 255.0]]
+  red: [[0.0, 0.0], [39.0, 14.0], [89.0, 63.0], [127.0, 121.0], [197.0, 206.0], [255.0, 255.0]]
+  green: [[0.0, 0.0], [39.0, 15.0], [91.0, 65.0], [130.0, 122.0], [198.0, 205.0], [255.0, 255.0]]
+  blue: [[0.0, 0.0], [40.0, 17.0], [88.0, 65.0], [128.0, 121.0], [197.0, 206.0], [255.0, 255.0]]
+split_tone:
+  shadow_hue: 215.0
+  shadow_sat: 0.06
+  midtone_hue: 45.0
+  midtone_sat: 0.02
+  highlight_hue: 50.0
+  highlight_sat: 0.04
+  balance: 0.02
+color:
+  saturation: 1.05
+  vibrance: 0.11
+  color_density: 0.27
+  skin_protect: 0.72
+  hsl:
+    blue:
+      hue_shift: 2.0
+      sat_scale: 0.74
+      lum_shift: -0.01
+    cyan:
+      hue_shift: 1.0
+      sat_scale: 0.64
+      lum_shift: -0.04
+    green:
+      hue_shift: -1.0
+      sat_scale: 0.7
+      lum_shift: -0.04
+    orange:
+      hue_shift: -2.0
+      sat_scale: 1.02
+      lum_shift: 0.08
+    red:
+      hue_shift: 0.0
+      sat_scale: 0.98
+      lum_shift: 0.0
+    yellow:
+      hue_shift: -3.0
+      sat_scale: 1.08
+      lum_shift: 0.06
+optics:
+  halation_strength: 0.13
+  halation_threshold: 0.76
+  halation_radius: 13.0
+  bloom_strength: 0.06
+  bloom_radius: 22.0
+  grain_amount: 0.02
+  grain_size: 1.1
+  vignette_strength: 0.06
+  output_sharpen: 0.13
+local:
+  sky_ev: -0.4
+  sky_temp: 0.01
+  sky_end_y: 0.38
+  subject_cx: 0.52
+  subject_cy: 0.48
+  subject_radius: 0.28
+  subject_ev: 0.4
+  subject_warmth: 0.04

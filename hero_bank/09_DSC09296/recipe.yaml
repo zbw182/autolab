@@ -1,0 +1,91 @@
+name: "final"
+description: "Kohki signature wet-weather grade: anchored deep blacks on slick reflective pavement, pulled-down sky density, and a luminous editorial pop on the subject."
+auto_exposure:
+  enabled: true
+  target_key: 0.17
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 2.5
+  max_ev_cut: -2.0
+  highlight_protect: 0.95
+  ev_bias: 0.42
+white_balance:
+  auto_correct_strength: 0.12
+  temp_shift: 0.02
+  tint_shift: -0.015
+calibration:
+  red_hue: 28.0
+  red_sat: -3.0
+  green_hue: 42.0
+  green_sat: -7.0
+  blue_hue: -20.0
+  blue_sat: -6.0
+tone:
+  contrast: 1.15
+  shadow_lift: 0.44
+  highlight_rolloff: 0.54
+  black_point: 0.018
+  matte_lift: 0.002
+  micro_contrast: 0.18
+curves:
+  master: [[0.0, 8.0], [64.0, 64.0], [128.0, 134.0], [192.0, 202.0], [255.0, 252.0]]
+  red: [[0.0, 0.0], [39.0, 28.0], [89.0, 82.0], [127.0, 126.0], [197.0, 204.0], [255.0, 255.0]]
+  green: [[0.0, 0.0], [39.0, 28.0], [91.0, 83.0], [130.0, 126.0], [198.0, 204.0], [255.0, 255.0]]
+  blue: [[0.0, 0.0], [40.0, 30.0], [88.0, 84.0], [128.0, 126.0], [197.0, 205.0], [255.0, 255.0]]
+split_tone:
+  shadow_hue: 218.0
+  shadow_sat: 0.12
+  midtone_hue: 0.0
+  midtone_sat: 0.0
+  highlight_hue: 44.0
+  highlight_sat: 0.09
+  balance: -0.08
+color:
+  saturation: 1.04
+  vibrance: 0.12
+  color_density: 0.32
+  skin_protect: 0.82
+  hsl:
+    blue:
+      hue_shift: 1.0
+      sat_scale: 0.92
+      lum_shift: 0.0
+    cyan:
+      hue_shift: -1.0
+      sat_scale: 0.8
+      lum_shift: -0.03
+    green:
+      hue_shift: -2.0
+      sat_scale: 0.65
+      lum_shift: -0.08
+    orange:
+      hue_shift: -0.5
+      sat_scale: 0.92
+      lum_shift: 0.09
+    red:
+      hue_shift: 1.0
+      sat_scale: 0.92
+      lum_shift: 0.02
+    yellow:
+      hue_shift: 3.0
+      sat_scale: 0.94
+      lum_shift: 0.04
+optics:
+  halation_strength: 0.14
+  halation_threshold: 0.72
+  halation_radius: 16.0
+  bloom_strength: 0.09
+  bloom_radius: 24.0
+  grain_amount: 0.024
+  grain_size: 1.05
+  vignette_strength: 0.18
+  output_sharpen: 0.16
+local:
+  sky_ev: -0.88
+  sky_temp: -0.08
+  sky_end_y: 0.4
+  subject_cx: 0.52
+  subject_cy: 0.54
+  subject_radius: 0.37
+  subject_ev: 0.62
+  subject_warmth: 0.03
