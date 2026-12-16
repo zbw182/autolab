@@ -118,18 +118,80 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     }
 
     // ========================================================================
-    // Stage 3: Linear Shadow Shaping + Troy Sobotka's AgX View Transform
+    // Stage 3: Linear Shadow/Highlight Recovery + Troy Sobotka's AgX View Transform
     // ========================================================================
     let sh_lift = look.tone.shadow_lift;
-    if sh_lift.abs() > 1e-4 {
+    let hl_adj = look.tone.highlights;
+    if sh_lift.abs() > 1e-4 || hl_adj.abs() > 1e-4 {
         work.data.par_chunks_exact_mut(3).for_each(|px| {
             let luma = (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]).max(1e-6);
-            let sw = (-luma / 0.14).exp();
-            let gain = 2.0f32.powf(sh_lift * 1.4 * sw);
+            let mut ev_delta = 0.0f32;
+            if sh_lift.abs() > 1e-4 {
+                // Smooth shadow mask peaking in deep shadows (luma < 0.18)
+                let sw = (-luma / 0.16).exp();
+                ev_delta += sh_lift * 1.65 * sw;
+            }
+            if hl_adj.abs() > 1e-4 {
+                // Smooth highlight mask activating cleanly above mid-gray (luma > 0.22)
+                let hw = ((luma - 0.18) / (luma + 0.35)).clamp(0.0, 1.0);
+                ev_delta += hl_adj * 1.35 * hw;
+            }
+            let gain = 2.0f32.powf(ev_delta);
             px[0] *= gain;
             px[1] *= gain;
             px[2] *= gain;
         });
+    }
+
+    // Stage 3b: Luminance-Aware Local Masking (Sky Gradient + Radial Subject Dodge)
+    let lm = &look.local;
+    if lm.sky_ev.abs() > 1e-4
+        || lm.sky_temp.abs() > 1e-4
+        || lm.subject_ev.abs() > 1e-4
+        || lm.subject_warmth.abs() > 1e-4
+    {
+        let sky_end = lm.sky_end_y.clamp(0.15, 0.70);
+        let rad = lm.subject_radius.clamp(0.10, 0.65);
+        let inv_r2 = 1.0 / (rad * rad);
+        let wf = w.max(1) as f32;
+        let hf = h.max(1) as f32;
+
+        work.data
+            .par_chunks_exact_mut(3)
+            .enumerate()
+            .for_each(|(i, px)| {
+                let x = (i % w) as f32 / wf;
+                let y = (i / w) as f32 / hf;
+                let luma = (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]).max(1e-6);
+
+                // 1. Luminance-aware sky mask (only affects bright sky pixels near top, protects dark cliffs/trees/heads)
+                if (lm.sky_ev.abs() > 1e-4 || lm.sky_temp.abs() > 1e-4) && y < sky_end * 1.35 {
+                    let y_w = (1.0 - y / sky_end).clamp(0.0, 1.0);
+                    let y_smooth = y_w * y_w * (3.0 - 2.0 * y_w);
+                    let lum_w = ((luma - 0.14) / 0.24).clamp(0.0, 1.0);
+                    let m = y_smooth * lum_w;
+                    if m > 1e-4 {
+                        let g = 2.0f32.powf(lm.sky_ev * m);
+                        px[0] *= g * (1.0 + 0.18 * lm.sky_temp * m);
+                        px[1] *= g;
+                        px[2] *= g * (1.0 - 0.22 * lm.sky_temp * m);
+                    }
+                }
+
+                // 2. Smooth radial subject spotlight (gentle Gaussian dodge + subtle warmth on hero subject)
+                if lm.subject_ev.abs() > 1e-4 || lm.subject_warmth.abs() > 1e-4 {
+                    let dx = (x - lm.subject_cx) * 1.15;
+                    let dy = y - lm.subject_cy;
+                    let d2 = (dx * dx + dy * dy) * inv_r2;
+                    if d2 < 4.5 {
+                        let m = (-0.5 * d2).exp();
+                        let g = 2.0f32.powf(lm.subject_ev * m);
+                        px[0] *= g * (1.0 + 0.12 * lm.subject_warmth * m);
+                        px[1] *= g * (1.0 + 0.03 * lm.subject_warmth * m);
+                        px[2] *= g * (1.0 - 0.12 * lm.subject_warmth * m);
+                    }
+                }
+            });
     }
 
     let dr_adapt = ((6.2 - analysis.dynamic_range_stops) * 0.018).clamp(-0.05, 0.07);
@@ -137,13 +199,19 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     let hl_roll = look.tone.highlight_rolloff;
     let bp = look.tone.black_point;
 
+    // White-point anchor: scale AgX diffuse peak so clean clouds/highlights reach ~0.97 instead of dull 0.85 gray
+    let ref_peak = agx_tonemap([2.2, 2.2, 2.2], eff_contrast, hl_roll, 0.94)[0].clamp(0.78, 0.99);
+    let wp_scale = (0.975 / ref_peak).clamp(1.0, 1.14);
+
     let mut srgb = RgbBuffer::new(w, h);
     srgb.data
         .par_chunks_exact_mut(3)
         .zip(work.data.par_chunks_exact(3))
         .for_each(|(dst, src)| {
-            // AgX maps linear scene-referred RGB -> display sRGB with natural highlight rolloff
-            let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.84);
+            let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.94);
+            mapped[0] = (mapped[0] * wp_scale).clamp(0.0, 1.0);
+            mapped[1] = (mapped[1] * wp_scale).clamp(0.0, 1.0);
+            mapped[2] = (mapped[2] * wp_scale).clamp(0.0, 1.0);
             if bp > 0.0 {
                 let denom = (1.0 - bp).max(1e-3);
                 mapped[0] = ((mapped[0] - bp) / denom).clamp(0.0, 1.0);
@@ -154,6 +222,30 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             dst[1] = mapped[1];
             dst[2] = mapped[2];
         });
+
+    // Optional Atmospheric Dehaze (cuts fog/mist veiling glare + restores color depth)
+    let dehaze = look.tone.dehaze.clamp(-0.5, 1.0);
+    if dehaze.abs() > 1e-4 {
+        let sigma_d = ((w.max(h) as f32) / 36.0).max(12.0);
+        let dark: Vec<f32> = srgb
+            .data
+            .chunks_exact(3)
+            .map(|px| px[0].min(px[1]).min(px[2]))
+            .collect();
+        let veiling = gaussian_blur_plane(&dark, w, h, sigma_d);
+        let airlight = 0.94f32;
+        srgb.data
+            .par_chunks_exact_mut(3)
+            .enumerate()
+            .for_each(|(i, px)| {
+                let veil = veiling[i].clamp(0.0, 0.78);
+                let t = (1.0 - dehaze * 0.62 * veil).clamp(0.32, 1.35);
+                for ch in px.iter_mut() {
+                    let recovered = ((*ch - airlight) / t + airlight).clamp(0.0, 1.0);
+                    *ch = recovered;
+                }
+            });
+    }
 
     // ========================================================================
     // Stage 4: Custom Per-Channel & Master Tone Curves (Lightroom PV2012-style)
@@ -248,6 +340,10 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             * (c / 0.04).clamp(0.0, 1.0)
             * ((0.18 - c) / 0.12).clamp(0.0, 1.0)
             * (l / 0.25).clamp(0.0, 1.0);
+        // Correct Sony 3x3 matrix +3° yellow-olive skin shift back toward warm rosy Portra skin
+        if look.color.skin_protect > 0.3 && skin_w > 0.01 {
+            hh -= 3.5 * skin_w * look.color.skin_protect;
+        }
         let skin_shield = 1.0 - look.color.skin_protect * skin_w;
 
         // 1. 6-Axis Perceptual OKLCh Color Mixer

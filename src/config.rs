@@ -57,6 +57,8 @@ impl Default for WhiteBalanceConfig {
 pub struct ToneConfig {
     pub contrast: f32,
     pub shadow_lift: f32,
+    pub highlights: f32,
+    pub dehaze: f32,
     pub highlight_rolloff: f32,
     pub black_point: f32,
     pub matte_lift: f32,
@@ -68,6 +70,8 @@ impl Default for ToneConfig {
         Self {
             contrast: 1.08,
             shadow_lift: 0.0,
+            highlights: 0.0,
+            dehaze: 0.0,
             highlight_rolloff: 0.35,
             black_point: 0.0,
             matte_lift: 0.02,
@@ -214,6 +218,42 @@ pub struct ToneCurvesConfig {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
+pub struct LocalMaskConfig {
+    /// Luminance-aware top sky gradient EV adjustment (-1.5 .. +0.5)
+    pub sky_ev: f32,
+    /// Sky gradient temperature shift (-0.3 cooler blue .. +0.3 warmer golden)
+    pub sky_temp: f32,
+    /// Vertical extent of sky gradient from top (0.15 .. 0.65, default 0.42)
+    pub sky_end_y: f32,
+    /// Radial subject spotlight center X (0.0..1.0, default 0.5)
+    pub subject_cx: f32,
+    /// Radial subject spotlight center Y (0.0..1.0, default 0.52)
+    pub subject_cy: f32,
+    /// Radial subject spotlight radius (0.10..0.60, default 0.28)
+    pub subject_radius: f32,
+    /// Radial subject EV dodge (-0.5 .. +1.2)
+    pub subject_ev: f32,
+    /// Radial subject warmth shift (-0.2 .. +0.2)
+    pub subject_warmth: f32,
+}
+
+impl Default for LocalMaskConfig {
+    fn default() -> Self {
+        Self {
+            sky_ev: 0.0,
+            sky_temp: 0.0,
+            sky_end_y: 0.42,
+            subject_cx: 0.5,
+            subject_cy: 0.52,
+            subject_radius: 0.28,
+            subject_ev: 0.0,
+            subject_warmth: 0.0,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LookProfile {
     pub name: String,
     pub description: String,
@@ -225,6 +265,7 @@ pub struct LookProfile {
     pub split_tone: SplitToneConfig,
     pub color: ColorConfig,
     pub optics: OpticsConfig,
+    pub local: LocalMaskConfig,
 }
 
 impl Default for LookProfile {
@@ -240,6 +281,7 @@ impl Default for LookProfile {
             split_tone: SplitToneConfig::default(),
             color: ColorConfig::default(),
             optics: OpticsConfig::default(),
+            local: LocalMaskConfig::default(),
         }
     }
 }

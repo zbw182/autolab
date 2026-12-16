@@ -6,3 +6,5 @@
 *.arw
 *.autolab.json
 .DS_Store
+__pycache__/
+*.pyc
