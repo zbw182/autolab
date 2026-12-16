@@ -57,20 +57,18 @@ def compute_edit_scopes(edit_jpg_bytes: bytes, recipe: dict[str, Any]) -> dict[s
     subj_luma = round(ImageStat.Stat(gray.crop((x0, y0, x1, y1))).mean[0] / 255.0, 3)
 
     flags: list[str] = []
-    if p02 > 0.082:
-        flags.append(f"FLAT_MILKY_SHADOWS (p02={p02} > 0.082 — anchor black_point & cut matte_lift/shadow_lift)")
-    if (p10 - p02) < 0.025 and p02 > 0.065:
-        flags.append(f"COMPRESSED_SHADOW_TOE (p10-p02={round(p10-p02, 3)})")
-    if (p90 - p10) < 0.42:
+    if p02 > 0.11:
+        flags.append(f"FLAT_MILKY_SHADOWS (p02={p02} > 0.11 — gently anchor black_point without crushing foliage/clothes)")
+    if (p90 - p10) < 0.36:
         flags.append(f"LOW_CONTRAST_SPREAD (p90-p10={round(p90-p10, 3)})")
-    if pct_crushed > 12.0:
-        flags.append(f"CRUSHED_BLACKS ({pct_crushed}% < 3%)")
+    if pct_crushed > 10.0:
+        flags.append(f"CRUSHED_BLACKS ({pct_crushed}% < 3% — raise shadow_lift & cut black_point/contrast!)")
     if pct_clipped > 10.0:
         flags.append(f"CLIPPED_HIGHLIGHTS ({pct_clipped}% > 97%)")
-    if subj_luma > 0.48:
-        flags.append(f"OVEREXPOSED_SUBJECT (subject_region_mean_luma={subj_luma} > 0.48 — cut ev_bias & local.subject_ev!)")
-    if p50 > 0.46:
-        flags.append(f"OVEREXPOSED_MIDTONES (p50={p50} > 0.46 — pull auto_exposure.ev_bias down!)")
+    if subj_luma > 0.62 and pct_clipped > 3.0:
+        flags.append(f"OVEREXPOSED_SUBJECT (subject_region_mean_luma={subj_luma} & clipped={pct_clipped}% — ease ev_bias/highlights)")
+    if p50 > 0.56:
+        flags.append(f"OVEREXPOSED_MIDTONES (p50={p50} > 0.56 — ease auto_exposure.ev_bias)")
 
     return {
         "luma_percentiles": {"p02": p02, "p10": p10, "p50": p50, "p90": p90, "p98": p98},
@@ -143,9 +141,13 @@ Set `"pass": true` ONLY if `overall_score >= 8.7` AND every single dimension is 
 
 When `"pass": false` (or when polish can meaningfully elevate the frame), output **SPARSE `recipe_patches`** — a flat JSON map of ONLY the exact dot-path parameters you want to change (e.g. `{"tone.black_point": 0.022, "tone.shadow_lift": 0.12, "tone.contrast": 1.24, "tone.dehaze": 0.35, "local.subject_cy": 0.46}`)!
 - **Why sparse patches:** Everything you do NOT list stays 100% locked to the best recipe so far (preserving Kohki RGB curves, calibration, and every parameter that already works!).
+- **BACKLIT GOLDEN-HOUR & CLEAN SKIN GATE (CRITICAL):**
+  - Compare the subject's face luminance and shadow detail in IMAGE 2 vs IMAGE 1 (SOOC): if IMAGE 2 **darkened a luminous face into muddy brown/reddish-brown** OR **crushed dark hoodies, trousers, or green foliage into pitch-black voids**, you MUST IMMEDIATELY reject (`tonal_architecture <= 6.2`, `skin_and_naturalness <= 6.2`, `pass = false`)!
+  - Fix by raising `tone.shadow_lift` (`+0.25..+0.55`), easing `tone.contrast` (`1.00..1.14`), lowering `tone.black_point` (`0.0..0.008`), keeping airy golden-hour glow intact, and using a gentle `local.subject_ev` (`+0.15..+0.32`) if the subject is backlit!
 - Check `RENDERED_EDIT_SCOPES` carefully:
-  - If `scope_flags` flags `OVEREXPOSED_SUBJECT` (`subject_region_mean_luma > 0.48`) or `OVEREXPOSED_MIDTONES` (`p50 > 0.46`), the portrait/scene is TOO BRIGHT/WASHED OUT — you MUST pull `auto_exposure.ev_bias` down by `-0.25..-0.55`, cut `local.subject_ev` down to `0.0..0.15`, apply `tone.highlights` (`-0.35..-0.70`), and score `tonal_architecture <= 6.8` until fixed!
-  - If `scope_flags` flags `FLAT_MILKY_SHADOWS` (`p02 > 0.082`) or `LOW_CONTRAST_SPREAD`, anchor blacks gently (`tone.matte_lift` down to `0.0..0.008`, subtle `tone.black_point`, `tone.dehaze`) without blindly crushing midtones!
+  - If `scope_flags` flags `CRUSHED_BLACKS`, lift shadows and ease contrast/black_point immediately!
+  - If `scope_flags` flags `OVEREXPOSED_SUBJECT` or `OVEREXPOSED_MIDTONES`, ease `auto_exposure.ev_bias` and apply `tone.highlights` (`-0.30..-0.65`) without crushing shadows.
+  - NEVER reward harsh global contrast/saturation over clean luminous skin and natural shadow roll-off!
 
 Return ONLY a valid JSON object matching this exact schema:
 {
