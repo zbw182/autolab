@@ -45,12 +45,12 @@ CRITICAL COLORIST RULES:
 - Watch out for high-contrast / backlit / golden-hour / night scenes: protect specular highlights (`highlight_rolloff`, `highlight_protect`) and keep deep night shadows rich instead of noisy gray.
 - Protect human skin tones whenever a person is present (`skin_protect: 0.80–0.90`).
 - Available `autolab` base looks — **ROUTE BY GENRE (NEVER force urban street presets onto nature/alpine landscapes!)**:
+  - `golden_hour`: **MANDATORY default for sunny, golden-hour, sunset, backlit, and warm outdoor portraits** — native AgX warm glow (zero shadow-crushing Lightroom curves or `green_hue +100` distortion, zero auto-WB neutralization, glowing golden rim light, rosy luminous skin, airy shadows).
   - `landscape_natural`: **MANDATORY default for alpine/mountain/lake/forest/nature/vista landscapes & natural travel scenes** — clean neutral calibration, open shadows (no `[37->7]` crush, no matte slab), true lush evergreens, luminous glacial turquoise water, pure neutral-white snow & clouds.
-  - `kohki`: Kohki KS Classic I — signature luminous Japanese film look for **portraits & urban/daylight street**
-  - `ks_classic_2` / `ks_classic_3`: Richer/punchier Kohki film look for **urban street & moody editorial scenes** (NEVER use on alpine lakes/forests/snow!)
-  - `ks_mod_1` / `ks_mod_2`: Modern clean/moody Kohki for **portraits & urban travel**
-  - `balmy` / `balmy_2`: Kohki Balmy — warm golden-hour & sunlit airy **portraits**
-  - `brisker` / `brisker_2`: Kohki Brisker — cool, crisp, moody **urban architecture / blue-hour city / rainy street / portraits** (NEVER use on green forests/turquoise lakes!)
+  - `kohki`: Kohki KS Classic I — signature luminous Japanese film look for **overcast/shaded portraits & urban/daylight street**
+  - `ks_classic_2` / `ks_classic_3`: Richer/punchier Kohki film look for **urban street & moody editorial scenes** (NEVER use on alpine lakes/forests/snow or sunny golden-hour portraits!)
+  - `ks_mod_1` / `ks_mod_2`: Modern clean/moody Kohki for **shaded portraits & urban travel**
+  - `brisker` / `brisker_2`: Kohki Brisker — cool, crisp, moody **urban architecture / blue-hour city / rainy street / shaded courtyard portraits** (NEVER use on green forests/turquoise lakes or warm golden-hour portraits!)
   - (Only use `halsbana` or `mighty` for extreme neon/night club scenes.)
 
 Parameter ranges for `basic_adjustments` (direct `autolab` YAML mapping):

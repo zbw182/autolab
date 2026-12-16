@@ -1,0 +1,77 @@
+name: golden_hour
+description: Native AgX-calibrated golden-hour & sunny portrait look (warm glowing sun, rosy luminous skin, open sunlit shadows, zero double-tonemap crush or Lightroom calibration distortion).
+auto_exposure:
+  enabled: true
+  target_key: 0.185
+  ev_bias: 0.10
+  highlight_protect: 0.92
+white_balance:
+  auto_correct_strength: 0.0
+  temp_shift: 0.09
+  tint_shift: 0.02
+tone:
+  contrast: 1.03
+  shadow_lift: 0.28
+  highlights: -0.15
+  dehaze: 0.0
+  highlight_rolloff: 0.52
+  black_point: 0.0
+  matte_lift: 0.004
+  micro_contrast: 0.04
+split_tone:
+  shadow_hue: 32.0
+  shadow_sat: 0.06
+  midtone_hue: 38.0
+  midtone_sat: 0.03
+  highlight_hue: 40.0
+  highlight_sat: 0.14
+  balance: 0.15
+color:
+  saturation: 1.06
+  vibrance: 0.12
+  color_density: 0.15
+  skin_protect: 0.82
+  hsl:
+    red:
+      hue_shift: 2.0
+      sat_scale: 1.04
+      lum_shift: 0.02
+    orange:
+      hue_shift: 0.0
+      sat_scale: 1.03
+      lum_shift: 0.05
+    yellow:
+      hue_shift: -4.0
+      sat_scale: 1.12
+      lum_shift: 0.04
+    green:
+      hue_shift: -6.0
+      sat_scale: 0.98
+      lum_shift: 0.04
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    blue:
+      hue_shift: -2.0
+      sat_scale: 0.96
+      lum_shift: 0.02
+optics:
+  halation_strength: 0.10
+  halation_threshold: 0.78
+  halation_radius: 16.0
+  bloom_strength: 0.08
+  bloom_radius: 28.0
+  grain_amount: 0.008
+  grain_size: 1.1
+  vignette_strength: 0.06
+  output_sharpen: 0.08
+local:
+  sky_ev: 0.0
+  sky_temp: 0.08
+  sky_end_y: 0.35
+  subject_cx: 0.5
+  subject_cy: 0.48
+  subject_radius: 0.28
+  subject_ev: 0.12
+  subject_warmth: 0.04
