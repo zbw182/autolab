@@ -48,7 +48,20 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
 
     let mut work = linear.clone();
     work.data.par_chunks_exact_mut(3).for_each(|px| {
-        let scaled = [px[0] * ev_mult, px[1] * ev_mult, px[2] * ev_mult];
+        // Highlight reconstruction: smoothly desaturate near-clipped RAW channels toward
+        // neutral luminance peak so pulling highlights down NEVER produces magenta skies or banding.
+        let max_raw = px[0].max(px[1]).max(px[2]);
+        let mut r = px[0];
+        let mut g = px[1];
+        let mut b = px[2];
+        if max_raw > 0.78 {
+            let t = ((max_raw - 0.78) / 0.18).clamp(0.0, 1.0);
+            let blend = t * t * (3.0 - 2.0 * t);
+            r = r * (1.0 - blend) + max_raw * blend;
+            g = g * (1.0 - blend) + max_raw * blend;
+            b = b * (1.0 - blend) + max_raw * blend;
+        }
+        let scaled = [r * ev_mult, g * ev_mult, b * ev_mult];
         let adapted = mat3_mul_vec(&combined_mat, scaled);
         let safe = gamut_compress_linear(adapted);
         px[0] = safe[0];
@@ -132,9 +145,15 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
                 ev_delta += sh_lift * 1.65 * sw;
             }
             if hl_adj.abs() > 1e-4 {
-                // Smooth highlight mask activating cleanly above mid-gray (luma > 0.22)
-                let hw = ((luma - 0.18) / (luma + 0.35)).clamp(0.0, 1.0);
-                ev_delta += hl_adj * 1.35 * hw;
+                // Smooth highlight mask activating cleanly above mid-gray (luma > 0.22),
+                // tapering gently for already-clipped specular white (> 1.6) to avoid dingy gray/banding rings.
+                let hw_rise = ((luma - 0.18) / (luma + 0.35)).clamp(0.0, 1.0);
+                let hw_taper = if hl_adj < 0.0 && luma > 1.3 {
+                    (1.0 / (1.0 + (luma - 1.3) * 0.45)).clamp(0.35, 1.0)
+                } else {
+                    1.0
+                };
+                ev_delta += hl_adj * 1.25 * hw_rise * hw_taper;
             }
             let gain = 2.0f32.powf(ev_delta);
             px[0] *= gain;
