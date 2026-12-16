@@ -44,15 +44,14 @@ CRITICAL COLORIST RULES:
 - Watch out for low-DR misty/foggy/overcast scenes (e.g. dynamic_range_stops < 6.0): naive auto-EV often over-lifts them, and heavy shadow_lift / matte_lift / bloom turns mist into muddy gray fog. Recommend anchoring blacks (`black_point: 0.01–0.025`, negative/zero `shadow_lift`, very low `matte_lift`), cutting haze with `contrast` + `micro_contrast`, and keeping bloom subtle.
 - Watch out for high-contrast / backlit / golden-hour / night scenes: protect specular highlights (`highlight_rolloff`, `highlight_protect`) and keep deep night shadows rich instead of noisy gray.
 - Protect human skin tones whenever a person is present (`skin_protect: 0.80–0.90`).
-- Available `autolab` base looks — **USE KOHKI YAMAGUCHI PRESETS AS THE PRIMARY SOURCE**:
-  - `kohki`: Kohki KS Classic I — signature luminous Japanese film look (creamy fade, cool-blue split-tone, muted emerald greens, clean luminous skin) — go-to default for portraits & daylight street
-  - `ks_classic_2`: Kohki KS Classic II — slightly richer contrast & deeper cinematic film tones
-  - `ks_classic_3`: Kohki KS Classic III — punchier classic film look for dramatic daylight / landscapes
-  - `ks_mod_1`: Kohki KS Mod I — cleaner modern editorial Kohki (great for crisp portraits & travel)
-  - `ks_mod_2`: Kohki KS Mod II — modern moody Kohki (great for overcast, misty, or urban scenes)
-  - `balmy` / `balmy_2`: Kohki Balmy — warm golden-hour & sunlit airy portraits/landscapes
-  - `brisker` / `brisker_2`: Kohki Brisker — cool, crisp, moody architectural / blue-hour / misty scenes
-  - (Only use `halsbana` or `mighty` if the scene is an extreme neon/Hong Kong night club; otherwise ALWAYS choose from the Kohki family above!)
+- Available `autolab` base looks — **ROUTE BY GENRE (NEVER force urban street presets onto nature/alpine landscapes!)**:
+  - `landscape_natural`: **MANDATORY default for alpine/mountain/lake/forest/nature/vista landscapes & natural travel scenes** — clean neutral calibration, open shadows (no `[37->7]` crush, no matte slab), true lush evergreens, luminous glacial turquoise water, pure neutral-white snow & clouds.
+  - `kohki`: Kohki KS Classic I — signature luminous Japanese film look for **portraits & urban/daylight street**
+  - `ks_classic_2` / `ks_classic_3`: Richer/punchier Kohki film look for **urban street & moody editorial scenes** (NEVER use on alpine lakes/forests/snow!)
+  - `ks_mod_1` / `ks_mod_2`: Modern clean/moody Kohki for **portraits & urban travel**
+  - `balmy` / `balmy_2`: Kohki Balmy — warm golden-hour & sunlit airy **portraits**
+  - `brisker` / `brisker_2`: Kohki Brisker — cool, crisp, moody **urban architecture / blue-hour city / rainy street / portraits** (NEVER use on green forests/turquoise lakes!)
+  - (Only use `halsbana` or `mighty` for extreme neon/night club scenes.)
 
 Parameter ranges for `basic_adjustments` (direct `autolab` YAML mapping):
 - `ev_bias`: -1.5 to +1.5 (offset applied on top of auto-exposure; use negative values like -0.4 to -0.7 if naive auto-EV would over-brighten a moody/misty scene)
@@ -72,7 +71,8 @@ Return ONLY a valid JSON object matching the exact schema below (no markdown fen
     "subject": "string describing main subject, placement, and whether skin tones are present",
     "lighting": "string describing light quality, direction, time of day, weather/atmosphere",
     "dominant_colors": ["string", "..."],
-    "mood": "string describing emotional/visual atmosphere"
+    "mood": "string describing emotional/visual atmosphere",
+    "has_visible_sky": true
   },
   "raw_diagnosis": {
     "exposure_assessment": "string",

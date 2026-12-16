@@ -1,0 +1,77 @@
+name: landscape_natural
+description: Clean Provia/Portra-inspired natural landscape & alpine travel base look (open shadows, neutral calibration, true greens & glacial water, pure white snow).
+auto_exposure:
+  enabled: true
+  target_key: 0.175
+  ev_bias: 0.0
+  highlight_protect: 0.90
+white_balance:
+  auto_correct_strength: 0.12
+  temp_shift: 0.0
+  tint_shift: 0.0
+tone:
+  contrast: 1.04
+  shadow_lift: 0.22
+  highlights: -0.25
+  dehaze: 0.05
+  highlight_rolloff: 0.42
+  black_point: 0.0
+  matte_lift: 0.0
+  micro_contrast: 0.06
+split_tone:
+  shadow_hue: 210.0
+  shadow_sat: 0.0
+  midtone_hue: 40.0
+  midtone_sat: 0.0
+  highlight_hue: 42.0
+  highlight_sat: 0.0
+  balance: 0.0
+color:
+  saturation: 1.06
+  vibrance: 0.10
+  color_density: 0.14
+  skin_protect: 0.75
+  hsl:
+    red:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    orange:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.02
+    yellow:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.02
+    green:
+      hue_shift: 0.0
+      sat_scale: 1.04
+      lum_shift: 0.03
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 1.06
+      lum_shift: 0.02
+    blue:
+      hue_shift: 0.0
+      sat_scale: 1.02
+      lum_shift: 0.0
+optics:
+  halation_strength: 0.0
+  halation_threshold: 0.85
+  halation_radius: 12.0
+  bloom_strength: 0.02
+  bloom_radius: 20.0
+  grain_amount: 0.006
+  grain_size: 1.0
+  vignette_strength: 0.06
+  output_sharpen: 0.08
+local:
+  sky_ev: 0.0
+  sky_temp: 0.0
+  sky_end_y: 0.35
+  subject_cx: 0.5
+  subject_cy: 0.5
+  subject_radius: 0.25
+  subject_ev: 0.0
+  subject_warmth: 0.0

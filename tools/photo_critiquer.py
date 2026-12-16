@@ -141,6 +141,14 @@ Set `"pass": true` ONLY if `overall_score >= 8.7` AND every single dimension is 
 
 When `"pass": false` (or when polish can meaningfully elevate the frame), output **SPARSE `recipe_patches`** — a flat JSON map of ONLY the exact dot-path parameters you want to change (e.g. `{"tone.black_point": 0.022, "tone.shadow_lift": 0.12, "tone.contrast": 1.24, "tone.dehaze": 0.35, "local.subject_cy": 0.46}`)!
 - **Why sparse patches:** Everything you do NOT list stays 100% locked to the best recipe so far (preserving Kohki RGB curves, calibration, and every parameter that already works!).
+- **LANDSCAPE & NATURAL TRAVEL COLOR CRAFT GATE (CRITICAL for mountains/lakes/forests/nature):**
+  - Compare IMAGE 2 directly against IMAGE 1 (SOOC)! Your goal is a **luminous, airy, natural National Geographic / Provia / Portra landscape** that clearly improves on SOOC — NEVER a dark, crunchy, moody street-noir edit!
+  - Immediately reject (`tonal_architecture <= 6.2` or `color_harmony <= 6.2`, `pass = false`) if IMAGE 2:
+    - Crushes evergreen pine forests, valley floors, or foreground rocks into `#000000` ink-black voids OR muddy lifted matte gray
+    - Mutates glacial turquoise/emerald water into dark murky steel-blue or chalky cyan
+    - Pollutes white snow, glaciers, or clouds with a cyan/blue highlight or sky tint (`highlight_hue: 200..230` or strong negative `sky_temp`)
+    - Applies a dark top-edge `sky_ev` gradient on a frame with **NO visible sky** (darkening upper trees/cliffs!), OR over-darkens a daylight sky into fake electric polarized blue (`sky_ev < -0.35`)
+    - Looks crunchy/over-sharpened/HDR (`micro_contrast > 0.12` or harsh shadows on gravel/boulders)
 - **BACKLIT GOLDEN-HOUR & CLEAN SKIN GATE (CRITICAL):**
   - Compare the subject's face luminance and shadow detail in IMAGE 2 vs IMAGE 1 (SOOC): if IMAGE 2 **darkened a luminous face into muddy brown/reddish-brown** OR **crushed dark hoodies, trousers, or green foliage into pitch-black voids**, you MUST IMMEDIATELY reject (`tonal_architecture <= 6.2`, `skin_and_naturalness <= 6.2`, `pass = false`)!
   - Fix by raising `tone.shadow_lift` (`+0.25..+0.55`), easing `tone.contrast` (`1.00..1.14`), lowering `tone.black_point` (`0.0..0.008`), keeping airy golden-hour glow intact, and using a gentle `local.subject_ev` (`+0.15..+0.32`) if the subject is backlit!
