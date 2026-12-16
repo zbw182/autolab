@@ -2,9 +2,9 @@ name: daniel_golden_hour
 description: "Authentic @danielzhengphotography golden-hour portrait DNA: high-key creamy white-to-aqua (170 deg) sky, blazing molten-orange sunlit field, luminous peach skin, deep warm-anchored blacks, and dreamy backlit bloom."
 auto_exposure:
   enabled: true
-  target_key: 0.22
-  ev_bias: 0.25
-  highlight_protect: 0.40
+  target_key: 0.24
+  ev_bias: 0.40
+  highlight_protect: 0.38
 white_balance:
   auto_correct_strength: 0.0
   temp_shift: 0.05
@@ -17,14 +17,14 @@ calibration:
   blue_hue: -42.0
   blue_sat: 20.0
 tone:
-  contrast: 1.14
-  shadow_lift: 0.22
+  contrast: 1.18
+  shadow_lift: 0.14
   highlights: 0.05
-  dehaze: 0.0
-  highlight_rolloff: 0.24
-  black_point: 0.010
+  dehaze: 0.08
+  highlight_rolloff: 0.22
+  black_point: 0.016
   matte_lift: 0.0
-  micro_contrast: 0.08
+  micro_contrast: 0.10
 split_tone:
   shadow_hue: 28.0
   shadow_sat: 0.06
@@ -45,24 +45,24 @@ color:
       lum_shift: 0.03
     orange:
       hue_shift: -2.0
-      sat_scale: 1.08
-      lum_shift: 0.12
+      sat_scale: 1.12
+      lum_shift: 0.13
     yellow:
       hue_shift: -14.0
-      sat_scale: 1.22
-      lum_shift: 0.07
+      sat_scale: 1.24
+      lum_shift: 0.08
     green:
       hue_shift: -20.0
       sat_scale: 0.90
       lum_shift: -0.04
     cyan:
       hue_shift: -12.0
-      sat_scale: 1.15
-      lum_shift: 0.08
+      sat_scale: 1.18
+      lum_shift: 0.12
     blue:
-      hue_shift: -32.0
-      sat_scale: 0.95
-      lum_shift: 0.10
+      hue_shift: -34.0
+      sat_scale: 0.98
+      lum_shift: 0.14
 optics:
   halation_strength: 0.13
   halation_threshold: 0.76
@@ -71,8 +71,8 @@ optics:
   bloom_radius: 34.0
   grain_amount: 0.005
   grain_size: 1.0
-  vignette_strength: 0.06
-  output_sharpen: 0.14
+  vignette_strength: 0.0
+  output_sharpen: 0.15
 local:
   sky_ev: 0.0
   sky_temp: -0.06

@@ -45,7 +45,7 @@ CRITICAL COLORIST RULES:
 - Watch out for high-contrast / backlit / golden-hour / night scenes: protect specular highlights (`highlight_rolloff`, `highlight_protect`) and keep deep night shadows rich instead of noisy gray.
 - Protect human skin tones whenever a person is present (`skin_protect: 0.80–0.90`).
 - Available `autolab` base looks — **ROUTE BY GENRE (NEVER force urban street presets onto nature/alpine landscapes!)**:
-  - `golden_hour`: **MANDATORY default for sunny, golden-hour, sunset, backlit, and warm outdoor portraits** — native AgX warm glow (zero shadow-crushing Lightroom curves or `green_hue +100` distortion, zero auto-WB neutralization, glowing golden rim light, rosy luminous skin, airy shadows).
+  - `daniel_golden_hour`: **MANDATORY default for sunny, golden-hour, sunset, backlit, and warm outdoor portraits** — authentic `@danielzhengphotography` DNA (high-key glowing creamy-white to `170°` pastel-aqua sky, molten golden-orange sunlit field, luminous peach skin, deep warm-anchored blacks, dreamy backlit bloom, zero vignette).
   - `landscape_natural`: **MANDATORY default for alpine/mountain/lake/forest/nature/vista landscapes & natural travel scenes** — clean neutral calibration, open shadows (no `[37->7]` crush, no matte slab), true lush evergreens, luminous glacial turquoise water, pure neutral-white snow & clouds.
   - `kohki`: Kohki KS Classic I — signature luminous Japanese film look for **overcast/shaded portraits & urban/daylight street**
   - `ks_classic_2` / `ks_classic_3`: Richer/punchier Kohki film look for **urban street & moody editorial scenes** (NEVER use on alpine lakes/forests/snow or sunny golden-hour portraits!)
