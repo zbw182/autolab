@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04750.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 13.49,
+  "exif": "DSC04750.ARW | SONY ILCE-1M2 \u00b7 FE 50-150mm F2 GM \u00b7 150mm \u00b7 f/2 \u00b7 1/320s \u00b7 ISO 125 \u00b7 2025-06-17 12:13 | embedded 640x958 (Rotate270) | decode=16ms | tx=2ms | 800 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 0.0,
+      "dynamic_range_stops": 4.800000190734863,
+      "log_mean_luma": 0.041760001331567764,
+      "median_luma": 0.039570000022649765,
+      "p01": 0.01042999979108572,
+      "p05": 0.014519999735057354,
+      "p95": 0.18197999894618988,
+      "p99": 0.2913399934768677,
+      "p995": 0.3176400065422058,
+      "recommended_ev": 0.17000000178813934,
+      "regime": "night_urban",
+      "sharpness_score": 36.0099983215332,
+      "wb_gains": [
+        1.0061999559402466,
+        1.0,
+        0.9828000068664551
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "DSC04750.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04750.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Young woman with curly hair seated outdoors wearing an ornate red dress, positioned centrally with soft skin tones and eye makeup, posed in front of a fountain edge.",
+    "lighting": "Diffused overcast/open shade daylight, soft directional top light, low glare, extremely smooth roll-off with creamy f/2 background bokeh.",
+    "dominant_colors": [
+      "crimson red",
+      "hydrangea purple/periwinkle",
+      "foliage green",
+      "warm bronze skin tones"
+    ],
+    "mood": "Lush, romantic, editorial summer afternoon with a vibrant yet painterly film feel."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Sensibly exposed RAW with no highlight clipping (p995 at ~0.32) and zero crushed shadows, but flat midtone contrast due to soft diffused daylight.",
+    "contrast_and_atmosphere": "Dynamic range is compressed (~4.8 stops) across the scene; the image currently looks hazy and lacks depth, requiring black point anchoring and gentle midtone expansion.",
+    "white_balance_assessment": "Neutral daylight balance (wb_gains ~1.0, 1.0, 0.98), slightly cool in the greens and water; midtones and skin will benefit from a subtle warm glow.",
+    "dynamic_range_notes": "Low overall dynamic range due to soft lighting and diffuse hydrangea background; plenty of room to shape contrast without risking clipping.",
+    "risks_to_avoid": [
+      "Oversaturating the red dress into neon clipping",
+      "Over-brightening with auto-EV which would wash out the luminous skin",
+      "Muddy gray tones if blacks are not properly anchored"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.2,
+    "contrast": 1.22,
+    "black_point": 0.012,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.12,
+    "temp_shift": 0.03,
+    "tint_shift": -0.02,
+    "rationale": "Add slight exposure punch and anchor deep blacks while preserving delicate skin highlights; slight warm/emerald shift gives timeless editorial film richness."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I brings out luminous, creamy skin tones, softens harsh magenta casts, and gently mutes background greens/purples to make the red floral dress sing.",
+    "color_story": "Warm golden-amber skin tones harmonizing with rich crimson in the foreground, contrasted against soft pastel lavender and muted sage/emerald hydrangea foliage.",
+    "hsl_focus": [
+      "Protect and gently deepen reds to keep the dress rich and velvety without digital clipping",
+      "Shift lush background foliage slightly toward muted emerald/teal to create elegant separation",
+      "Retain pastel lavender and cornflower blue tones in the floral bokeh and necklace"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle edge warmth around the hair and fountain water specular highlights.",
+      "bloom": "Very low threshold bloom (0.08) to maintain the dreamy f/2 bokeh softness without clouding the model's eyes.",
+      "grain": "Fine 35mm organic film grain to texture the skin and out-of-focus background.",
+      "vignette": "Subtle optical vignette (-0.15) to focus viewer attention directly on the model."
+    },
+    "summary_recommendations": [
+      "Use Kohki KS Classic I with skin_protect set to ~0.85 to maintain natural bronze tones.",
+      "Anchor the blacks firmly at 0.012 to remove the overcast haziness and add depth to her curls.",
+      "Control red saturation carefully while allowing the deep crimson texture of the dress to remain punchy.",
+      "Keep fountain water reflections crisp using micro_contrast while letting the background hydrangeas melt into painterly bokeh."
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04350.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 13.4,
+  "exif": "DSC04350.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 16mm \u00b7 f/8 \u00b7 1/320s \u00b7 ISO 100 \u00b7 2025-06-17 06:48 | embedded 640x428 (Normal) | decode=13ms | tx=1ms | 432 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 1.659999966621399,
+      "dynamic_range_stops": 5.909999847412109,
+      "log_mean_luma": 0.05967999994754791,
+      "median_luma": 0.07017000019550323,
+      "p01": 0.004459999967366457,
+      "p05": 0.0073899999260902405,
+      "p95": 0.2531599998474121,
+      "p99": 0.26912999153137207,
+      "p995": 0.27452000975608826,
+      "recommended_ev": 1.465999960899353,
+      "regime": "balanced",
+      "sharpness_score": 148.44000244140625,
+      "wb_gains": [
+        1.01010000705719,
+        1.0,
+        0.980400025844574
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2880,
+        4320
+      ],
+      "extension": ".arw",
+      "filename": "DSC04350.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04350.ARW"
+  },
+  "scene_context": {
+    "genre": "architecture",
+    "subject": "Modern glass and steel skyscrapers converging vertically into a dense fog and overcast sky; no human skin tones present.",
+    "lighting": "Diffused, low-contrast early morning overcast and heavy mist wrapping the upper levels of the towers.",
+    "dominant_colors": [
+      "slate blue",
+      "steel gray",
+      "fog white",
+      "graphite black"
+    ],
+    "mood": "Minimalist, monumental, moody, and serene architectural contemplation."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "The linear raw telemetry indicates a compressed DR of only 5.91 stops with p995 capped at 0.27. Naive EV suggests +1.47 EV, which would violently over-expose the delicate fog gradients and turn the sky into a flat white blowout.",
+    "contrast_and_atmosphere": "Low intrinsic dynamic range due to thick mist. Needs controlled anchoring in the architectural shadows without losing the subtle atmospheric fade into the clouds.",
+    "white_balance_assessment": "Neutral daylight with slight cool overcast bias. Color temperature needs to remain cool and clinical to honor the steel and glass textures.",
+    "dynamic_range_notes": "Very low dynamic range (5.91 stops), zero clipped highlights, minor shadow containment at 1.66%. Highly sensitive to over-brightening.",
+    "risks_to_avoid": [
+      "Accepting naive recommended_ev (+1.47 EV), which would completely destroy the fog gradations.",
+      "Lifting shadows or matte excessively, turning deep structural lines into muddy washed-out gray.",
+      "Over-saturating glass reflections into unnatural cyan."
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.45,
+    "contrast": 1.22,
+    "black_point": 0.018,
+    "shadow_lift": -0.03,
+    "matte_lift": 0.005,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.16,
+    "temp_shift": -0.04,
+    "tint_shift": -0.02,
+    "rationale": "Applying a negative EV bias counters the aggressive auto-EV over-lift, while anchored black points and negative shadow lift give strong graphic presence to the steel geometry against the soft fog."
+  },
+  "creative_direction": {
+    "recommended_base_look": "brisker",
+    "why_this_look": "Kohki Brisker provides the optimal cool, crisp, architectural tonality, delivering clean cold glass reflections and deep cinematic slates without muddying the mist.",
+    "color_story": "Deep graphite and navy shadows anchoring the frame, steel-blue reflections across the grid facades, fading seamlessly into pure silver-white fog at the vanishing point.",
+    "hsl_focus": [
+      "Shift cyan/blue hues toward deep steel cobalt to accentuate architectural glazing.",
+      "Desaturate lingering warm tones in concrete to ensure a strict monochromatic/cool split.",
+      "Maintain neutral luminous whites in the center cloud bank."
+    ],
+    "optics_guidance": {
+      "halation": "Off (0.0) to preserve razor-sharp architectural edges.",
+      "bloom": "Minimal (0.04) focused exclusively on high-key fog falloff.",
+      "grain": "Fine 35mm subtle grain (0.12) to add organic micro-texture to vast sky areas.",
+      "vignette": "Subtle edge falloff (-0.15) to pull the viewer's eye up into the vertical apex."
+    },
+    "summary_recommendations": [
+      "Override naive auto-EV with -0.45 bias to retain cloud density and atmosphere.",
+      "Anchor black point to 0.018 to establish crisp structural contrast against the fog.",
+      "Apply high micro-contrast (0.16) to carve out window mullions and facade grids.",
+      "Use Kohki Brisker for refined cool-toned editorial architectural grade."
+    ]
+  }
+}

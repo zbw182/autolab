@@ -1,0 +1,90 @@
+name: "final"
+description: "Tailored Brisker grade for wet New York dusk architecture: crisp slate-blue twilight sky, glowing amber window lights, rich anchored wet asphalt shadows, and organic grain."
+auto_exposure:
+  enabled: true
+  target_key: 0.14
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 2.5
+  max_ev_cut: -2.0
+  highlight_protect: 0.92
+  ev_bias: 0.25
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: -0.04
+  tint_shift: 0.02
+calibration:
+  red_hue: 10.0
+  red_sat: 10.0
+  green_hue: 10.0
+  green_sat: -10.0
+  blue_hue: 0.0
+  blue_sat: 0.0
+tone:
+  contrast: 1.18
+  shadow_lift: 0.03
+  highlight_rolloff: 0.45
+  black_point: 0.015
+  matte_lift: 0.006
+  micro_contrast: 0.12
+curves:
+  red: [[0.0, 0.0], [37.0, 7.0], [55.0, 24.0], [107.0, 113.0], [171.0, 205.0], [255.0, 255.0]]
+  green: [[0.0, 0.0], [37.0, 8.0], [54.0, 24.0], [105.0, 114.0], [169.0, 205.0], [255.0, 251.0]]
+  blue: [[0.0, 0.0], [50.0, 30.0], [103.0, 117.0], [172.0, 202.0], [255.0, 244.0]]
+split_tone:
+  shadow_hue: 224.0
+  shadow_sat: 0.08
+  midtone_hue: 33.0
+  midtone_sat: 0.03
+  highlight_hue: 42.0
+  highlight_sat: 0.08
+  balance: -0.05
+color:
+  saturation: 1.05
+  vibrance: 0.1
+  color_density: 0.22
+  skin_protect: 0.6
+  hsl:
+    blue:
+      hue_shift: -6.0
+      sat_scale: 0.68
+      lum_shift: -0.08
+    cyan:
+      hue_shift: 4.0
+      sat_scale: 0.9
+      lum_shift: -0.04
+    green:
+      hue_shift: 7.7
+      sat_scale: 0.6
+      lum_shift: 0.04
+    orange:
+      hue_shift: -2.0
+      sat_scale: 1.08
+      lum_shift: 0.04
+    red:
+      hue_shift: 8.0
+      sat_scale: 1.15
+      lum_shift: -0.02
+    yellow:
+      hue_shift: 4.0
+      sat_scale: 0.88
+      lum_shift: 0.05
+optics:
+  halation_strength: 0.16
+  halation_threshold: 0.74
+  halation_radius: 16.0
+  bloom_strength: 0.12
+  bloom_radius: 26.0
+  grain_amount: 0.016
+  grain_size: 1.25
+  vignette_strength: 0.16
+  output_sharpen: 0.15
+local:
+  sky_ev: -0.5
+  sky_temp: -0.08
+  sky_end_y: 0.38
+  subject_cx: 0.5
+  subject_cy: 0.65
+  subject_radius: 0.45
+  subject_ev: 0.18
+  subject_warmth: 0.04

@@ -42,7 +42,7 @@ CRITICAL CREATIVE BOLDNESS & KOHKI DNA RULE:
 Your PRIMARY aesthetic anchor is **Kohki Yamaguchi's Signature Preset Pack** (`kohki`, `ks_classic_2`, `ks_classic_3`, `ks_mod_1`, `ks_mod_2`, `balmy`, `balmy_2`, `brisker`, `brisker_2`):
 - **ALWAYS preserve `base_look.curves` and `base_look.calibration` intact!** Those RGB S-curves and primary calibrations ARE the unmistakable Kohki film look — do NOT flatten or delete them!
 - **Make the edit BOLD and UNMISTAKABLE**, never timid or SOOC-like:
-  - **Portraits (Kohki Portrait Flow):** Creamy, luminous, non-sunburned skin — keep `color.hsl.orange.sat_scale` in `0.86..0.98` and `orange.lum_shift` in `+0.04..+0.12` (NEVER stack warm saturation on faces!). Use `local.subject_ev` (`+0.25..+0.55`) and `local.sky_ev` (`-0.45..-0.95`) so the subject pops against sculpted skies/backgrounds.
+  - **Portraits (Kohki Portrait Flow):** Creamy, luminous, non-sunburned skin — keep `color.hsl.orange.sat_scale` in `0.86..0.98` and `orange.lum_shift` in `+0.04..+0.12`. **CRITICAL ANTI-OVEREXPOSURE RULE:** NEVER stack `auto_exposure.ev_bias > +0.20` WITH high `shadow_lift` AND high `local.subject_ev` on well-lit daylight portraits! Keep `local.subject_ev` in `0.0..0.28` (only push `>0.20` on genuinely dark backlit faces), keep `auto_exposure.ev_bias` in `-0.25..+0.20` on daylight portraits, and use `tone.highlights` (`-0.35..-0.75`) + `local.sky_ev` (`-0.45..-0.95`) so skies and highlights never blow out.
   - **Landscapes & Street (Kohki Landscape/Street Flow):** Strong atmospheric depth! Use `tone.highlights` (`-0.40..-0.85`), `tone.shadow_lift` (`+0.30..+0.80`), `tone.dehaze` (`+0.20..+0.55`), and `local.sky_ev` (`-0.45..-0.95`) while keeping Kohki's signature muted deep emerald greens, cool blue shadow/highlight split, and creamy film fade!
   - **Mixed indoor / tungsten / night scenes:** Aggressively neutralize ugly yellow/green casts via `white_balance.temp_shift` (`-0.08..-0.18`) and `auto_correct_strength` (`0.30..0.48`), lift dark faces cleanly with `shadow_lift` + `local.subject_ev`, and preserve deep clean blacks!
 - split_tone.shadow_hue / midtone_hue / highlight_hue: 0..360
@@ -192,11 +192,15 @@ def clamp_recipe(recipe: dict[str, Any], base: dict[str, Any]) -> dict[str, Any]
     """Deep-merge onto base defaults and enforce safe numeric bounds."""
     merged = json.loads(json.dumps(base))
 
-    def _merge(dst: dict, src: dict) -> None:
+    def _merge(dst: dict, src: dict, parent_key: str = "") -> None:
         for k, v in src.items():
             if isinstance(v, dict) and isinstance(dst.get(k), dict):
-                _merge(dst[k], v)
-            elif k in dst or k in ("name", "description"):
+                _merge(dst[k], v, k)
+            elif (
+                k in dst
+                or k in ("name", "description", "local")
+                or (parent_key == "tone" and k in ("highlights", "dehaze"))
+            ):
                 dst[k] = v
 
     _merge(merged, recipe)
@@ -261,7 +265,7 @@ def clamp_recipe(recipe: dict[str, Any], base: dict[str, Any]) -> dict[str, Any]
         _cl(loc, "subject_cx", 0.10, 0.90)
         _cl(loc, "subject_cy", 0.10, 0.90)
         _cl(loc, "subject_radius", 0.12, 0.60)
-        _cl(loc, "subject_ev", -0.4, 1.0)
+        _cl(loc, "subject_ev", -0.4, 0.45)
         _cl(loc, "subject_warmth", -0.2, 0.25)
         merged["local"] = loc
 

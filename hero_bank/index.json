@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "nyc_01_DSC04350",
+    "filename": "DSC04350.ARW",
+    "genre": "architecture",
+    "lighting": "Diffused, low-contrast early morning overcast and heavy mist wrapping the upper levels of the towers.",
+    "mood": "Minimalist, monumental, moody, and serene architectural contemplation.",
+    "base_look": "brisker",
+    "score": 5.96,
+    "approved_note": "NYC vertical glass architecture",
+    "recipe_path": "nyc_01_DSC04350/recipe.yaml",
+    "thumb_path": "nyc_01_DSC04350/thumb.jpg"
+  },
+  {
+    "id": "nyc_02_DSC04309",
+    "filename": "DSC04309.ARW",
+    "genre": "architecture",
+    "lighting": "Diffused, overcast, misty morning fog light with zero direct sunlight and ultra-soft luminance falloff.",
+    "mood": "Minimalist, monumental, atmospheric, and contemplative sci-fi architecture.",
+    "base_look": "brisker",
+    "score": 8.23,
+    "approved_note": "NYC minimalist architecture",
+    "recipe_path": "nyc_02_DSC04309/recipe.yaml",
+    "thumb_path": "nyc_02_DSC04309/thumb.jpg"
+  },
+  {
+    "id": "nyc_03_DSC04750",
+    "filename": "DSC04750.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Diffused overcast/open shade daylight, soft directional top light, low glare, extremely smooth roll-off with creamy f/2 background bokeh.",
+    "mood": "Lush, romantic, editorial summer afternoon with a vibrant yet painterly film feel.",
+    "base_look": "kohki",
+    "score": 7.1,
+    "approved_note": "NYC red dress portrait (rich, non-overexposed)",
+    "recipe_path": "nyc_03_DSC04750/recipe.yaml",
+    "thumb_path": "nyc_03_DSC04750/thumb.jpg"
+  },
+  {
+    "id": "nyc_04_DSC05419",
+    "filename": "DSC05419.ARW",
+    "genre": "street_night",
+    "lighting": "Dusk / twilight overcast ambient light in the sky contrasted with warm tungsten interior office lights and wet asphalt reflections.",
+    "mood": "Cinematic, moody, modern metropolitan solitude",
+    "base_look": "brisker",
+    "score": 7.16,
+    "approved_note": "NYC moody dusk wet-asphalt architecture",
+    "recipe_path": "nyc_04_DSC05419/recipe.yaml",
+    "thumb_path": "nyc_04_DSC05419/thumb.jpg"
+  },
+  {
+    "id": "belgium_DSC07335_brisker2",
+    "filename": "DSC07335.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "Harsh, top-down morning sunlight illuminating white facade walls and creating high contrast between bright architectural highlights and shaded alley floor",
+    "mood": "Idyllic European summer travel portrait, airy, vintage-inspired, and slightly candid",
+    "base_look": "brisker_2",
+    "score": 7.84,
+    "approved_note": "Belgium ivy courtyard portrait (Brisker II)",
+    "recipe_path": "belgium_DSC07335_brisker2/recipe.yaml",
+    "thumb_path": "belgium_DSC07335_brisker2/thumb.jpg"
+  }
+]

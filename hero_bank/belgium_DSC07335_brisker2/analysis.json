@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/belgium_shibori_selects/DSC07335.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 10.5,
+  "exif": "DSC07335.ARW | SONY ZV-E1 \u00b7 Viltrox 20mm F2.8 FE \u00b7 20mm \u00b7 f/2.8 \u00b7 1/160s \u00b7 ISO 200 \u00b7 2026-07-16 07:11 | embedded 640x958 (Rotate270) | decode=27ms | tx=2ms | 1137 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 8.739999771118164,
+      "crushed_shadow_pct": 7.03000020980835,
+      "dynamic_range_stops": 9.109999656677246,
+      "log_mean_luma": 0.05534999817609787,
+      "median_luma": 0.04771000146865845,
+      "p01": 0.002420000033453107,
+      "p05": 0.003869999898597598,
+      "p95": 1.2351900339126587,
+      "p99": 1.3344500064849854,
+      "p995": 1.3344500064849854,
+      "recommended_ev": -0.09000000357627869,
+      "regime": "high_contrast",
+      "sharpness_score": 706.0999755859375,
+      "wb_gains": [
+        1.0015000104904175,
+        1.0,
+        1.0002000331878662
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2120,
+        1416
+      ],
+      "extension": ".arw",
+      "filename": "DSC07335.ARW",
+      "make": "SONY",
+      "model": "ZV-E1"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/belgium_shibori_selects/DSC07335.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Young East Asian woman wearing a knit bonnet and black tank top standing in a cobblestone alleyway; prominent skin tones requiring preservation",
+    "lighting": "Harsh, top-down morning sunlight illuminating white facade walls and creating high contrast between bright architectural highlights and shaded alley floor",
+    "dominant_colors": [
+      "lush vine green",
+      "stucco white",
+      "deep shadow black",
+      "cobblestone slate grey",
+      "geranium red accents"
+    ],
+    "mood": "Idyllic European summer travel portrait, airy, vintage-inspired, and slightly candid"
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Telemetry indicates a high-contrast regime with 8.74% blown highlights primarily in the sky and white upper building facade, while the subject stands largely in open shade with low median luma (0.047).",
+    "contrast_and_atmosphere": "Extreme dynamic range with hot architectural sunlit patches contrasting against deep doorway shadows and subject's dark clothing.",
+    "white_balance_assessment": "Neutral daylight capture, though the shade on the subject leans slightly cool relative to the warm direct sunlight on the wall foliage.",
+    "dynamic_range_notes": "DR is 9.11 stops; highlight rolloff and shadow lifting are essential to compress the harsh lighting while keeping subject tones luminous.",
+    "risks_to_avoid": [
+      "Over-lifting the highlights leading to flat or blown-out white stucco",
+      "Over-saturating the bright green ivy into harsh neon tones",
+      "Allowing the subject's face to remain muddy or underexposed compared to the blazing background"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.25,
+    "contrast": 1.12,
+    "black_point": 0.012,
+    "shadow_lift": 0.06,
+    "matte_lift": 0.008,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.06,
+    "temp_shift": 0.03,
+    "tint_shift": -0.02,
+    "rationale": "Slight positive exposure bias and shadow lift gently bring the shaded subject into focus, while a strong highlight rolloff softens the glaring top-down sun on the white stucco."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic provides clean, luminous skin tones, gentle highlight roll-off, and sophisticated muted emerald greens that tame harsh outdoor foliage without flattening depth.",
+    "color_story": "Cool slate and charcoal undertones in shadows, luminous creamy midtones across the subject's skin, and organic sage/emerald greens paired with soft, roll-off white highlights.",
+    "hsl_focus": [
+      "Shift green hue slightly towards emerald and lower saturation to tame bright leaves",
+      "Protect orange and yellow luminance to maintain healthy, radiant skin tones",
+      "Retain rich crimson in the balcony flower boxes for targeted color pops"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle red-orange halation along the intense light boundaries on the upper building facade and bonnet edge",
+      "bloom": "Low-to-moderate warm bloom to soften the harsh specular glare on the white wall",
+      "grain": "Fine organic 35mm grain to blend digital sharpness and add filmic texture to smooth skin and stucco",
+      "vignette": "Gentle, wide vignette to subtly focus gaze onto the centered subject"
+    },
+    "summary_recommendations": [
+      "Implement strong highlight rolloff to roll smoothly into clipped upper facade whites without digital harshness.",
+      "Lift subject skin exposure carefully using skin-protect logic to preserve natural facial texture.",
+      "Desaturate and cool down dominant yellow-greens to create a classic European film aesthetic.",
+      "Anchor deep shadow details in the black clothing to avoid washed-out muddy blacks."
+    ]
+  }
+}

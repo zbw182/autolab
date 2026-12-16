@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC05419.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 11.45,
+  "exif": "DSC05419.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 16mm \u00b7 f/2.8 \u00b7 1/320s \u00b7 ISO 4000 \u00b7 2025-06-19 17:11 | embedded 640x428 (Normal) | decode=12ms | tx=1ms | 426 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.11999999731779099,
+      "crushed_shadow_pct": 11.149999618530273,
+      "dynamic_range_stops": 8.34000015258789,
+      "log_mean_luma": 0.024730000644922256,
+      "median_luma": 0.017990000545978546,
+      "p01": 0.0010900000343099236,
+      "p05": 0.0030300000216811895,
+      "p95": 0.3200399875640869,
+      "p99": 0.3557099997997284,
+      "p995": 0.3715499937534332,
+      "recommended_ev": 0.5189999938011169,
+      "regime": "night_urban",
+      "sharpness_score": 254.97000122070312,
+      "wb_gains": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2880,
+        4320
+      ],
+      "extension": ".arw",
+      "filename": "DSC05419.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC05419.ARW"
+  },
+  "scene_context": {
+    "genre": "street_night",
+    "subject": "Wet urban streetscape framed by towering skyscrapers and illuminated midtown office buildings after rain; no human subjects prominent.",
+    "lighting": "Dusk / twilight overcast ambient light in the sky contrasted with warm tungsten interior office lights and wet asphalt reflections.",
+    "dominant_colors": [
+      "slate blue",
+      "tungsten amber",
+      "wet asphalt black",
+      "traffic crimson"
+    ],
+    "mood": "Cinematic, moody, modern metropolitan solitude"
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Under-exposed ambient midtones with a low median luma (0.018) typical of dusk street scenes, but highlights in lit windows are well within sensor headroom (p995 at 0.37).",
+    "contrast_and_atmosphere": "Wet ground provides strong specular reflections while tall architecture creates deep peripheral shadow mass with 11.1% crushed shadows.",
+    "white_balance_assessment": "Neutral base telemetry; overcast sky reads cool while building interiors glow warmly.",
+    "dynamic_range_notes": "Moderate DR of 8.34 stops; easily managed without aggressive HDR lifting.",
+    "risks_to_avoid": [
+      "Over-lifting shadows resulting in high-ISO (4000) sensor noise crawl in the deep architectural shadows",
+      "Blowing out window office lighting or making reflections unnatural",
+      "Turning the cool twilight sky murky through excessive warm shift"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.25,
+    "contrast": 1.18,
+    "black_point": 0.015,
+    "shadow_lift": 0.03,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.12,
+    "temp_shift": -0.04,
+    "tint_shift": 0.02,
+    "rationale": "Gentle exposure lift preserves the twilight ambiance while anchored black point prevents high-ISO shadow noise in dark building corners."
+  },
+  "creative_direction": {
+    "recommended_base_look": "brisker",
+    "why_this_look": "Brisker delivers the quintessential cool, crisp, architectural modern mood\u2014clean cyan/blue twilight tones balanced against warm glowing interior lights.",
+    "color_story": "Deep obsidian and indigo shadows, cool slate-blue architectural facades and sky, offset by vibrant amber and gold interior windows and red street reflections.",
+    "hsl_focus": [
+      "Subtly shift orange and yellow towards warm golden tungsten",
+      "Enhance deep blues and aquas in the overcast sky and glass facades",
+      "Protect and saturate selective red reflections on the wet asphalt"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle edge glow around intense window lights and streetlamps",
+      "bloom": "Moderate soft bloom to emphasize wet weather atmospheric moisture",
+      "grain": "Fine film grain to blend ISO 4000 digital noise into an organic texture",
+      "vignette": "Gentle mechanical falloff (-0.15) to focus perspective upwards along the vertical canyon"
+    },
+    "summary_recommendations": [
+      "Embrace the deep moody shadows to keep the evening urban atmosphere intact.",
+      "Sharpen architectural edge definition and enhance wet street reflections using micro_contrast.",
+      "Cool the ambient overcast sky to produce dramatic teal/blue contrast against warm window lighting.",
+      "Control noise with tasteful fine grain blending rather than heavy aggressive denoising."
+    ]
+  }
+}

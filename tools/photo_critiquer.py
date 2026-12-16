@@ -67,6 +67,10 @@ def compute_edit_scopes(edit_jpg_bytes: bytes, recipe: dict[str, Any]) -> dict[s
         flags.append(f"CRUSHED_BLACKS ({pct_crushed}% < 3%)")
     if pct_clipped > 10.0:
         flags.append(f"CLIPPED_HIGHLIGHTS ({pct_clipped}% > 97%)")
+    if subj_luma > 0.48:
+        flags.append(f"OVEREXPOSED_SUBJECT (subject_region_mean_luma={subj_luma} > 0.48 — cut ev_bias & local.subject_ev!)")
+    if p50 > 0.46:
+        flags.append(f"OVEREXPOSED_MIDTONES (p50={p50} > 0.46 — pull auto_exposure.ev_bias down!)")
 
     return {
         "luma_percentiles": {"p02": p02, "p10": p10, "p50": p50, "p90": p90, "p98": p98},
@@ -139,7 +143,9 @@ Set `"pass": true` ONLY if `overall_score >= 8.7` AND every single dimension is 
 
 When `"pass": false` (or when polish can meaningfully elevate the frame), output **SPARSE `recipe_patches`** — a flat JSON map of ONLY the exact dot-path parameters you want to change (e.g. `{"tone.black_point": 0.022, "tone.shadow_lift": 0.12, "tone.contrast": 1.24, "tone.dehaze": 0.35, "local.subject_cy": 0.46}`)!
 - **Why sparse patches:** Everything you do NOT list stays 100% locked to the best recipe so far (preserving Kohki RGB curves, calibration, and every parameter that already works!).
-- Check `RENDERED_EDIT_SCOPES` carefully: if `scope_flags` flags `FLAT_MILKY_SHADOWS` (`p02 > 0.082`) or `LOW_CONTRAST_SPREAD`, you MUST anchor blacks (`tone.black_point` up to `0.018..0.032`, `tone.matte_lift` down to `0.0..0.008`, rein in `tone.shadow_lift`, push `tone.contrast`/`tone.micro_contrast`/`tone.dehaze`) and score `tonal_architecture <= 7.2` until fixed!
+- Check `RENDERED_EDIT_SCOPES` carefully:
+  - If `scope_flags` flags `OVEREXPOSED_SUBJECT` (`subject_region_mean_luma > 0.48`) or `OVEREXPOSED_MIDTONES` (`p50 > 0.46`), the portrait/scene is TOO BRIGHT/WASHED OUT — you MUST pull `auto_exposure.ev_bias` down by `-0.25..-0.55`, cut `local.subject_ev` down to `0.0..0.15`, apply `tone.highlights` (`-0.35..-0.70`), and score `tonal_architecture <= 6.8` until fixed!
+  - If `scope_flags` flags `FLAT_MILKY_SHADOWS` (`p02 > 0.082`) or `LOW_CONTRAST_SPREAD`, anchor blacks gently (`tone.matte_lift` down to `0.0..0.008`, subtle `tone.black_point`, `tone.dehaze`) without blindly crushing midtones!
 
 Return ONLY a valid JSON object matching this exact schema:
 {

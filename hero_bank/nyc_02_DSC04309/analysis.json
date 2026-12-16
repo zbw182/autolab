@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04309.ARW",
+  "model": "gemini-3.8-flash",
+  "elapsed_seconds": 12.04,
+  "exif": "DSC04309.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 35mm \u00b7 f/8 \u00b7 1/320s \u00b7 ISO 100 \u00b7 2025-06-17 06:35 | embedded 640x428 (Normal) | decode=10ms | tx=1ms | 241 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 0.11999999731779099,
+      "dynamic_range_stops": 3.5999999046325684,
+      "log_mean_luma": 0.11924000084400177,
+      "median_luma": 0.15107999742031097,
+      "p01": 0.01551000028848648,
+      "p05": 0.042810000479221344,
+      "p95": 0.1749500036239624,
+      "p99": 0.188060000538826,
+      "p995": 0.19306999444961548,
+      "recommended_ev": 0.42500001192092896,
+      "regime": "balanced",
+      "sharpness_score": 111.4800033569336,
+      "wb_gains": [
+        1.0082000494003296,
+        1.0,
+        0.984000027179718
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        2880,
+        4320
+      ],
+      "extension": ".arw",
+      "filename": "DSC04309.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/root/.gemini/antigravity-cli/brain/273830d7-23b4-450f-8064-2d113f46697c/scratch/older3_autolab_test/2025_new_york/raws/DSC04309.ARW"
+  },
+  "scene_context": {
+    "genre": "architecture",
+    "subject": "Modern glass skyscraper vanishing vertically into heavy low-hanging fog and clouds; no human presence.",
+    "lighting": "Diffused, overcast, misty morning fog light with zero direct sunlight and ultra-soft luminance falloff.",
+    "dominant_colors": [
+      "slate gray",
+      "steely blue",
+      "neutral off-white"
+    ],
+    "mood": "Minimalist, monumental, atmospheric, and contemplative sci-fi architecture."
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Extremely narrow histogram compressed into mid-tones (dynamic range is only 3.6 stops). Raw exposure is safe with no highlight clipping.",
+    "contrast_and_atmosphere": "Flat, low-contrast fog scene. Naive exposure boost would wash out the gradient into the clouds and create a flat gray mush.",
+    "white_balance_assessment": "Neutral daylight balance in raw gains; slightly cool and desaturated due to heavy moisture in the air.",
+    "dynamic_range_notes": "Very compressed 3.6-stop dynamic range from p01 (0.015) to p995 (0.193). Contrast needs precise sculpting without destroying atmospheric haze.",
+    "risks_to_avoid": [
+      "Over-brightening with naive recommended EV which would blow out sky gradient",
+      "Over-lifting shadows or using high matte lift, creating muddy, washed-out fog",
+      "Excessive bloom that smears the architectural grid lines at the top"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.2,
+    "contrast": 1.28,
+    "black_point": 0.018,
+    "shadow_lift": -0.04,
+    "matte_lift": 0.003,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.18,
+    "temp_shift": -0.04,
+    "tint_shift": -0.02,
+    "rationale": "Anchor the lower window mullions with crisp black point and subtle negative shadow bias, while boosting micro-contrast to define the geometric grid as it recedes into smooth fog."
+  },
+  "creative_direction": {
+    "recommended_base_look": "brisker",
+    "why_this_look": "Brisker delivers the quintessential crisp, cool architectural palette with clean steel blues and disciplined shadow tones ideal for foggy urban monoliths.",
+    "color_story": "Monochromatic cool slate: deep graphite blacks in the foreground window frames transitioning smoothly into soft, ethereal cool-gray fog.",
+    "hsl_focus": [
+      "Shift cyan/blue hues toward deep steel-slate navy in glass reflections",
+      "Desaturate stray warm/yellow reflections on window panels for pure tonal minimalism",
+      "Keep upper fog strictly neutral with a delicate icy cool tint"
+    ],
+    "optics_guidance": {
+      "halation": "Off (0.0) to preserve clean geometric glass edges",
+      "bloom": "Very low (0.04) strictly around top edge to blend naturally into fog",
+      "grain": "Subtle 35mm fine grain (0.12) to add organic texture to empty sky gradients and prevent digital banding",
+      "vignette": "Gentle negative vignette (-0.15) to draw eye upward toward the vanishing tower apex"
+    },
+    "summary_recommendations": [
+      "Anchor black point firmly to give geometric weight to the base structure",
+      "Preserve the ethereal vanishing point into the clouds with moderate highlight rolloff",
+      "Push micro-contrast to emphasize the repetitive grid texture of the curtain wall",
+      "Embrace a minimalist, monochromatic cool steel tone grade"
+    ]
+  }
+}
