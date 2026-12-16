@@ -1,0 +1,88 @@
+name: daniel_night_street
+description: "Authentic @danielzhengphotography Tokyo night & urban street DNA: lifted pine-teal film-matte blacks (~0.065), electric cyan/teal neon & reflections, blazing crimson-red & molten amber pops, and controlled specular bloom."
+auto_exposure:
+  enabled: true
+  target_key: 0.16
+  night_target_key: 0.095
+  highkey_target_key: 0.22
+  max_ev_boost: 2.0
+  max_ev_cut: -2.0
+  highlight_protect: 0.82
+  ev_bias: -0.05
+white_balance:
+  auto_correct_strength: 0.08
+  temp_shift: -0.045
+  tint_shift: -0.012
+calibration:
+  red_hue: 6.0
+  red_sat: 12.0
+  green_hue: 16.0
+  green_sat: 4.0
+  blue_hue: -38.0
+  blue_sat: 22.0
+tone:
+  contrast: 1.14
+  shadow_lift: 0.08
+  highlights: -0.18
+  dehaze: 0.04
+  highlight_rolloff: 0.36
+  black_point: 0.008
+  matte_lift: 0.065
+  micro_contrast: 0.14
+split_tone:
+  shadow_hue: 168.0
+  shadow_sat: 0.14
+  midtone_hue: 182.0
+  midtone_sat: 0.03
+  highlight_hue: 38.0
+  highlight_sat: 0.05
+  balance: -0.15
+color:
+  saturation: 1.04
+  vibrance: 0.16
+  color_density: 0.18
+  skin_protect: 0.70
+  hsl:
+    red:
+      hue_shift: -4.0
+      sat_scale: 1.18
+      lum_shift: 0.02
+    orange:
+      hue_shift: -6.0
+      sat_scale: 1.16
+      lum_shift: 0.04
+    yellow:
+      hue_shift: -8.0
+      sat_scale: 1.04
+      lum_shift: 0.02
+    green:
+      hue_shift: 18.0
+      sat_scale: 0.88
+      lum_shift: -0.04
+    cyan:
+      hue_shift: -8.0
+      sat_scale: 1.20
+      lum_shift: 0.06
+    blue:
+      hue_shift: -32.0
+      sat_scale: 1.04
+      lum_shift: -0.04
+optics:
+  halation_strength: 0.12
+  halation_threshold: 0.78
+  halation_radius: 16.0
+  bloom_strength: 0.10
+  bloom_radius: 26.0
+  grain_amount: 0.012
+  grain_size: 1.05
+  vignette_strength: 0.18
+  output_sharpen: 0.16
+local:
+  sky_ev: -0.15
+  sky_temp: -0.06
+  sky_end_y: 0.35
+  subject_cx: 0.50
+  subject_cy: 0.55
+  subject_radius: 0.32
+  subject_ev: 0.10
+  subject_warmth: 0.0

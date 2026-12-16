@@ -1,0 +1,88 @@
+name: daniel_travel
+description: "Authentic @danielzhengphotography travel & landscape DNA: deep anchored blacks, luminous airy aqua-tinted mist/water, moody darkened olive foliage, blazing rust/amber/crimson accents, and crisp foreground micro-contrast."
+auto_exposure:
+  enabled: true
+  target_key: 0.19
+  night_target_key: 0.08
+  highkey_target_key: 0.24
+  max_ev_boost: 2.2
+  max_ev_cut: -2.0
+  highlight_protect: 0.68
+  ev_bias: 0.10
+white_balance:
+  auto_correct_strength: 0.10
+  temp_shift: -0.015
+  tint_shift: 0.005
+calibration:
+  red_hue: 8.0
+  red_sat: 8.0
+  green_hue: 10.0
+  green_sat: -4.0
+  blue_hue: -30.0
+  blue_sat: 14.0
+tone:
+  contrast: 1.16
+  shadow_lift: 0.06
+  highlights: -0.08
+  dehaze: 0.03
+  highlight_rolloff: 0.30
+  black_point: 0.016
+  matte_lift: 0.0
+  micro_contrast: 0.18
+split_tone:
+  shadow_hue: 200.0
+  shadow_sat: 0.04
+  midtone_hue: 32.0
+  midtone_sat: 0.01
+  highlight_hue: 190.0
+  highlight_sat: 0.04
+  balance: 0.05
+color:
+  saturation: 1.02
+  vibrance: 0.14
+  color_density: 0.16
+  skin_protect: 0.72
+  hsl:
+    red:
+      hue_shift: 2.0
+      sat_scale: 1.14
+      lum_shift: -0.02
+    orange:
+      hue_shift: -4.0
+      sat_scale: 1.12
+      lum_shift: 0.03
+    yellow:
+      hue_shift: -10.0
+      sat_scale: 1.06
+      lum_shift: 0.02
+    green:
+      hue_shift: -22.0
+      sat_scale: 0.78
+      lum_shift: -0.09
+    cyan:
+      hue_shift: -10.0
+      sat_scale: 1.14
+      lum_shift: 0.05
+    blue:
+      hue_shift: -26.0
+      sat_scale: 0.96
+      lum_shift: 0.04
+optics:
+  halation_strength: 0.04
+  halation_threshold: 0.84
+  halation_radius: 14.0
+  bloom_strength: 0.05
+  bloom_radius: 26.0
+  grain_amount: 0.006
+  grain_size: 1.0
+  vignette_strength: 0.14
+  output_sharpen: 0.17
+local:
+  sky_ev: -0.10
+  sky_temp: -0.04
+  sky_end_y: 0.38
+  subject_cx: 0.50
+  subject_cy: 0.52
+  subject_radius: 0.30
+  subject_ev: 0.0
+  subject_warmth: 0.0

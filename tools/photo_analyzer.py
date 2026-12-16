@@ -46,7 +46,9 @@ CRITICAL COLORIST RULES:
 - Protect human skin tones whenever a person is present (`skin_protect: 0.80–0.90`).
 - Available `autolab` base looks — **ROUTE BY GENRE (NEVER force urban street presets onto nature/alpine landscapes!)**:
   - `daniel_golden_hour`: **MANDATORY default for sunny, golden-hour, sunset, backlit, and warm outdoor portraits** — authentic `@danielzhengphotography` DNA (high-key glowing creamy-white to `170°` pastel-aqua sky, molten golden-orange sunlit field, luminous peach skin, deep warm-anchored blacks, dreamy backlit bloom, zero vignette).
-  - `landscape_natural`: **MANDATORY default for alpine/mountain/lake/forest/nature/vista landscapes & natural travel scenes** — clean neutral calibration, open shadows (no `[37->7]` crush, no matte slab), true lush evergreens, luminous glacial turquoise water, pure neutral-white snow & clouds.
+  - `daniel_travel`: **MANDATORY default for daylight travel, alpine/mountain, lake, coastal, mist, and architectural landscapes** — authentic `@danielzhengphotography` travel DNA (deep anchored blacks, luminous airy aqua-tinted water/mist, moody darkened olive foliage, blazing rust/amber/crimson accents, crisp foreground micro-contrast).
+  - `daniel_night_street`: **MANDATORY default for Tokyo/urban night street, neon, izakaya, and blue-hour cityscapes** — authentic `@danielzhengphotography` night DNA (lifted pine-teal film-matte blacks, electric cyan/teal neon, blazing crimson & molten amber pops, controlled specular bloom).
+  - `landscape_natural`: Fallback ultra-neutral Provia/Portra landscape look when zero aqua/teal styling is desired.
   - `kohki`: Kohki KS Classic I — signature luminous Japanese film look for **overcast/shaded portraits & urban/daylight street**
   - `ks_classic_2` / `ks_classic_3`: Richer/punchier Kohki film look for **urban street & moody editorial scenes** (NEVER use on alpine lakes/forests/snow or sunny golden-hour portraits!)
   - `ks_mod_1` / `ks_mod_2`: Modern clean/moody Kohki for **shaded portraits & urban travel**
