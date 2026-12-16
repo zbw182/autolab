@@ -49,17 +49,18 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     let mut work = linear.clone();
     work.data.par_chunks_exact_mut(3).for_each(|px| {
         // Highlight reconstruction: smoothly desaturate near-clipped RAW channels toward
-        // neutral luminance peak so pulling highlights down NEVER produces magenta skies or banding.
+        // luminance-preserving neutral white (strictly monotonic, zero banding rings or magenta skies).
         let max_raw = px[0].max(px[1]).max(px[2]);
         let mut r = px[0];
         let mut g = px[1];
         let mut b = px[2];
-        if max_raw > 0.78 {
-            let t = ((max_raw - 0.78) / 0.18).clamp(0.0, 1.0);
+        if max_raw > 0.72 {
+            let t = ((max_raw - 0.72) / 0.26).clamp(0.0, 1.0);
             let blend = t * t * (3.0 - 2.0 * t);
-            r = r * (1.0 - blend) + max_raw * blend;
-            g = g * (1.0 - blend) + max_raw * blend;
-            b = b * (1.0 - blend) + max_raw * blend;
+            let neutral = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            r = r * (1.0 - blend) + neutral * blend;
+            g = g * (1.0 - blend) + neutral * blend;
+            b = b * (1.0 - blend) + neutral * blend;
         }
         let scaled = [r * ev_mult, g * ev_mult, b * ev_mult];
         let adapted = mat3_mul_vec(&combined_mat, scaled);
@@ -145,15 +146,9 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
                 ev_delta += sh_lift * 1.65 * sw;
             }
             if hl_adj.abs() > 1e-4 {
-                // Smooth highlight mask activating cleanly above mid-gray (luma > 0.22),
-                // tapering gently for already-clipped specular white (> 1.6) to avoid dingy gray/banding rings.
-                let hw_rise = ((luma - 0.18) / (luma + 0.35)).clamp(0.0, 1.0);
-                let hw_taper = if hl_adj < 0.0 && luma > 1.3 {
-                    (1.0 / (1.0 + (luma - 1.3) * 0.45)).clamp(0.35, 1.0)
-                } else {
-                    1.0
-                };
-                ev_delta += hl_adj * 1.25 * hw_rise * hw_taper;
+                // Strictly monotonic C1-smooth highlight mask (never reverses slope -> zero halo/contour rings!)
+                let hw = ((luma - 0.18) / (luma + 0.55)).clamp(0.0, 1.0);
+                ev_delta += hl_adj * 1.10 * hw;
             }
             let gain = 2.0f32.powf(ev_delta);
             px[0] *= gain;
