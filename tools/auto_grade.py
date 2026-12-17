@@ -176,9 +176,9 @@ def run_bracket_v6(
     r2_map = {tag: (jpg, rec) for tag, jpg, rec in r2_rendered}
     win2_tag = str(r2_judge.get("winner") or "REF").upper()
     win2_score = float(r2_judge.get("winner_score", best_score))
-    if win2_tag in r2_map and win2_score >= best_score:
+    if win2_tag in r2_map:
         best_jpg, best_recipe = r2_map[win2_tag]
-        best_score = win2_score
+        best_score = max(best_score, win2_score)
     else:
         win2_tag = "REF"
 
