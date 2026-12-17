@@ -30,7 +30,7 @@ You are shown ONE 2x2 labeled comparison sheet:
 YOUR JOB — BE BRUTALLY HONEST & COMPARATIVE:
 1. Compare `[A]`, `[B]`, `[C]` directly against `[REF]` and against EACH OTHER.
    - NEVER pick an edit that looks muddier, flatter, more underexposed, more crushed, or worse-colored than `[REF]`!
-   - Watch specifically for: dingy grey roofs/whites, globally underexposed subjects, crushed pine/hair shadows, jaundiced orange/muddy brown skin, Vaseline-blur bloom, or cyan-tinted snow.
+   - Watch specifically for: dingy grey roofs/whites, globally underexposed subjects, crushed pine/hair shadows, **crushed backlit architectural silhouettes** (losing facade/copper detail that was visible in SOOC), **blown specular light sources** (turning clean SOOC sun orbs, bare bulbs, or car headlights into jagged flat white blobs), **muddy olive/warm-gray mist or water** (should stay cool luminous jade-teal on misty water scenes), **flat untouched overcast midtones** (overcast scenes MUST get anchored blacks + crisp micro-contrast), jaundiced orange/muddy brown skin, Vaseline-blur bloom, or cyan-tinted snow.
    - Reward **selective channel separation** (e.g. darkening pine `green.lum` while brightening glacial `cyan.lum` and warm `orange.lum` timber/skin) over clumsy global exposure/vignette crushes.
 2. Pick the SINGLE BEST frame: `"A"`, `"B"`, `"C"` (or `"REF"` in Round 2 if none of A/B/C beat the Round 1 winner!).
 3. Score the winner ruthlessly from 1.0–10.0 (`>= 8.8` = genuinely gallery/IG-ready, clearly beats SOOC, zero glaring flaws).

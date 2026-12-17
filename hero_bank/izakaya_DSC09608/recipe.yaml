@@ -1,0 +1,88 @@
+name: "final"
+description: "Tailored daniel_night_street grade for pre-dawn Tokyo izakaya preparation: deep pine-teal nocturnal shadows, electric cyan drink cooler contrast, warm amber tungsten pool with protected natural skin tones, tightly controlled bulb halation, and fine 35mm grain."
+auto_exposure:
+  enabled: true
+  target_key: 0.15
+  night_target_key: 0.095
+  highkey_target_key: 0.22
+  max_ev_boost: 2.0
+  max_ev_cut: -2.0
+  highlight_protect: 0.88
+  ev_bias: 0.1
+white_balance:
+  auto_correct_strength: 0.1
+  temp_shift: -0.035
+  tint_shift: -0.018
+calibration:
+  red_hue: 6.0
+  red_sat: 12.0
+  green_hue: 16.0
+  green_sat: 4.0
+  blue_hue: -38.0
+  blue_sat: 22.0
+tone:
+  contrast: 1.21
+  shadow_lift: 0.03
+  highlights: -0.06
+  dehaze: 0.05
+  highlight_rolloff: 0.55
+  black_point: 0.012
+  matte_lift: 0.01
+  micro_contrast: 0.1
+split_tone:
+  shadow_hue: 168.0
+  shadow_sat: 0.13
+  midtone_hue: 182.0
+  midtone_sat: 0.03
+  highlight_hue: 38.0
+  highlight_sat: 0.06
+  balance: -0.12
+color:
+  saturation: 1.03
+  vibrance: 0.14
+  color_density: 0.2
+  skin_protect: 0.85
+  hsl:
+    red:
+      hue_shift: -4.0
+      sat_scale: 1.16
+      lum_shift: 0.01
+    orange:
+      hue_shift: -3.0
+      sat_scale: 0.96
+      lum_shift: 0.08
+    yellow:
+      hue_shift: -6.0
+      sat_scale: 1.0
+      lum_shift: 0.02
+    green:
+      hue_shift: 16.0
+      sat_scale: 0.88
+      lum_shift: -0.04
+    cyan:
+      hue_shift: -8.0
+      sat_scale: 1.22
+      lum_shift: 0.06
+    blue:
+      hue_shift: -24.0
+      sat_scale: 1.06
+      lum_shift: -0.04
+optics:
+  halation_strength: 0.14
+  halation_threshold: 0.82
+  halation_radius: 14.0
+  bloom_strength: 0.09
+  bloom_radius: 22.0
+  grain_amount: 0.014
+  grain_size: 1.05
+  vignette_strength: 0.07
+  output_sharpen: 0.14
+local:
+  sky_ev: 0.0
+  sky_temp: 0.0
+  sky_end_y: 0.3
+  subject_cx: 0.5
+  subject_cy: 0.52
+  subject_radius: 0.3
+  subject_ev: 0.12
+  subject_warmth: 0.02

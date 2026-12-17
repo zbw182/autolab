@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/11_2025_2025_06_30_new_york_DSC04225.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 20.63,
+  "exif": "11_2025_2025_06_30_new_york_DSC04225.ARW | SONY ILCE-1M2 \u00b7 FE 50-150mm F2 GM \u00b7 86mm \u00b7 f/2 \u00b7 1/320s \u00b7 ISO 400 \u00b7 2025-06-16 16:44 | embedded 640x958 (Rotate270) | decode=33ms | tx=3ms | 937 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.47999998927116394,
+      "crushed_shadow_pct": 0.23999999463558197,
+      "dynamic_range_stops": 6.690000057220459,
+      "log_mean_luma": 0.044759999960660934,
+      "median_luma": 0.03920000046491623,
+      "p01": 0.00675999978557229,
+      "p05": 0.010499999858438969,
+      "p95": 0.25850000977516174,
+      "p99": 0.6998999714851379,
+      "p995": 0.9782500267028809,
+      "recommended_ev": 0.14499999582767487,
+      "regime": "night_urban",
+      "sharpness_score": 98.31999969482422,
+      "wb_gains": [
+        0.9901999831199646,
+        1.0,
+        1.0175000429153442
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "11_2025_2025_06_30_new_york_DSC04225.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/11_2025_2025_06_30_new_york_DSC04225.ARW"
+  },
+  "scene_context": {
+    "genre": "street_night",
+    "subject": "Two pedestrians striding across a Manhattan crosswalk in the lower foreground, dramatically backlit by oncoming NYC taxis and SUVs, framed by a towering skyscraper canyon leading toward the distant Radio City neon sign; silhouettes dominate so no critical skin tones are exposed",
+    "lighting": "Overcast dusk / early blue hour with cool, diffuse ambient sky light contrasting sharply against intense, flaring warm-white car headlights and glowing street-level signage",
+    "dominant_colors": [
+      "cool slate blue",
+      "charcoal gray",
+      "warm taxi yellow",
+      "glowing amber-white headlights",
+      "crimson neon accents"
+    ],
+    "mood": "Cinematic, atmospheric, gritty, and energetic urban rush hour at twilight",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Well-exposed for a twilight street scene (median luma 0.0392, recommended EV +0.145), preserving building detail while letting headlights clip naturally at 0.48%.",
+    "contrast_and_atmosphere": "Moderate dynamic range (6.69 stops) with noticeable veiling glare from the oncoming headlights washing out local contrast around the pedestrians and crosswalk.",
+    "white_balance_assessment": "Near-neutral camera WB (gains 0.99 / 1.00 / 1.02) renders the sky a muted slate blue; nudging slightly cooler will heighten color separation against the warm headlights and yellow cabs.",
+    "dynamic_range_notes": "Shadows are cleanly above black (p01 0.0068, only 0.24% crushed), giving ample room to anchor blacks and deepen contrast without losing architectural texture.",
+    "risks_to_avoid": [
+      "Over-lifting shadows or adding heavy matte lift, which will turn the headlight veiling glare into muddy gray haze",
+      "Adding excessive bloom on top of the already strong optical headlight flare",
+      "Over-brightening the overcast twilight sky and losing the blue-hour mood"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.15,
+    "contrast": 1.22,
+    "black_point": 0.015,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.12,
+    "temp_shift": -0.04,
+    "tint_shift": 0.0,
+    "rationale": "Slightly underexposing and anchoring the black point cuts through the headlight veiling glare, while firm contrast, micro-contrast, and high highlight rolloff sculpt the skyscraper canyon and smoothly contain the intense headlight speculars."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_night_street",
+    "why_this_look": "Built specifically for blue-hour and night urban street photography, delivering deep filmic shadows, cool slate/teal twilight atmosphere, and vibrant amber-yellow and crimson neon pops.",
+    "color_story": "Cool slate-blue twilight sky and deep charcoal-teal building shadows contrasting against blazing warm-amber headlights, rich yellow taxis, and a crisp crimson Radio City sign in the distance.",
+    "hsl_focus": [
+      "Deepen and slightly warm yellows/oranges so the NYC cabs and headlights glow richly without turning neon-green",
+      "Boost red saturation slightly to make the distant Radio City sign and tail-light accents pop",
+      "Desaturate and deepen blues/cyans slightly in the upper shadows to keep the skyscraper canyon sleek and cinematic"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm red-orange halation around the headlight edges and Radio City neon for authentic cine-film character.",
+      "bloom": "Keep very restrained; the lens already produces strong natural headlight bloom, so only minimal glow is needed.",
+      "grain": "Fine-to-medium 35mm film grain to unify the overcast sky and add tactile grit to the asphalt.",
+      "vignette": "Subtle natural edge falloff to pull the eye down the skyscraper canyon toward the backlit pedestrians."
+    },
+    "summary_recommendations": [
+      "Anchor the blacks (black_point ~0.015) and avoid heavy shadow lifting to cut through the headlight haze around the pedestrians.",
+      "Use strong highlight rolloff (~0.55) to smoothly compress the clipped car headlights without graying them out.",
+      "Lean slightly cooler in white balance so the warm yellow taxis and glowing headlights create strong warm-vs-cool separation against the blue-hour sky.",
+      "Add moderate micro-contrast (~0.12) to bring out the crisp architectural geometry of the Manhattan facades and crosswalk texture."
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/07_2025_2025_06_30_new_york_DSC04344.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 32.84,
+  "exif": "07_2025_2025_06_30_new_york_DSC04344.ARW | SONY ILCE-1M2 \u00b7 FE 16-35mm F2.8 GM II \u00b7 16mm \u00b7 f/8 \u00b7 1/320s \u00b7 ISO 200 \u00b7 2025-06-17 06:47 | embedded 640x958 (Rotate270) | decode=101ms | tx=4ms | 740 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 12.09000015258789,
+      "dynamic_range_stops": 7.960000038146973,
+      "log_mean_luma": 0.05147000029683113,
+      "median_luma": 0.06814999878406525,
+      "p01": 0.00203999993391335,
+      "p05": 0.0033400000538676977,
+      "p95": 0.4599300026893616,
+      "p99": 0.5095199942588806,
+      "p995": 0.5156400203704834,
+      "recommended_ev": -0.024000000208616257,
+      "regime": "night_urban",
+      "sharpness_score": 121.08000183105469,
+      "wb_gains": [
+        1.0103000402450562,
+        1.0,
+        0.9776999950408936
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "07_2025_2025_06_30_new_york_DSC04344.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/07_2025_2025_06_30_new_york_DSC04344.ARW"
+  },
+  "scene_context": {
+    "genre": "architecture",
+    "subject": "The Vessel at Hudson Yards framed symmetrically by towering glass skyscrapers disappearing into low fog, with dark foliage, stone steps, and two small figures in the lower foreground (minor skin tones present at a distance)",
+    "lighting": "Early morning (06:47) heavy overcast and dense low-hanging urban mist, producing soft, diffused, cool zenithal light",
+    "dominant_colors": [
+      "cool steel blue-grey",
+      "misty off-white",
+      "warm copper-bronze",
+      "deep forest green",
+      "charcoal stone"
+    ],
+    "mood": "Moody, atmospheric, monumental, and cinematic",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Slightly underexposed in the midtones and shadows (median_luma 0.068) with zero highlight clipping (p995 at 0.515), leaving ample headroom to lift the structure while preserving the misty sky. Telemetry misclassified the scene as night_urban due to dark foreground foliage.",
+    "contrast_and_atmosphere": "High contrast between the bright overcast mist and 12.09% crushed shadows in the foreground foliage and Vessel recesses, while the upper skyscrapers fade softly into atmospheric haze.",
+    "white_balance_assessment": "Neutral-cool camera WB suits the misty morning mood; a slight cool nudge will enhance the steel-and-fog atmosphere and heighten separation against the warm copper Vessel.",
+    "dynamic_range_notes": "7.96 stops of dynamic range with 12.09% crushed shadows and 0% clipped highlights; shadow recovery is needed more than highlight protection.",
+    "risks_to_avoid": [
+      "Over-lifting matte_lift or adding heavy bloom, which will turn the crisp architectural mist into muddy gray fog",
+      "Crushing the foreground foliage and Vessel interior further into featureless black",
+      "Over-warming the white balance and losing the cold, moody morning steel-blue atmosphere"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.3,
+    "contrast": 1.18,
+    "black_point": 0.012,
+    "shadow_lift": 0.06,
+    "matte_lift": 0.005,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.14,
+    "temp_shift": -0.04,
+    "tint_shift": 0.0,
+    "rationale": "A +0.30 EV lift with +0.06 shadow recovery opens the dark Vessel geometry and foreground foliage using the abundant highlight headroom, while strong micro-contrast (0.14), low matte_lift (0.005), and a slight cool shift keep the fog crisp and cinematic."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_travel",
+    "why_this_look": "daniel_travel is purpose-built for misty architectural and travel landscapes, delivering deep anchored blacks, luminous airy aqua-tinted mist, moody darkened olive foliage, and blazing copper-rust accents that make The Vessel pop against the cool glass towers.",
+    "color_story": "Cool slate-blue and airy aqua-tinted mist in the highlights and skyscrapers, deep moody olive-charcoal in the foliage and stone shadows, and rich glowing copper-amber exclusively on The Vessel's underside.",
+    "hsl_focus": [
+      "Boost orange/amber luminance and saturation slightly to make The Vessel's copper undersides glow against the fog",
+      "Shift greens slightly toward muted moody olive and deepen their luminance so foreground foliage frames rather than distracts",
+      "Keep blues cool and controlled in the glass facades without oversaturating the misty sky"
+    ],
+    "optics_guidance": {
+      "halation": "Very subtle or off to keep the crisp architectural steel and glass edges clean",
+      "bloom": "Minimal (keep very low) so the dense fog remains atmospheric rather than hazy and washed out",
+      "grain": "Fine 35mm film grain to add organic texture to the smooth misty sky gradient",
+      "vignette": "Subtle natural corner darkening to draw the eye inward toward The Vessel"
+    },
+    "summary_recommendations": [
+      "Lift overall exposure (+0.30 EV) and gently recover shadows (+0.06) to reveal detail in the foliage and Vessel interior without clipping the misty sky.",
+      "Apply strong micro-contrast (0.14) and keep matte_lift very low (0.005) to preserve crisp architectural lines and prevent muddy fog.",
+      "Lean into the cool-vs-warm color contrast by keeping the misty skyscrapers cool slate-blue while letting the copper Vessel glow warm amber-rust.",
+      "Keep bloom minimal and add fine grain to give the large overcast sky smooth, editorial film texture."
+    ]
+  }
+}

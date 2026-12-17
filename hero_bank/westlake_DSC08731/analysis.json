@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/02_2025_2025_12_17_quick_snaps_DSC08731.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 21.54,
+  "exif": "02_2025_2025_12_17_quick_snaps_DSC08731.ARW | SONY ILCE-1M2 \u00b7 E 70-180mm F2.8 A065 \u00b7 70mm \u00b7 f/2.8 \u00b7 1/1250s \u00b7 ISO 160 \u00b7 2025-12-07 23:46 | embedded 640x958 (Rotate270) | decode=36ms | tx=5ms | 622 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 0.0,
+      "dynamic_range_stops": 5.130000114440918,
+      "log_mean_luma": 0.09888999909162521,
+      "median_luma": 0.12195999920368195,
+      "p01": 0.014689999632537365,
+      "p05": 0.020479999482631683,
+      "p95": 0.495169997215271,
+      "p99": 0.515209972858429,
+      "p995": 0.5188900232315063,
+      "recommended_ev": 0.7099999785423279,
+      "regime": "balanced",
+      "sharpness_score": 30.770000457763672,
+      "wb_gains": [
+        0.9912999868392944,
+        1.0,
+        1.0083999633789062
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        4320,
+        2880
+      ],
+      "extension": ".arw",
+      "filename": "02_2025_2025_12_17_quick_snaps_DSC08731.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/02_2025_2025_12_17_quick_snaps_DSC08731.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "A woman in traditional peach-orange Hanfu holding a warm yellow oiled-paper umbrella, standing at the edge of a dark wooden Chinese lakeside pavilion with her reflection mirrored in the calm water; human skin tones are present though small in frame.",
+    "lighting": "Soft, diffused overcast daylight through heavy winter mist and atmospheric haze, creating low-contrast, even illumination.",
+    "dominant_colors": [
+      "crimson red maple foliage",
+      "warm amber-yellow umbrella",
+      "weathered dark timber",
+      "muted olive-green lakeside trees",
+      "cool misty slate-gray mountain and sky"
+    ],
+    "mood": "Poetic, serene, timeless, and melancholic classical ink-painting atmosphere.",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "The RAW file is well-exposed with zero clipped highlights or crushed shadows, but naive auto-EV (+0.71 EV) will over-brighten the misty sky and wash out the delicate ink-wash mood.",
+    "contrast_and_atmosphere": "Very low dynamic range (5.13 stops) due to dense atmospheric haze; blacks sit elevated at p01=0.015, giving the ungraded frame a flat, milky veil.",
+    "white_balance_assessment": "Camera WB is nearly neutral, slightly flat; a subtle cool-mist separation in the water and distant mountain will make the crimson maple and amber umbrella pop.",
+    "dynamic_range_notes": "All tones are compressed between 0.015 and 0.519 linear luma, leaving ample headroom to anchor blacks and build midtone contrast without clipping.",
+    "risks_to_avoid": [
+      "Do not apply the naive +0.71 EV lift, which turns the ethereal mist into chalky white fog.",
+      "Avoid heavy shadow_lift, matte_lift, or strong bloom, which will destroy separation and turn the pavilion and reflections into muddy gray.",
+      "Do not over-dehaze the distant mountain\u2014preserve its soft atmospheric recession."
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.5,
+    "contrast": 1.24,
+    "black_point": 0.02,
+    "shadow_lift": -0.04,
+    "matte_lift": 0.005,
+    "highlight_rolloff": 0.35,
+    "micro_contrast": 0.14,
+    "temp_shift": -0.02,
+    "tint_shift": -0.01,
+    "rationale": "Counteracts naive auto-EV over-lifting while anchoring the hazy black floor and adding crisp filmic contrast and micro-contrast to carve out the wooden pavilion, crimson foliage, and water reflections without losing the misty atmosphere."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_travel",
+    "why_this_look": "Built for misty lakeside and architectural travel scenes, daniel_travel delivers deep anchored blacks, luminous cool aqua-tinted mist and water, moody darkened olive foliage, and blazing crimson/amber accents that elevate the Hanfu subject and maple leaves.",
+    "color_story": "Deep neutral-cool timber shadows, luminous airy slate-aqua mist and water reflections, muted olive-green background trees, and rich crimson-red maple leaves paired with a glowing golden-amber umbrella.",
+    "hsl_focus": [
+      "Deepen and slightly enrich reds for sumptuous crimson maple foliage without clipping saturation",
+      "Keep yellows/oranges luminous and warm so the oiled-paper umbrella and Hanfu act as the focal beacon",
+      "Darken and desaturate background greens into moody olive so they recede behind the subject",
+      "Add a subtle cool aqua-slate tint to the misty mountain and lake reflection for warm/cool separation"
+    ],
+    "optics_guidance": {
+      "halation": "Very subtle or off; no harsh specular light sources require heavy halation.",
+      "bloom": "Keep minimal (low intensity) to avoid turning the overcast mist into muddy glare.",
+      "grain": "Fine, organic 35mm film grain to add tactile texture to the smooth misty sky and water.",
+      "vignette": "Subtle natural edge falloff to draw the eye toward the pavilion edge and reflected figure."
+    },
+    "summary_recommendations": [
+      "Apply negative ev_bias (-0.50) and anchor blacks (black_point 0.020, shadow_lift -0.04) to remove the flat milky veil while keeping the poetic overcast mood.",
+      "Use daniel_travel as the base look to naturally separate the warm crimson/amber foreground from the cool misty mountain and muted olive background.",
+      "Keep matte_lift (0.005) and bloom very restrained so the mist stays crisp and luminous rather than muddy gray.",
+      "Enable skin_protect (0.80-0.85) to keep the subject's face and Hanfu tones natural while deepening the surrounding reds and cooling the water."
+    ]
+  }
+}

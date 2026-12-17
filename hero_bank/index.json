@@ -3,11 +3,11 @@
     "id": "nyc_01_DSC04350",
     "filename": "DSC04350.ARW",
     "genre": "architecture",
-    "lighting": "Diffused, low-contrast early morning overcast and heavy mist wrapping the upper levels of the towers.",
-    "mood": "Minimalist, monumental, moody, and serene architectural contemplation.",
-    "base_look": "brisker",
-    "score": 5.96,
-    "approved_note": "NYC vertical glass architecture",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_travel",
+    "score": 6.7,
+    "approved_note": "NYC foggy skyscrapers 16mm look-up (upgraded AutoLab v6)",
     "recipe_path": "nyc_01_DSC04350/recipe.yaml",
     "thumb_path": "nyc_01_DSC04350/thumb.jpg"
   },
@@ -118,5 +118,53 @@
     "approved_note": "Creek Road painterly dark forest profile portrait (AutoLab v6)",
     "recipe_path": "creekroad_DBZ07985/recipe.yaml",
     "thumb_path": "creekroad_DBZ07985/thumb.jpg"
+  },
+  {
+    "id": "westlake_DSC08731",
+    "filename": "DSC08731.ARW",
+    "genre": "landscape",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_travel",
+    "score": 8.8,
+    "approved_note": "West Lake misty pavilion, crimson maple & hanfu (AutoLab v6)",
+    "recipe_path": "westlake_DSC08731/recipe.yaml",
+    "thumb_path": "westlake_DSC08731/thumb.jpg"
+  },
+  {
+    "id": "izakaya_DSC09608",
+    "filename": "DSC09608.ARW",
+    "genre": "street",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_travel",
+    "score": 6.8,
+    "approved_note": "Japanese izakaya chef under warm bulbs (AutoLab v6)",
+    "recipe_path": "izakaya_DSC09608/recipe.yaml",
+    "thumb_path": "izakaya_DSC09608/thumb.jpg"
+  },
+  {
+    "id": "nyc_vessel_DSC04344",
+    "filename": "DSC04344.ARW",
+    "genre": "architecture",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_travel",
+    "score": 7.9,
+    "approved_note": "NYC The Vessel copper-bronze in fog, vertical (AutoLab v6)",
+    "recipe_path": "nyc_vessel_DSC04344/recipe.yaml",
+    "thumb_path": "nyc_vessel_DSC04344/thumb.jpg"
+  },
+  {
+    "id": "nyc_dusk_DSC04225",
+    "filename": "DSC04225.ARW",
+    "genre": "street",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_travel",
+    "score": 8.3,
+    "approved_note": "NYC dusk crosswalk & headlight canyon (AutoLab v6)",
+    "recipe_path": "nyc_dusk_DSC04225/recipe.yaml",
+    "thumb_path": "nyc_dusk_DSC04225/thumb.jpg"
   }
 ]

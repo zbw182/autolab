@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/04_2025_2025_12_17_quick_snaps_DSC09608.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 19.64,
+  "exif": "04_2025_2025_12_17_quick_snaps_DSC09608.ARW | SONY ILCE-1M2 \u00b7 E 70-180mm F2.8 A065 \u00b7 180mm \u00b7 f/2.8 \u00b7 1/160s \u00b7 ISO 1600 \u00b7 2025-12-21 06:54 | embedded 640x428 (Normal) | decode=19ms | tx=1ms | 447 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.28999999165534973,
+      "crushed_shadow_pct": 3.3299999237060547,
+      "dynamic_range_stops": 6.730000019073486,
+      "log_mean_luma": 0.022530000656843185,
+      "median_luma": 0.01875999942421913,
+      "p01": 0.003809999907389283,
+      "p05": 0.00558000011369586,
+      "p95": 0.16839000582695007,
+      "p99": 0.40365999937057495,
+      "p995": 0.7089300155639648,
+      "recommended_ev": 0.550000011920929,
+      "regime": "night_urban",
+      "sharpness_score": 119.08999633789062,
+      "wb_gains": [
+        0.9945999979972839,
+        1.0,
+        0.996399998664856
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        1872,
+        2808
+      ],
+      "extension": ".arw",
+      "filename": "04_2025_2025_12_17_quick_snaps_DSC09608.ARW",
+      "make": "SONY",
+      "model": "ILCE-1M2"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_nonportrait/04_2025_2025_12_17_quick_snaps_DSC09608.ARW"
+  },
+  "scene_context": {
+    "genre": "street_night",
+    "subject": "An older Japanese shopkeeper in a brown knit beanie and puffer vest preparing his izakaya/market stall behind a wooden counter marked with a '\u6e96\u5099\u4e2d' (preparing) sign; warm human skin tones are prominent on his face and hands",
+    "lighting": "Mixed artificial night/pre-dawn lighting: two bare warm tungsten bulbs directly overhead illuminating the subject, contrasting with cool cyan-white fluorescent light from drink coolers on the left and deep ambient shadows around the awning and lower counter",
+    "dominant_colors": [
+      "warm tungsten amber",
+      "deep charcoal brown",
+      "cool fluorescent cyan",
+      "lantern red",
+      "aged wood and paper cream"
+    ],
+    "mood": "Intimate, nostalgic, cinematic Tokyo back-alley documentary atmosphere",
+    "has_visible_sky": false
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Dark night_urban exposure (median_luma 0.0188) with 3.33% crushed shadows in the upper awning and lower counter; naive +0.55 EV lift is close to ideal but should be slightly restrained to preserve nocturnal depth.",
+    "contrast_and_atmosphere": "Strong natural chiaroscuro with 6.73 stops of dynamic range; the warm pool of light around the shopkeeper naturally separates him from the dark surrounding stall.",
+    "white_balance_assessment": "Mixed-light scene where neutral camera WB leaves the overhead tungsten very warm and the drink coolers cool blue-cyan\u2014an ideal warm/cool cinematic split that only needs subtle refinement.",
+    "dynamic_range_notes": "Only 0.29% clipped highlights, concentrated in the two bare overhead bulbs; gentle highlight rolloff will keep the bulbs glowing smoothly without harsh digital clipping.",
+    "risks_to_avoid": [
+      "Over-lifting shadows at ISO 1600, which would expose shadow noise in the dark awning and counter",
+      "Pushing orange/amber saturation too hard and turning the shopkeeper's tungsten-lit skin tones radioactive",
+      "Excessive bloom that bleeds the bare overhead bulbs into the shopkeeper's face and beanie"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.15,
+    "contrast": 1.18,
+    "black_point": 0.012,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.01,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.1,
+    "temp_shift": -0.03,
+    "tint_shift": -0.02,
+    "rationale": "Slightly restrain auto-EV (-0.15) and anchor blacks to keep the night stall rich and noise-free while rolling off the bare tungsten bulbs smoothly. A subtle cool/emerald WB nudge enhances the cyan cooler contrast while keeping the shopkeeper's warm tungsten glow natural."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_night_street",
+    "why_this_look": "Mandatory night street and izakaya look that delivers lifted pine-teal film-matte blacks, electric cyan cooler tones, and rich amber/crimson accents without flattening the intimate nocturnal contrast.",
+    "color_story": "Deep pine-teal shadows framing the awning and lower counter, cool electric-cyan glow from the drink refrigerators on the left, and a warm molten-amber pool of light centered on the shopkeeper with crisp red accents from the lantern and drink cans.",
+    "hsl_focus": [
+      "Protect human skin tones (skin_protect 0.85) so the tungsten overhead light stays luminous peach-amber rather than oversaturated orange",
+      "Enhance cyan/aqua luminance and saturation slightly in the drink coolers to strengthen the warm-vs-cool color separation",
+      "Keep reds rich and deep on the hanging lantern, calligraphy stamp, and beverage cans"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm red-orange halation tightly constrained to the two bare overhead bulbs",
+      "bloom": "Low, controlled specular bloom so the overhead lights feel atmospheric without veiling the shopkeeper's face",
+      "grain": "Fine 35mm film grain to blend cleanly with native ISO 1600 texture",
+      "vignette": "Subtle natural edge falloff to keep the viewer's eye locked on the illuminated shopkeeper and counter"
+    },
+    "summary_recommendations": [
+      "Apply daniel_night_street with ev_bias -0.15 and highlight_rolloff 0.55 to tame the bare overhead bulbs while preserving rich night shadows.",
+      "Keep shadow_lift slightly negative (-0.02) with a subtle 0.010 matte_lift to avoid lifting ISO 1600 noise in the dark awning.",
+      "Enable strong skin tone protection (0.85) to keep the shopkeeper's tungsten-lit face natural and dimensional.",
+      "Lean into the natural warm-tungsten vs. cool-cyan refrigerator split with controlled halation and fine film grain."
+    ]
+  }
+}

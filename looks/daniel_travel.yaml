@@ -11,8 +11,8 @@ auto_exposure:
   ev_bias: 0.10
 white_balance:
   auto_correct_strength: 0.10
-  temp_shift: -0.015
-  tint_shift: 0.005
+  temp_shift: -0.025
+  tint_shift: 0.004
 calibration:
   red_hue: 8.0
   red_sat: 8.0
@@ -25,7 +25,7 @@ tone:
   shadow_lift: 0.06
   highlights: -0.08
   dehaze: 0.03
-  highlight_rolloff: 0.30
+  highlight_rolloff: 0.38
   black_point: 0.016
   matte_lift: 0.0
   micro_contrast: 0.18
@@ -34,8 +34,8 @@ split_tone:
   shadow_sat: 0.04
   midtone_hue: 32.0
   midtone_sat: 0.01
-  highlight_hue: 190.0
-  highlight_sat: 0.04
+  highlight_hue: 185.0
+  highlight_sat: 0.06
   balance: 0.05
 color:
   saturation: 1.02
@@ -58,11 +58,11 @@ color:
     green:
       hue_shift: -22.0
       sat_scale: 0.78
-      lum_shift: -0.09
+      lum_shift: -0.11
     cyan:
       hue_shift: -10.0
-      sat_scale: 1.14
-      lum_shift: 0.05
+      sat_scale: 1.18
+      lum_shift: 0.06
     blue:
       hue_shift: -26.0
       sat_scale: 0.96
