@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""End-to-end Zero-Prompt RAW Auto-Grader (Analyze -> Synthesize -> Render -> Critique -> Refine).
+"""End-to-end Zero-Prompt RAW Auto-Grader (AutoLab v6: Parallel 3-Variant Bracket + gemini-4-neon Judge).
 
 Usage:
-  auto_grade.py DSC08723.ARW -o ./out --max-iters 3
-  auto_grade.py DSC08723.ARW --style halsbana --full-res
+  auto_grade.py DSC00661.ARW -o ./out
+  auto_grade.py DSC00661.ARW --style daniel_travel --full-res
+  auto_grade.py DSC00661.ARW --mode linear --max-iters 3
 """
 
 import argparse
@@ -12,11 +13,13 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from bracket_judge import judge_bracket, make_initial_bracket
 from photo_analyzer import DEFAULT_MODEL, analyze_photo, extract_preview_and_exif
-from photo_critiquer import critique_edit
-from recipe_synthesizer import dump_yaml, load_base_look, synthesize_recipe
+from photo_critiquer import apply_recipe_patches, critique_edit
+from recipe_synthesizer import clamp_recipe, dump_yaml, load_base_look, synthesize_recipe
 
 
 def render_with_yaml(
@@ -43,20 +46,168 @@ def render_with_yaml(
     if res.returncode != 0:
         raise RuntimeError(f"autolab process failed: {res.stderr.strip() or res.stdout.strip()}")
 
-    # Find the generated output jpg matching stem + look name
     stem = photo_path.stem
+    # Match exact look name from yaml_path when possible so parallel renders never collide
+    look_name = ""
+    for line in yaml_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("name:"):
+            look_name = line.split(":", 1)[1].strip().strip('"').strip("'")
+            break
+    if look_name:
+        exact = out_dir / f"{stem}_{look_name}.jpg"
+        if exact.exists():
+            return exact
     candidates = sorted(out_dir.glob(f"{stem}_*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
     if not candidates:
         raise RuntimeError(f"No output JPEG found in {out_dir}")
     return candidates[0]
 
 
+def render_bracket_parallel(
+    photo_path: Path,
+    variants: dict[str, dict],
+    out_dir: Path,
+    prefix: str,
+) -> list[tuple[str, Path, dict]]:
+    """Render 3 bracket variants in parallel (half-size 1600px, ~10-12s total)."""
+    stem = photo_path.stem
+
+    def _one(item: tuple[str, dict]) -> tuple[str, Path, dict]:
+        tag, rec = item
+        rec_copy = json.loads(json.dumps(rec))
+        rec_copy["name"] = f"{prefix}_{tag}"
+        yp = out_dir / f"{stem}_{prefix}_{tag}.yaml"
+        yp.write_text(dump_yaml(rec_copy) + "\n", encoding="utf-8")
+        jpg = render_with_yaml(photo_path, yp, out_dir, half_size=True, max_edge=1600)
+        return tag, jpg, rec_copy
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        res = list(ex.map(_one, variants.items()))
+    return res
+
+
+def run_bracket_v6(
+    photo_path: Path,
+    orig_png: bytes,
+    analysis: dict,
+    base_look: dict,
+    initial_recipe: dict,
+    out_dir: Path,
+    model: str,
+) -> tuple[dict, Path, float, list[dict]]:
+    """AutoLab v6: 2-Round Parallel 3-Variant Bracketing + Side-by-Side gemini-4-neon Judge."""
+    rounds_log: list[dict] = []
+
+    # Round 1: Render A (baseline), B (luminous/airy), C (punchy channel-separated)
+    r1_recipes = make_initial_bracket(initial_recipe, base_look)
+    t_r1 = time.time()
+    r1_rendered = render_bracket_parallel(photo_path, r1_recipes, out_dir, "r1")
+    r1_render_s = round(time.time() - t_r1, 2)
+
+    t_j1 = time.time()
+    r1_judge = judge_bracket(
+        ref_bytes=orig_png,
+        ref_label="SOOC",
+        variants=[(tag, jpg.read_bytes(), rec) for tag, jpg, rec in r1_rendered],
+        analysis=analysis,
+        round_num=1,
+        model=model,
+    )
+    r1_judge_s = round(time.time() - t_j1, 2)
+
+    r1_map = {tag: (jpg, rec) for tag, jpg, rec in r1_rendered}
+    win1_tag = str(r1_judge.get("winner") or "A").upper()
+    if win1_tag not in r1_map:
+        win1_tag = "A"
+    best_jpg, best_recipe = r1_map[win1_tag]
+    best_score = float(r1_judge.get("winner_score", 7.0))
+    passed = bool(r1_judge.get("pass", False)) or best_score >= 8.8
+    flaws1 = r1_judge.get("remaining_flaws") or []
+
+    print(
+        f"      Round 1 Bracket [A|B|C]: winner={win1_tag} score={best_score:.2f}/10 "
+        f"[render={r1_render_s}s, judge={r1_judge_s}s]",
+        flush=True,
+    )
+    print(f"        Verdict: {r1_judge.get('verdict', '')}", flush=True)
+    if flaws1:
+        print(f"        Flaws:   {'; '.join(flaws1[:3])}", flush=True)
+
+    rounds_log.append({
+        "round": 1,
+        "winner": win1_tag,
+        "winner_score": best_score,
+        "pass": passed,
+        "render_seconds": r1_render_s,
+        "judge_seconds": r1_judge_s,
+        "verdict": r1_judge.get("verdict"),
+        "remaining_flaws": flaws1,
+    })
+
+    if passed:
+        print("      Passed 8.8+ editorial threshold in Round 1!", flush=True)
+        return best_recipe, best_jpg, best_score, rounds_log
+
+    # Round 2: Apply 3 surgical patch variants (R1, R2, R3) onto Round 1 winner
+    raw_next = r1_judge.get("next_variants") or {}
+    r2_recipes: dict[str, dict] = {}
+    for tag, pkey in (("A", "R1"), ("B", "R2"), ("C", "R3")):
+        patches = raw_next.get(pkey) or raw_next.get(tag) or {}
+        if isinstance(patches, dict) and patches:
+            r2_recipes[tag] = clamp_recipe(apply_recipe_patches(best_recipe, patches), base_look)
+        else:
+            r2_recipes[tag] = json.loads(json.dumps(best_recipe))
+
+    t_r2 = time.time()
+    r2_rendered = render_bracket_parallel(photo_path, r2_recipes, out_dir, "r2")
+    r2_render_s = round(time.time() - t_r2, 2)
+
+    t_j2 = time.time()
+    r2_judge = judge_bracket(
+        ref_bytes=best_jpg.read_bytes(),
+        ref_label=f"R1_{win1_tag} ({best_score:.1f})",
+        variants=[(tag, jpg.read_bytes(), rec) for tag, jpg, rec in r2_rendered],
+        analysis=analysis,
+        round_num=2,
+        model=model,
+    )
+    r2_judge_s = round(time.time() - t_j2, 2)
+
+    r2_map = {tag: (jpg, rec) for tag, jpg, rec in r2_rendered}
+    win2_tag = str(r2_judge.get("winner") or "REF").upper()
+    win2_score = float(r2_judge.get("winner_score", best_score))
+    if win2_tag in r2_map and win2_score >= best_score:
+        best_jpg, best_recipe = r2_map[win2_tag]
+        best_score = win2_score
+    else:
+        win2_tag = "REF"
+
+    print(
+        f"      Round 2 Surgical [A|B|C vs R1]: winner={win2_tag} score={best_score:.2f}/10 "
+        f"[render={r2_render_s}s, judge={r2_judge_s}s]",
+        flush=True,
+    )
+    print(f"        Verdict: {r2_judge.get('verdict', '')}", flush=True)
+
+    rounds_log.append({
+        "round": 2,
+        "winner": win2_tag,
+        "winner_score": best_score,
+        "render_seconds": r2_render_s,
+        "judge_seconds": r2_judge_s,
+        "verdict": r2_judge.get("verdict"),
+        "remaining_flaws": r2_judge.get("remaining_flaws") or [],
+    })
+    return best_recipe, best_jpg, best_score, rounds_log
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Zero-prompt end-to-end pro RAW auto-grader.")
+    parser = argparse.ArgumentParser(description="Zero-prompt end-to-end pro RAW auto-grader (AutoLab v6).")
     parser.add_argument("photo", type=Path, help="Path to RAW (.ARW, etc.) or image file")
     parser.add_argument("-o", "--out-dir", type=Path, default=Path("./auto_grade_out"))
-    parser.add_argument("--style", default=None, help="Optional base look override (e.g. halsbana, kohki, mighty)")
-    parser.add_argument("--max-iters", type=int, default=3, help="Max critique/refinement iterations (default: 3)")
+    parser.add_argument("--style", default=None, help="Optional base look override (e.g. daniel_travel, daniel_golden_hour, kohki)")
+    parser.add_argument("--mode", choices=["bracket", "linear"], default="bracket", help="Grading loop mode (default: bracket v6)")
+    parser.add_argument("--max-iters", type=int, default=3, help="Max iterations for --mode linear (default: 3)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini model (default: {DEFAULT_MODEL})")
     parser.add_argument("--full-res", action="store_true", help="Render final winning recipe at full sensor resolution")
     args = parser.parse_args()
@@ -70,12 +221,12 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = args.photo.stem
 
-    print(f"[1/4] Analyzing {args.photo.name} (EXIF + linear RAW telemetry + vision)...", flush=True)
+    print(f"[1/4] Analyzing {args.photo.name} ({args.model} + EXIF + linear RAW telemetry)...", flush=True)
     orig_png, _ = extract_preview_and_exif(args.photo, max_width=1024)
     analysis = analyze_photo(args.photo, model=args.model)
     (out_dir / f"{stem}.analysis.json").write_text(json.dumps(analysis, indent=2) + "\n", encoding="utf-8")
 
-    rec_look = args.style or (analysis.get("creative_direction") or {}).get("recommended_base_look") or "neutral_film"
+    rec_look = args.style or (analysis.get("creative_direction") or {}).get("recommended_base_look") or "daniel_travel"
     base_look = load_base_look(rec_look)
     print(
         f"      Genre={analysis.get('scene_context', {}).get('genre')} | "
@@ -83,108 +234,81 @@ def main() -> None:
         flush=True,
     )
 
-    print(f"[2/4] Synthesizing initial recipe (iter 1)...", flush=True)
+    print(f"[2/4] Synthesizing initial recipe ({args.model})...", flush=True)
     recipe = synthesize_recipe(analysis, style_override=args.style, model=args.model)
 
-    iterations_log = []
-    history_notes: list[str] = []
-    best_score = -1.0
-    best_iter = 1
-    best_recipe = recipe
-    best_jpg: Path | None = None
-
-    print(f"[3/4] Running pro creative critique & refinement loop (up to {args.max_iters} iters)...", flush=True)
-    for it in range(1, max(1, args.max_iters) + 1):
-        recipe["name"] = f"auto_iter{it}"
-        yaml_path = out_dir / f"{stem}_iter{it}.yaml"
-        yaml_path.write_text(dump_yaml(recipe) + "\n", encoding="utf-8")
-
-        t_r = time.time()
-        rendered_jpg = render_with_yaml(args.photo, yaml_path, out_dir, half_size=True, max_edge=1600)
-        render_s = round(time.time() - t_r, 2)
-
-        t_c = time.time()
-        critique = critique_edit(
-            orig_png_bytes=orig_png,
-            edit_jpg_bytes=rendered_jpg.read_bytes(),
-            current_recipe=recipe,
-            base_look=base_look,
-            analysis=analysis,
-            iteration=it,
-            history_notes=history_notes,
-            best_jpg_bytes=best_jpg.read_bytes() if best_jpg else None,
-            best_score=best_score if best_jpg else None,
-            best_recipe=best_recipe if best_jpg else None,
-            model=args.model,
+    if args.mode == "bracket":
+        print(f"[3/4] Running AutoLab v6 Parallel 3-Variant Bracket + {args.model} Pairwise Judge...", flush=True)
+        best_recipe, best_jpg, best_score, iterations_log = run_bracket_v6(
+            args.photo, orig_png, analysis, base_look, recipe, out_dir, args.model
         )
-        crit_s = round(time.time() - t_c, 2)
+        best_iter = len(iterations_log)
+    else:
+        iterations_log = []
+        history_notes: list[str] = []
+        best_score = -1.0
+        best_iter = 1
+        best_recipe = recipe
+        best_jpg = None
 
-        score = float(critique.get("overall_score", 0.0))
-        passed = bool(critique.get("pass", False))
-        flaws = critique.get("critical_flaws") or []
-        plan = critique.get("refinement_plan") or ""
-        scores_compact = " | ".join(
-            f"{k[:4]}={v.get('score')}"
-            for k, v in (critique.get("scores") or {}).items()
-            if isinstance(v, dict)
-        )
-        print(
-            f"      Iter {it}: score={score:.2f}/10 ({'PASS' if passed else 'REFINE'}) "
-            f"[render={render_s}s, critique={crit_s}s] :: {scores_compact}",
-            flush=True,
-        )
-        if flaws:
-            print(f"        Flaws: {'; '.join(flaws[:3])}", flush=True)
-        if plan and not passed and it < args.max_iters:
-            print(f"        Move:  {plan}", flush=True)
+        print(f"[3/4] Running linear critique & refinement loop (up to {args.max_iters} iters)...", flush=True)
+        for it in range(1, max(1, args.max_iters) + 1):
+            recipe["name"] = f"auto_iter{it}"
+            yaml_path = out_dir / f"{stem}_iter{it}.yaml"
+            yaml_path.write_text(dump_yaml(recipe) + "\n", encoding="utf-8")
+            t_r = time.time()
+            rendered_jpg = render_with_yaml(args.photo, yaml_path, out_dir, half_size=True, max_edge=1600)
+            render_s = round(time.time() - t_r, 2)
+            t_c = time.time()
+            critique = critique_edit(
+                orig_png_bytes=orig_png,
+                edit_jpg_bytes=rendered_jpg.read_bytes(),
+                current_recipe=recipe,
+                base_look=base_look,
+                analysis=analysis,
+                iteration=it,
+                history_notes=history_notes,
+                best_jpg_bytes=best_jpg.read_bytes() if best_jpg else None,
+                best_score=best_score if best_jpg else None,
+                best_recipe=best_recipe if best_jpg else None,
+                model=args.model,
+            )
+            crit_s = round(time.time() - t_c, 2)
+            score = float(critique.get("overall_score", 0.0))
+            passed = bool(critique.get("pass", False))
+            flaws = critique.get("critical_flaws") or []
+            plan = critique.get("refinement_plan") or ""
+            print(f"      Iter {it}: score={score:.2f}/10 ({'PASS' if passed else 'REFINE'}) [render={render_s}s, critique={crit_s}s]", flush=True)
+            iterations_log.append({"iteration": it, "overall_score": score, "pass": passed, "critical_flaws": flaws, "refinement_plan": plan})
+            history_notes.append(f"Iter {it} scored {score:.2f}/10. Flaws: {'; '.join(flaws[:2])}. Plan: {plan}")
+            if score > best_score:
+                best_score = score
+                best_iter = it
+                best_recipe = json.loads(json.dumps(recipe))
+                best_jpg = rendered_jpg
+            if passed:
+                break
+            if it < args.max_iters:
+                recipe = critique.get("refined_recipe") or recipe
 
-        iterations_log.append(
-            {
-                "iteration": it,
-                "yaml": str(yaml_path),
-                "image": str(rendered_jpg),
-                "render_seconds": render_s,
-                "critique_seconds": crit_s,
-                "overall_score": score,
-                "pass": passed,
-                "scores": critique.get("scores"),
-                "what_works": critique.get("what_works"),
-                "critical_flaws": flaws,
-                "refinement_plan": plan,
-            }
-        )
-        history_notes.append(f"Iter {it} scored {score:.2f}/10. Flaws: {'; '.join(flaws[:2])}. Plan: {plan}")
-
-        if score > best_score:
-            best_score = score
-            best_iter = it
-            best_recipe = json.loads(json.dumps(recipe))
-            best_jpg = rendered_jpg
-
-        if passed:
-            print(f"      Passed editorial threshold on iter {it}!", flush=True)
-            break
-
-        if it < args.max_iters:
-            recipe = critique.get("refined_recipe") or recipe
-
-    # Save winning YAML & final export
     final_yaml = out_dir / f"{stem}_final.yaml"
     best_recipe["name"] = "final"
     final_yaml.write_text(dump_yaml(best_recipe) + "\n", encoding="utf-8")
 
     final_jpg = out_dir / f"{stem}_final.jpg"
     if args.full_res:
-        print(f"[4/4] Exporting full-resolution winning edit (from iter {best_iter}, score {best_score:.2f}/10)...", flush=True)
+        print(f"[4/4] Exporting full-resolution winning edit (score {best_score:.2f}/10)...", flush=True)
         rendered_full = render_with_yaml(args.photo, final_yaml, out_dir, half_size=False, max_edge=None)
         if rendered_full != final_jpg:
             shutil.copy2(rendered_full, final_jpg)
     elif best_jpg:
-        print(f"[4/4] Finalizing winning edit (iter {best_iter}, score {best_score:.2f}/10) -> {final_jpg.name}", flush=True)
+        print(f"[4/4] Finalizing winning edit (score {best_score:.2f}/10) -> {final_jpg.name}", flush=True)
         shutil.copy2(best_jpg, final_jpg)
 
     report = {
         "source": str(args.photo.resolve()),
+        "mode": args.mode,
+        "model": args.model,
         "total_seconds": round(time.time() - t_start, 2),
         "best_iteration": best_iter,
         "best_score": best_score,
@@ -192,9 +316,8 @@ def main() -> None:
         "final_image": str(final_jpg),
         "iterations": iterations_log,
     }
-    report_path = out_dir / f"{stem}_report.json"
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Done in {report['total_seconds']}s! Winning edit: {final_jpg} (iter {best_iter}, {best_score:.2f}/10)", flush=True)
+    (out_dir / f"{stem}_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Done in {report['total_seconds']}s! Winning edit: {final_jpg} ({best_score:.2f}/10)", flush=True)
 
 
 if __name__ == "__main__":
