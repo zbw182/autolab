@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-4-neon"
 FALLBACK_ENV_FILES = [
     Path("/root/Projects/autolab/.env"),
     Path("/root/Projects/agy-telegram-bot/.env"),

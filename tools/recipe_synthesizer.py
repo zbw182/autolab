@@ -320,8 +320,8 @@ def synthesize_recipe(
         "temperature": 0.2,
         "responseMimeType": "application/json",
     }
-    if model.startswith(("gemini-2.5", "gemini-3", "gemini-4")):
-        gen_config["thinkingConfig"] = {"thinkingBudget": 0}
+    if model.startswith(("gemini-3", "gemini-4")):
+        gen_config["thinkingConfig"] = {"thinkingLevel": "MEDIUM"}
 
     payload = {
         "systemInstruction": {"parts": [{"text": SYNTH_SYSTEM_PROMPT}]},
