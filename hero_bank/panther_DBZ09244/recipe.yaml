@@ -1,0 +1,84 @@
+name: "final"
+description: "Tailored golden-hour coastal portrait grade with luminous peach skin, molten backlit hair rim glow, warm anchored espresso blacks, terracotta separation, and airy creamy-white to pastel-aqua sky."
+auto_exposure:
+  enabled: true
+  target_key: 0.22
+  ev_bias: 0.3
+  highlight_protect: 0.72
+white_balance:
+  auto_correct_strength: 0.0
+  temp_shift: 0.07
+  tint_shift: 0.015
+calibration:
+  red_hue: 10.0
+  red_sat: 8.0
+  green_hue: 12.0
+  green_sat: 6.0
+  blue_hue: -42.0
+  blue_sat: 20.0
+tone:
+  contrast: 1.19
+  shadow_lift: 0.24
+  highlights: 0.0
+  dehaze: 0.06
+  highlight_rolloff: 0.58
+  black_point: 0.018
+  matte_lift: 0.0
+  micro_contrast: 0.1
+split_tone:
+  shadow_hue: 30.0
+  shadow_sat: 0.06
+  midtone_hue: 36.0
+  midtone_sat: 0.02
+  highlight_hue: 42.0
+  highlight_sat: 0.13
+  balance: 0.1
+color:
+  saturation: 1.04
+  vibrance: 0.14
+  color_density: 0.14
+  skin_protect: 0.86
+  hsl:
+    red:
+      hue_shift: 4.0
+      sat_scale: 1.08
+      lum_shift: 0.02
+    orange:
+      hue_shift: -1.0
+      sat_scale: 1.08
+      lum_shift: 0.1
+    yellow:
+      hue_shift: -12.0
+      sat_scale: 1.18
+      lum_shift: 0.07
+    green:
+      hue_shift: -18.0
+      sat_scale: 0.9
+      lum_shift: -0.09
+    cyan:
+      hue_shift: -10.0
+      sat_scale: 1.12
+      lum_shift: 0.16
+    blue:
+      hue_shift: -25.0
+      sat_scale: 0.94
+      lum_shift: 0.13
+optics:
+  halation_strength: 0.12
+  halation_threshold: 0.76
+  halation_radius: 18.0
+  bloom_strength: 0.15
+  bloom_radius: 32.0
+  grain_amount: 0.008
+  grain_size: 1.0
+  vignette_strength: 0.0
+  output_sharpen: 0.12
+local:
+  sky_ev: 0.0
+  sky_temp: 0.06
+  sky_end_y: 0.4
+  subject_cx: 0.5
+  subject_cy: 0.48
+  subject_radius: 0.32
+  subject_ev: 0.42
+  subject_warmth: 0.04

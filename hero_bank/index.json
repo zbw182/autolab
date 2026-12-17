@@ -58,5 +58,65 @@
     "approved_note": "Belgium ivy courtyard portrait (Brisker II)",
     "recipe_path": "belgium_DSC07335_brisker2/recipe.yaml",
     "thumb_path": "belgium_DSC07335_brisker2/thumb.jpg"
+  },
+  {
+    "id": "montara_DBZ05137",
+    "filename": "DBZ05137.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_golden_hour",
+    "score": 8.2,
+    "approved_note": "Montara golden-hour coastal beach portrait (turned-away mystery, AutoLab v6)",
+    "recipe_path": "montara_DBZ05137/recipe.yaml",
+    "thumb_path": "montara_DBZ05137/thumb.jpg"
+  },
+  {
+    "id": "montara_DBZ05189",
+    "filename": "DBZ05189.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_golden_hour",
+    "score": 8.4,
+    "approved_note": "Montara coastal over-the-shoulder editorial portrait (warm rock vs cool ocean, AutoLab v6)",
+    "recipe_path": "montara_DBZ05189/recipe.yaml",
+    "thumb_path": "montara_DBZ05189/thumb.jpg"
+  },
+  {
+    "id": "panther_DBZ09174",
+    "filename": "DBZ09174.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_golden_hour",
+    "score": 8.5,
+    "approved_note": "Panther Beach sunlit golden rim-light portrait (generous sky headroom, AutoLab v6)",
+    "recipe_path": "panther_DBZ09174/recipe.yaml",
+    "thumb_path": "panther_DBZ09174/thumb.jpg"
+  },
+  {
+    "id": "panther_DBZ09244",
+    "filename": "DBZ09244.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_golden_hour",
+    "score": 8.4,
+    "approved_note": "Panther Beach f/1.4 golden hair rim-light portrait (AutoLab v6)",
+    "recipe_path": "panther_DBZ09244/recipe.yaml",
+    "thumb_path": "panther_DBZ09244/thumb.jpg"
+  },
+  {
+    "id": "creekroad_DBZ07985",
+    "filename": "DBZ07985.ARW",
+    "genre": "environmental_portrait",
+    "lighting": "",
+    "mood": "",
+    "base_look": "daniel_golden_hour",
+    "score": 8.5,
+    "approved_note": "Creek Road painterly dark forest profile portrait (AutoLab v6)",
+    "recipe_path": "creekroad_DBZ07985/recipe.yaml",
+    "thumb_path": "creekroad_DBZ07985/thumb.jpg"
   }
 ]

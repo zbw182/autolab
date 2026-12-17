@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/02_2023_2023_05_30_montara_DBZ05189.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 19.85,
+  "exif": "02_2023_2023_05_30_montara_DBZ05189.ARW | SONY ILCE-7M4 \u00b7 FE 50mm F1.2 GM \u00b7 50mm \u00b7 f/1.2 \u00b7 1/320s \u00b7 ISO 100 \u00b7 2023-05-29 23:15 | embedded 640x958 (Rotate270) | decode=21ms | tx=2ms | 720 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 0.0,
+      "dynamic_range_stops": 4.690000057220459,
+      "log_mean_luma": 0.08603999763727188,
+      "median_luma": 0.0669500008225441,
+      "p01": 0.01865999959409237,
+      "p05": 0.025450000539422035,
+      "p95": 0.42430999875068665,
+      "p99": 0.4831700026988983,
+      "p995": 0.49160999059677124,
+      "recommended_ev": 1.1410000324249268,
+      "regime": "balanced",
+      "sharpness_score": 18.40999984741211,
+      "wb_gains": [
+        1.0152000188827515,
+        1.0,
+        0.9894999861717224
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        3504,
+        2336
+      ],
+      "extension": ".arw",
+      "filename": "02_2023_2023_05_30_montara_DBZ05189.ARW",
+      "make": "SONY",
+      "model": "ILCE-7M4"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/02_2023_2023_05_30_montara_DBZ05189.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Young woman in a textured white sundress seated on a coastal sandstone cliff edge, looking back over her shoulder toward the camera; prominent human skin tones on face, shoulders, and arms",
+    "lighting": "Soft, diffused late golden-hour to dusk coastal light from camera-left, gently illuminating the subject and foreground rock while the ocean and sky transition into cool twilight tones",
+    "dominant_colors": [
+      "warm sandstone tan",
+      "creamy white",
+      "cool slate ocean blue",
+      "muted coastal olive",
+      "pastel twilight sky blue-peach"
+    ],
+    "mood": "Dreamy, serene, romantic coastal twilight editorial",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Underexposed by roughly 0.8 to 1.0 stops in linear RAW (median_luma 0.067, p995 0.492) with zero highlight clipping or shadow crushing; naive +1.14 EV risks over-brightening the white dress and washing out the delicate twilight sky.",
+    "contrast_and_atmosphere": "Low dynamic range (4.69 stops) due to soft twilight illumination and subtle coastal marine haze, leaving the raw frame slightly flat in the midtones and shadows.",
+    "white_balance_assessment": "Camera WB is nearly neutral (gains 1.015 / 1.0 / 0.989), which renders the twilight cliffs slightly cool-neutral; a gentle warm shift will restore the golden-hour glow on skin and sandstone.",
+    "dynamic_range_notes": "Plenty of headroom in both highlights and shadows, making it ideal for anchoring the black point and sculpting rich filmic contrast without losing texture in the white dress.",
+    "risks_to_avoid": [
+      "Over-lifting exposure or matte_lift, which will turn the coastal dusk atmosphere into muddy gray haze",
+      "Blowing out fine fabric texture in the white sundress",
+      "Shifting skin tones too orange or magenta during warm grading",
+      "Excessive bloom that softens the tack-sharp f/1.2 focus on the subject's eyes"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.25,
+    "contrast": 1.22,
+    "black_point": 0.016,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.48,
+    "micro_contrast": 0.1,
+    "temp_shift": 0.05,
+    "tint_shift": 0.01,
+    "rationale": "Pulling back naive auto-EV by -0.25 preserves the delicate pastel sky and white dress texture, while a 0.016 black point, 1.22 contrast, and subtle micro-contrast cut the 4.69-stop coastal haze. A gentle +0.05 warm shift enhances the sunset glow on the subject and sandstone."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_golden_hour",
+    "why_this_look": "Mandatory and ideal match for a warm golden-hour/sunset outdoor portrait, delivering a luminous creamy-white to pastel-aqua twilight sky, warm golden-tan coastal cliffs, glowing peach skin tones, and cleanly anchored shadows.",
+    "color_story": "Warm peach-gold highlights on the subject and sunlit sandstone cliffs balanced against cool slate-aqua ocean waves and a soft creamy-pastel dusk sky, anchored by deep, clean warm-neutral shadows.",
+    "hsl_focus": [
+      "Protect human skin tones (skin_protect 0.85) so peach-warmth stays natural and luminous without turning orange",
+      "Shift sky blues subtly toward airy pastel-aqua while keeping ocean water a deeper, moodier slate-teal",
+      "Enrich sandstone oranges and browns slightly for sculptural cliff warmth without muddying the foreground rock",
+      "Deepen and slightly desaturate background coastal greens so the subject in white remains the clear focal point"
+    ],
+    "optics_guidance": {
+      "halation": "Very subtle warm halation along the white dress edges and bright horizon line to enhance the filmic sunset feel",
+      "bloom": "Light, controlled dreamy bloom on the sky and dress highlights without veiling the subject's face or cutting f/1.2 eye sharpness",
+      "grain": "Fine, organic 35mm film grain to add tactile texture to the smooth f/1.2 bokeh and twilight sky",
+      "vignette": "None (zero vignette) to preserve the airy, open coastal horizon and high-key sky glow"
+    },
+    "summary_recommendations": [
+      "Apply daniel_golden_hour with -0.25 ev_bias to keep the white dress textured and the twilight sky creamy rather than blown out.",
+      "Anchor blacks (black_point 0.016, shadow_lift -0.02, matte_lift 0.006) and add 1.22 contrast to overcome the 4.69-stop low-DR coastal haze.",
+      "Maintain strong skin tone protection (0.85) while warming temp_shift (+0.05) to flatter the subject against the cool ocean backdrop.",
+      "Keep bloom subtle and vignette at zero to preserve both the sharp f/1.2 eye focus and the open, airy coastal atmosphere."
+    ]
+  }
+}

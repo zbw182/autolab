@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/03_2023_2023_02_25_panther_beach_DBZ09174.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 18.11,
+  "exif": "03_2023_2023_02_25_panther_beach_DBZ09174.ARW | SONY ILCE-7M4 \u00b7 FE 35mm F1.4 GM \u00b7 35mm \u00b7 f/1.4 \u00b7 1/3200s \u00b7 ISO 100 \u00b7 2023-02-25 20:57 | embedded 640x958 (Rotate270) | decode=20ms | tx=2ms | 670 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.5899999737739563,
+      "crushed_shadow_pct": 0.019999999552965164,
+      "dynamic_range_stops": 7.019999980926514,
+      "log_mean_luma": 0.1813099980354309,
+      "median_luma": 0.21401000022888184,
+      "p01": 0.007110000122338533,
+      "p05": 0.021400000900030136,
+      "p95": 0.671970009803772,
+      "p99": 0.9235900044441223,
+      "p995": 0.9927600026130676,
+      "recommended_ev": -0.13899999856948853,
+      "regime": "balanced",
+      "sharpness_score": 56.91999816894531,
+      "wb_gains": [
+        0.993399977684021,
+        1.0,
+        0.9993000030517578
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        3504,
+        2336
+      ],
+      "extension": ".arw",
+      "filename": "03_2023_2023_02_25_panther_beach_DBZ09174.ARW",
+      "make": "SONY",
+      "model": "ILCE-7M4"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/03_2023_2023_02_25_panther_beach_DBZ09174.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Woman with windblown dark hair wearing a dusty-rose patterned tank top and dark jeans, positioned lower-right of center on a sandy beach; prominent warm skin tones present",
+    "lighting": "Low golden-hour backlighting and side-rim light from the left, creating a luminous glow along her shoulder, hair, and cheek with soft ambient fill on the shadow side of her face; bright, partly cloudy sky",
+    "dominant_colors": [
+      "warm golden sand",
+      "pastel blue and cream sky",
+      "dusty rose red",
+      "deep charcoal black",
+      "muted coastal seafoam"
+    ],
+    "mood": "Dreamy, breezy, cinematic golden-hour coastal romance",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Well-exposed balanced RAW (median luma 0.214, DR 7.02 stops) with only 0.59% highlight clipping in the brightest horizon clouds; naive auto-EV (-0.14) will slightly underexpose the backlit subject's face.",
+    "contrast_and_atmosphere": "Natural backlit coastal haze softens the ocean and distant cliffs, while the subject's dark hair and jeans provide clean shadow anchors (0.02% crushed shadows).",
+    "white_balance_assessment": "Camera WB is neutral-cool in the sky and balanced on the sand; a gentle warm shift will elevate the golden-hour glow without muddying the pastel sky.",
+    "dynamic_range_notes": "Clean 7.02-stop dynamic range with ample headroom in shadows to lift facial detail and enough highlight latitude for a smooth filmic rolloff in the clouds.",
+    "risks_to_avoid": [
+      "Over-darkening the backlit face by trusting the bright-sky-driven negative auto-EV",
+      "Harsh highlight clipping or gray muddiness in the glowing horizon clouds",
+      "Excessive micro-contrast or clarity that makes skin texture look harsh",
+      "Heavy vignette that darkens the airy, high-key coastal sky"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": 0.15,
+    "contrast": 1.12,
+    "black_point": 0.008,
+    "shadow_lift": 0.04,
+    "matte_lift": 0.006,
+    "highlight_rolloff": 0.55,
+    "micro_contrast": 0.05,
+    "temp_shift": 0.06,
+    "tint_shift": 0.01,
+    "rationale": "A slight positive EV bias and gentle shadow lift keep the backlit subject's face and skin luminous, while strong highlight rolloff turns the bright clouds creamy and a subtle warm shift enhances the golden-hour light."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_golden_hour",
+    "why_this_look": "Mandatory and ideal match for a sunlit, backlit golden-hour outdoor portrait\u2014delivers luminous peach skin tones, a glowing creamy-white to pastel-aqua sky, rich golden sand, and deep warm-anchored blacks.",
+    "color_story": "High-key creamy-white and soft pastel-aqua sky transitioning into warm golden-amber sand and glowing peach skin tones, anchored by rich charcoal blacks in the hair and jeans.",
+    "hsl_focus": [
+      "Protect human skin tones (skin_protect 0.85) to keep orange/peach hues luminous and natural",
+      "Shift sky blues subtly toward airy pastel aqua while keeping saturation gentle",
+      "Enrich warm yellows and oranges in the sand for a molten golden-hour glow",
+      "Keep dusty-rose reds in the top rich and harmonious without oversaturating"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm halation along the bright sunlit rim of her hair, shoulder, and horizon clouds",
+      "bloom": "Soft, dreamy backlit bloom on the bright sky and specular skin highlights",
+      "grain": "Fine, organic 35mm film grain to unify the smooth f/1.4 bokeh and sky gradients",
+      "vignette": "Zero vignette to preserve the airy, high-key golden-hour sky"
+    },
+    "summary_recommendations": [
+      "Use daniel_golden_hour with skin_protect around 0.85 to preserve natural, glowing peach skin tones.",
+      "Apply +0.15 ev_bias and +0.04 shadow_lift so her backlit face stays bright and expressive.",
+      "Set highlight_rolloff to 0.55 with dreamy bloom to smoothly compress the glowing horizon clouds.",
+      "Keep vignette at zero and micro_contrast low (0.05) to maintain an airy, romantic coastal atmosphere."
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/05_2022_2022_08_13_creekroadkaichanty_DBZ07985.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 19.64,
+  "exif": "05_2022_2022_08_13_creekroadkaichanty_DBZ07985.ARW | SONY ILCE-7M4 \u00b7 FE 50mm F1.2 GM \u00b7 50mm \u00b7 f/1.2 \u00b7 1/125s \u00b7 ISO 640 \u00b7 2022-08-13 21:07 | embedded 640x958 (Rotate270) | decode=20ms | tx=2ms | 770 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 3.609999895095825,
+      "dynamic_range_stops": 5.840000152587891,
+      "log_mean_luma": 0.02450999990105629,
+      "median_luma": 0.023280000314116478,
+      "p01": 0.0035600000992417336,
+      "p05": 0.005549999885261059,
+      "p95": 0.13011999428272247,
+      "p99": 0.20389999449253082,
+      "p995": 0.22683000564575195,
+      "recommended_ev": 2.3359999656677246,
+      "regime": "balanced",
+      "sharpness_score": 19.219999313354492,
+      "wb_gains": [
+        0.9857000112533569,
+        1.0,
+        0.9869999885559082
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        3504,
+        2336
+      ],
+      "extension": ".arw",
+      "filename": "05_2022_2022_08_13_creekroadkaichanty_DBZ07985.ARW",
+      "make": "SONY",
+      "model": "ILCE-7M4"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/05_2022_2022_08_13_creekroadkaichanty_DBZ07985.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "A woman in a white lace slip dress seated on a dark creekside rock, holding and gazing at a pink rose in profile; prominent skin tones on face, shoulders, arms, and leg.",
+    "lighting": "Soft, diffused, cool twilight/deep-shade ambient light in a wooded rocky creek; directional top-front fill from open canopy above.",
+    "dominant_colors": [
+      "cool slate gray",
+      "deep forest charcoal",
+      "cool white",
+      "vivid magenta-pink",
+      "muted ochre-brown"
+    ],
+    "mood": "Romantic, ethereal, moody, and intimate editorial portrait",
+    "has_visible_sky": false
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "Underexposed in RAW (median_luma 0.023, p995 0.227) with zero clipped highlights. Naive auto-EV (+2.34 EV) will over-brighten the moody twilight setting and risk flattening the delicate white lace dress.",
+    "contrast_and_atmosphere": "Low-to-moderate dynamic range (5.84 stops) due to flat deep-shade lighting; gentle contrast shaping is needed to separate the subject from the dark rocky background.",
+    "white_balance_assessment": "Slightly cool/blue cast typical of open shade at dusk, making the white slip dress read icy blue and cooling down her skin tones.",
+    "dynamic_range_notes": "3.61% crushed shadows in the deep woodland background; plenty of highlight headroom to lift the subject cleanly while keeping the backdrop dark.",
+    "risks_to_avoid": [
+      "Over-lifting exposure with naive auto-EV, which will destroy the moody twilight atmosphere and introduce ISO 640 shadow noise",
+      "Blowing out delicate lace detail on the white slip dress",
+      "Leaving skin tones too cool/ashen or shifting the pink roses into neon magenta"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.55,
+    "contrast": 1.18,
+    "black_point": 0.012,
+    "shadow_lift": -0.02,
+    "matte_lift": 0.008,
+    "highlight_rolloff": 0.45,
+    "micro_contrast": 0.06,
+    "temp_shift": 0.07,
+    "tint_shift": 0.01,
+    "rationale": "Pulling back the aggressive +2.34 auto-EV with a -0.55 bias preserves the moody dusk ambiance while keeping the subject luminous. A +0.07 warm shift counters the cool canyon shade for natural skin tones, while moderate contrast and highlight rolloff protect the white lace dress."
+  },
+  "creative_direction": {
+    "recommended_base_look": "kohki",
+    "why_this_look": "Kohki KS Classic I is ideal for shaded, romantic editorial portraits, delivering luminous skin rendering, soft tonal transitions, and a refined filmic palette without harsh urban contrast.",
+    "color_story": "Cool slate-charcoal creek shadows framing luminous, gently warmed peach skin and creamy-white lace, punctuated by rich velvety crimson-pink roses and subtle muted autumn-ochre background accents.",
+    "hsl_focus": [
+      "Protect and slightly warm skin tones (orange/peach luminance and hue) with high skin_protect (0.85)",
+      "Deepen and slightly enrich reds/magentas so the pink roses look velvety and romantic rather than neon",
+      "Keep background blues/cyans slightly muted in the dark rocks so the white dress reads clean and neutral-creamy"
+    ],
+    "optics_guidance": {
+      "halation": "Very subtle or off; no harsh specular point sources are present.",
+      "bloom": "Light, delicate bloom to give the white lace dress and highlights an ethereal, dreamy glow without muddying the dark background.",
+      "grain": "Fine, organic 35mm film grain to blend the shallow f/1.2 bokeh and mask any shadow noise.",
+      "vignette": "Subtle natural corner vignette to gently draw the eye toward her face, the rose, and the lace bodice."
+    },
+    "summary_recommendations": [
+      "Apply -0.55 EV bias against auto-exposure to maintain the intimate twilight mood and keep ISO 640 shadows clean.",
+      "Warm the white balance (+0.07 temp_shift) to restore healthy, luminous skin tones while keeping the creek rocks cool.",
+      "Use kohki with strong skin protection (0.85) and gentle highlight rolloff (0.45) to preserve lace texture.",
+      "Keep micro-contrast subtle (0.06) so the portrait retains its soft, romantic f/1.2 editorial feel."
+    ]
+  }
+}

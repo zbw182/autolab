@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/01_2023_2023_05_30_montara_DBZ05137.ARW",
+  "model": "gemini-4-neon",
+  "elapsed_seconds": 18.4,
+  "exif": "01_2023_2023_05_30_montara_DBZ05137.ARW | SONY ILCE-7M4 \u00b7 FE 50mm F1.2 GM \u00b7 50mm \u00b7 f/1.2 \u00b7 1/500s \u00b7 ISO 100 \u00b7 2023-05-29 23:02 | embedded 640x958 (Rotate270) | decode=22ms | tx=2ms | 866 KB",
+  "telemetry": {
+    "analysis": {
+      "clipped_highlight_pct": 0.0,
+      "crushed_shadow_pct": 0.0,
+      "dynamic_range_stops": 4.599999904632568,
+      "log_mean_luma": 0.09848999977111816,
+      "median_luma": 0.0744900032877922,
+      "p01": 0.01899999938905239,
+      "p05": 0.027079999446868896,
+      "p95": 0.39563998579978943,
+      "p99": 0.461899995803833,
+      "p995": 0.48822999000549316,
+      "recommended_ev": 0.9580000042915344,
+      "regime": "balanced",
+      "sharpness_score": 23.989999771118164,
+      "wb_gains": [
+        0.9887999892234802,
+        1.0,
+        1.0008000135421753
+      ]
+    },
+    "is_raw": true,
+    "metadata": {
+      "decoded_shape": [
+        3504,
+        2336
+      ],
+      "extension": ".arw",
+      "filename": "01_2023_2023_05_30_montara_DBZ05137.ARW",
+      "make": "SONY",
+      "model": "ILCE-7M4"
+    },
+    "source": "/mnt/c/Users/Daniel/Desktop/shibori_9plus_selects/01_2023_2023_05_30_montara_DBZ05137.ARW"
+  },
+  "scene_context": {
+    "genre": "environmental_portrait",
+    "subject": "Woman in a white sundress standing barefoot in a foreground field of purple coastal wildflowers, facing away toward the beach and hills; natural skin tones visible on arms, shoulders, and legs",
+    "lighting": "Warm late-afternoon golden hour sunlight raking across the distant beach, cliffs, and coastal hills, with the foreground bluff and subject resting in soft, luminous open shade",
+    "dominant_colors": [
+      "magenta/purple wildflowers",
+      "warm golden sand",
+      "olive/emerald coastal hills",
+      "crisp white dress",
+      "pale aqua-blue ocean and sky"
+    ],
+    "mood": "Dreamy, romantic, airy California coastal golden hour",
+    "has_visible_sky": true
+  },
+  "raw_diagnosis": {
+    "exposure_assessment": "RAW is safely underexposed with zero clipped highlights (p995 = 0.488) and zero crushed shadows; naive auto-EV (+0.96 EV) is slightly hot for the sunlit sand and white dress, so a modest negative ev_bias will preserve texture.",
+    "contrast_and_atmosphere": "Compact 4.6-stop dynamic range with soft f/1.2 shallow depth of field; benefits from gentle filmic contrast and subtle black-point anchoring to give the shaded foreground depth.",
+    "white_balance_assessment": "Neutral-to-slightly-cool baseline WB; warming slightly will enhance the golden-hour glow on the sand and hills while keeping the white dress clean.",
+    "dynamic_range_notes": "Plenty of highlight headroom to roll off the sunlit beach and sky smoothly into creamy filmic tones.",
+    "risks_to_avoid": [
+      "Over-brightening the sunlit beach sand or blowing out texture in the white sundress",
+      "Oversaturating the purple wildflowers into artificial neon magenta",
+      "Muddying skin tones on the shaded arms and legs"
+    ]
+  },
+  "basic_adjustments": {
+    "ev_bias": -0.2,
+    "contrast": 1.16,
+    "black_point": 0.015,
+    "shadow_lift": 0.02,
+    "matte_lift": 0.008,
+    "highlight_rolloff": 0.5,
+    "micro_contrast": 0.08,
+    "temp_shift": 0.05,
+    "tint_shift": 0.0,
+    "rationale": "Dialing back auto-EV slightly while adding gentle contrast, black-point anchoring, and generous highlight rolloff keeps the white dress and sunlit sand luminous without clipping, while a mild warm shift amplifies the golden-hour atmosphere."
+  },
+  "creative_direction": {
+    "recommended_base_look": "daniel_golden_hour",
+    "why_this_look": "Purpose-built for warm golden-hour outdoor portraits, delivering a glowing pastel-aqua sky, molten golden sunlit beach, luminous peach skin tones, and dreamy open-shade separation.",
+    "color_story": "Deep warm-anchored olive shadows in the bluff and hills, rich yet controlled plum-magenta wildflowers, luminous peach skin and clean white fabric in the midtones, and creamy warm-gold sand balanced against a soft pastel-aqua sky and surf.",
+    "hsl_focus": [
+      "Protect and gently warm skin tones (skin_protect 0.85) so shaded arms stay luminous and natural",
+      "Keep purple/magenta wildflowers rich and slightly deepened so they don't overpower the subject",
+      "Shift distant coastal greens slightly toward moody warm olive for cohesive golden-hour harmony",
+      "Nudge sky and surf blues subtly toward soft pastel aqua"
+    ],
+    "optics_guidance": {
+      "halation": "Subtle warm halation along the sunlit cliff edge and white dress rim",
+      "bloom": "Soft dreamy highlight bloom on the sunlit sand and ocean foam to complement the f/1.2 rendering",
+      "grain": "Fine, organic 35mm film grain to unify the smooth out-of-focus background",
+      "vignette": "None (keep edges open and airy)"
+    },
+    "summary_recommendations": [
+      "Use daniel_golden_hour as the base look to maximize golden-hour warmth and airy coastal separation",
+      "Apply a -0.20 ev_bias with 0.50 highlight_rolloff to protect white dress texture and sunlit beach sand",
+      "Anchor the 4.6-stop tonal range with a 0.015 black_point and 1.16 contrast so the foreground bluff has crisp depth",
+      "Protect skin tones strongly while keeping the purple wildflowers rich rather than neon",
+      "Add subtle highlight bloom and fine grain with zero vignette to preserve the luminous, dreamy editorial feel"
+    ]
+  }
+}
