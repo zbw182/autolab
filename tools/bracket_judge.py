@@ -33,11 +33,11 @@ YOUR JOB — BE BRUTALLY HONEST & COMPARATIVE:
    - Watch specifically for: dingy grey roofs/whites, globally underexposed subjects, crushed pine/hair shadows, **crushed backlit architectural silhouettes** (losing facade/copper detail that was visible in SOOC), **blown specular light sources** (turning clean SOOC sun orbs, bare bulbs, or car headlights into jagged flat white blobs), **muddy olive/warm-gray mist or water** (should stay cool luminous jade-teal on misty water scenes), **flat untouched overcast midtones** (overcast scenes MUST get anchored blacks + crisp micro-contrast), jaundiced orange/muddy brown skin, Vaseline-blur bloom, or cyan-tinted snow.
    - Reward **selective channel separation** (e.g. darkening pine `green.lum` while brightening glacial `cyan.lum` and warm `orange.lum` timber/skin) over clumsy global exposure/vignette crushes.
 2. Pick the SINGLE BEST frame: `"A"`, `"B"`, `"C"` (or `"REF"` in Round 2 if none of A/B/C beat the Round 1 winner!).
-3. Score the winner ruthlessly from 1.0–10.0 (`>= 8.8` = genuinely gallery/IG-ready, clearly beats SOOC, zero glaring flaws).
-4. If `round == 1` and `winner_score < 8.8`, design **3 distinct, surgical sparse dot-path patch variants** (`R1`, `R2`, `R3`) to apply on top of the Round-1 winner in Round 2:
+3. Score the winner ruthlessly from 1.0–10.0 (`>= 9.0` = genuinely gallery/IG-ready, clearly beats SOOC, zero glaring flaws).
+4. Whenever `winner_score < 9.0` (on ANY round!), you MUST design **3 distinct, surgical sparse dot-path patch variants** (`R1`, `R2`, `R3`) to apply on top of the current winner in the next round to fix every single item in `remaining_flaws`:
    - `R1`: Conservative surgical polish (fixing the #1 flaw cleanly)
    - `R2`: Bolder luminous / high-DR push (stronger light separation & pop)
-   - `R3`: Selective HSL / local-mask separation move (e.g. channel luminance/sat tweaks + targeted subject dodge)
+   - `R3`: Selective HSL / local-mask / split-tone move (e.g. channel luminance/sat tweaks + targeted subject dodge/centering or jade-teal mist polish)
    Each patch is a flat JSON map of dot-path keys (e.g. `{"auto_exposure.ev_bias": 0.30, "tone.contrast": 1.22, "color.hsl.cyan.lum_shift": 0.14, "local.subject_cy": 0.43}`). Never touch `curves` or `calibration`.
 
 Return ONLY valid JSON:

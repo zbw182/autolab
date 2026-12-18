@@ -78,7 +78,7 @@ optics:
   vignette_strength: 0.14
   output_sharpen: 0.17
 local:
-  sky_ev: -0.10
+  sky_ev: 0.0
   sky_temp: -0.04
   sky_end_y: 0.38
   subject_cx: 0.50

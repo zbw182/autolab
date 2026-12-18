@@ -94,8 +94,10 @@ def run_bracket_v6(
     initial_recipe: dict,
     out_dir: Path,
     model: str,
+    target_score: float = 9.0,
+    max_rounds: int = 4,
 ) -> tuple[dict, Path, float, list[dict]]:
-    """AutoLab v6: 2-Round Parallel 3-Variant Bracketing + Side-by-Side gemini-4-neon Judge."""
+    """AutoLab v6.4: Iterative Parallel 3-Variant Bracketing until >= 9.0/10 (up to max_rounds)."""
     rounds_log: list[dict] = []
 
     # Round 1: Render A (baseline) + B/C (scene-aware defect-targeted variants)
@@ -121,7 +123,7 @@ def run_bracket_v6(
         win1_tag = "A"
     best_jpg, best_recipe = r1_map[win1_tag]
     best_score = float(r1_judge.get("winner_score", 7.0))
-    passed = bool(r1_judge.get("pass", False)) or best_score >= 8.8
+    passed = best_score >= target_score
     flaws1 = r1_judge.get("remaining_flaws") or []
 
     print(
@@ -145,59 +147,79 @@ def run_bracket_v6(
     })
 
     if passed:
-        print("      Passed 8.8+ editorial threshold in Round 1!", flush=True)
+        print(f"      Passed {target_score:.1f}+ editorial threshold in Round 1!", flush=True)
         return best_recipe, best_jpg, best_score, rounds_log
 
-    # Round 2: Apply 3 surgical patch variants (R1, R2, R3) onto Round 1 winner
-    raw_next = r1_judge.get("next_variants") or {}
-    r2_recipes: dict[str, dict] = {}
-    for tag, pkey in (("A", "R1"), ("B", "R2"), ("C", "R3")):
-        patches = raw_next.get(pkey) or raw_next.get(tag) or {}
-        if isinstance(patches, dict) and patches:
-            r2_recipes[tag] = clamp_recipe(apply_recipe_patches(best_recipe, patches), base_look)
+    prev_judge = r1_judge
+    prev_win_tag = f"R1_{win1_tag}"
+
+    for rnum in range(2, max_rounds + 1):
+        raw_next = prev_judge.get("next_variants") or {}
+        rn_recipes: dict[str, dict] = {}
+        any_patch = False
+        for tag, pkey in (("A", "R1"), ("B", "R2"), ("C", "R3")):
+            patches = raw_next.get(pkey) or raw_next.get(tag) or {}
+            if isinstance(patches, dict) and patches:
+                any_patch = True
+                rn_recipes[tag] = clamp_recipe(apply_recipe_patches(best_recipe, patches), base_look)
+            else:
+                rn_recipes[tag] = json.loads(json.dumps(best_recipe))
+        if not any_patch:
+            print(f"      Stopping before Round {rnum}: judge returned no further patch proposals.", flush=True)
+            break
+
+        t_rn = time.time()
+        rn_rendered = render_bracket_parallel(photo_path, rn_recipes, out_dir, f"r{rnum}")
+        rn_render_s = round(time.time() - t_rn, 2)
+
+        t_jn = time.time()
+        rn_judge = judge_bracket(
+            ref_bytes=best_jpg.read_bytes(),
+            ref_label=f"{prev_win_tag} ({best_score:.1f})",
+            variants=[(tag, jpg.read_bytes(), rec) for tag, jpg, rec in rn_rendered],
+            analysis=analysis,
+            round_num=rnum,
+            model=model,
+        )
+        rn_judge_s = round(time.time() - t_jn, 2)
+
+        rn_map = {tag: (jpg, rec) for tag, jpg, rec in rn_rendered}
+        win_tag = str(rn_judge.get("winner") or "REF").upper()
+        win_score = float(rn_judge.get("winner_score", best_score))
+        if win_tag in rn_map:
+            best_jpg, best_recipe = rn_map[win_tag]
+            best_score = max(best_score, win_score)
+            prev_win_tag = f"R{rnum}_{win_tag}"
         else:
-            r2_recipes[tag] = json.loads(json.dumps(best_recipe))
+            win_tag = "REF"
 
-    t_r2 = time.time()
-    r2_rendered = render_bracket_parallel(photo_path, r2_recipes, out_dir, "r2")
-    r2_render_s = round(time.time() - t_r2, 2)
+        passed = best_score >= target_score
+        flaws_n = rn_judge.get("remaining_flaws") or []
+        print(
+            f"      Round {rnum} Surgical [A|B|C vs {prev_win_tag}]: winner={win_tag} score={best_score:.2f}/10 "
+            f"[render={rn_render_s}s, judge={rn_judge_s}s]",
+            flush=True,
+        )
+        print(f"        Verdict: {rn_judge.get('verdict', '')}", flush=True)
+        if flaws_n:
+            print(f"        Flaws:   {'; '.join(flaws_n[:3])}", flush=True)
 
-    t_j2 = time.time()
-    r2_judge = judge_bracket(
-        ref_bytes=best_jpg.read_bytes(),
-        ref_label=f"R1_{win1_tag} ({best_score:.1f})",
-        variants=[(tag, jpg.read_bytes(), rec) for tag, jpg, rec in r2_rendered],
-        analysis=analysis,
-        round_num=2,
-        model=model,
-    )
-    r2_judge_s = round(time.time() - t_j2, 2)
+        rounds_log.append({
+            "round": rnum,
+            "winner": win_tag,
+            "winner_score": best_score,
+            "pass": passed,
+            "render_seconds": rn_render_s,
+            "judge_seconds": rn_judge_s,
+            "verdict": rn_judge.get("verdict"),
+            "remaining_flaws": flaws_n,
+        })
+        prev_judge = rn_judge
 
-    r2_map = {tag: (jpg, rec) for tag, jpg, rec in r2_rendered}
-    win2_tag = str(r2_judge.get("winner") or "REF").upper()
-    win2_score = float(r2_judge.get("winner_score", best_score))
-    if win2_tag in r2_map:
-        best_jpg, best_recipe = r2_map[win2_tag]
-        best_score = max(best_score, win2_score)
-    else:
-        win2_tag = "REF"
+        if passed:
+            print(f"      Passed {target_score:.1f}+ editorial threshold in Round {rnum}!", flush=True)
+            break
 
-    print(
-        f"      Round 2 Surgical [A|B|C vs R1]: winner={win2_tag} score={best_score:.2f}/10 "
-        f"[render={r2_render_s}s, judge={r2_judge_s}s]",
-        flush=True,
-    )
-    print(f"        Verdict: {r2_judge.get('verdict', '')}", flush=True)
-
-    rounds_log.append({
-        "round": 2,
-        "winner": win2_tag,
-        "winner_score": best_score,
-        "render_seconds": r2_render_s,
-        "judge_seconds": r2_judge_s,
-        "verdict": r2_judge.get("verdict"),
-        "remaining_flaws": r2_judge.get("remaining_flaws") or [],
-    })
     return best_recipe, best_jpg, best_score, rounds_log
 
 
