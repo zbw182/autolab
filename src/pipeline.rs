@@ -271,18 +271,27 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         }
     }
 
-    // 1. Adaptive white stretch: lifts veiled overcast/misty skies (p99 ~ 0.88..0.93) cleanly to ~0.976 (249/255)
+    // 1. Adaptive white stretch: lifts veiled overcast/misty skies (p99 ~ 0.88..0.93) cleanly to ~0.976 (249/255),
+    //    damped on high-key golden-hour portraits (target_key > 0.215) so sunlit sand stays creamy peach.
+    let is_highkey_look = look.auto_exposure.target_key > 0.215;
+    let max_wg = if is_highkey_look { 1.05 } else { 1.13 };
     let white_gain = if p99 > 0.68 && p99 < 0.972 && eff_contrast >= 0.98 {
-        (0.976 / p99).clamp(1.0, 1.13)
+        (0.976 / p99).clamp(1.0, max_wg)
     } else {
         1.0
     };
-    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~3/255),
-    //    while leaving already-dark scenes (p01 <= target) completely uncrushed (floor = 0.0)!
+    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~3/255)
+    //    on travel/night/editorial looks, while protecting dreamy pastel shadow floors on high-key golden-hour portraits!
     let black_floor = if bp > 0.0 && look.tone.matte_lift < 0.005 {
-        let target_p01 = (0.012 - bp * 0.45).clamp(0.003, 0.012);
-        let excess_veil = (p01 - target_p01).max(0.0);
-        (excess_veil * (bp * 64.0).clamp(0.0, 0.94)).min(0.068)
+        if is_highkey_look {
+            let target_p01 = 0.065;
+            let excess_veil = (p01 - target_p01).max(0.0);
+            (excess_veil * 0.35).min(0.020)
+        } else {
+            let target_p01 = (0.012 - bp * 0.45).clamp(0.003, 0.012);
+            let excess_veil = (p01 - target_p01).max(0.0);
+            (excess_veil * (bp * 64.0).clamp(0.0, 0.94)).min(0.068)
+        }
     } else {
         0.0
     };
@@ -483,9 +492,13 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         // Smooth taper at pure black/white (keeps bright airy skies clean white while letting midtones take rich jade-teal)
         let end_taper = (4.0 * l * (1.0 - l)).clamp(0.0, 1.0).powf(0.85);
 
-        // Neutral-boosted split-tone purity: low-chroma mist/water/fog gets 1.55x stronger celadon/filmic tint,
-        // while saturated hero accents (crimson maples, yellow parasols, red dresses, skin) stay 100% pure!
-        let neutral_boost = 1.0 + 0.55 * (1.0 - (c / 0.10).clamp(0.0, 1.0));
+        // Cool-only neutral-boosted split-tone purity: low-chroma mist/water/fog gets 1.65x stronger celadon/teal tint,
+        // while warm highlight tints (golden-hour sand/clouds) stay 1.0x so sunlit sand stays creamy Portra peach!
+        let low_chroma = 1.0 - (c / 0.10).clamp(0.0, 1.0);
+        let mid_cool = st.midtone_hue >= 140.0 && st.midtone_hue <= 265.0;
+        let hl_cool = st.highlight_hue >= 140.0 && st.highlight_hue <= 265.0;
+        let mid_nb = if mid_cool { 1.0 + 0.65 * low_chroma } else { 1.0 };
+        let hl_nb = if hl_cool { 1.0 + 0.65 * low_chroma } else { 1.0 };
 
         let mut da = 0.0f32;
         let mut db = 0.0f32;
@@ -495,12 +508,12 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             db += sh_rad.sin() * amp;
         }
         if st.midtone_sat > 1e-4 {
-            let amp = mid_w * skin_shield * neutral_boost * st.midtone_sat * 0.24;
+            let amp = mid_w * skin_shield * mid_nb * st.midtone_sat * 0.24;
             da += mid_rad.cos() * amp;
             db += mid_rad.sin() * amp;
         }
         if st.highlight_sat > 1e-4 {
-            let amp = hl_w * neutral_boost * st.highlight_sat * 0.18;
+            let amp = hl_w * hl_nb * st.highlight_sat * 0.18;
             da += hl_rad.cos() * amp;
             db += hl_rad.sin() * amp;
         }
