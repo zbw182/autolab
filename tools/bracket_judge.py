@@ -138,28 +138,28 @@ def make_initial_bracket(
             "split_tone.shadow_sat": max(0.09, round(float(st.get("shadow_sat", 0.05)) + 0.05, 3)),
         }
     elif is_mist_water and not is_arch:
-        # Variant B: True Daniel West-Lake Celadon / Jade-Teal Mist & Deep Forest Greens (keeps sky airy!)
+        # Variant B: True Daniel West-Lake Celadon / Jade-Teal Mist (206-208deg OKLab so B >= G) & Deep Forest Greens
         patches_b = {
-            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.12, 3),
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.10, 3),
             "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.025)) - 0.045, 4),
-            "split_tone.midtone_hue": 184.0,
-            "split_tone.midtone_sat": 0.22,
-            "split_tone.highlight_hue": 186.0,
-            "split_tone.highlight_sat": 0.12,
+            "split_tone.midtone_hue": 208.0,
+            "split_tone.midtone_sat": 0.24,
+            "split_tone.highlight_hue": 204.0,
+            "split_tone.highlight_sat": 0.14,
             "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", -0.10)) - 0.06, 3),
             "color.hsl.cyan.sat_scale": round(float((hsl.get("cyan") or {}).get("sat_scale", 1.18)) + 0.12, 3),
             "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.07, 3),
         }
-        # Variant C: Subtle Cool Jade & Crisp High-DR Atmospheric Separation
+        # Variant C: Subtle Cool Celadon & Crisp High-DR Atmospheric Separation
         patches_c = {
-            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.18, 3),
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.16, 3),
             "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.025)) - 0.025, 4),
             "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
-            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.12, 3),
-            "split_tone.midtone_hue": 182.0,
-            "split_tone.midtone_sat": 0.14,
-            "split_tone.highlight_hue": 184.0,
-            "split_tone.highlight_sat": 0.09,
+            "tone.black_point": 0.020,
+            "split_tone.midtone_hue": 206.0,
+            "split_tone.midtone_sat": 0.16,
+            "split_tone.highlight_hue": 202.0,
+            "split_tone.highlight_sat": 0.10,
             "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.45, 3),
         }
     elif is_arch:

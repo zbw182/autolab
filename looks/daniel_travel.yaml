@@ -30,11 +30,11 @@ tone:
   matte_lift: 0.0
   micro_contrast: 0.18
 split_tone:
-  shadow_hue: 198.0
+  shadow_hue: 208.0
   shadow_sat: 0.05
-  midtone_hue: 178.0
-  midtone_sat: 0.045
-  highlight_hue: 182.0
+  midtone_hue: 206.0
+  midtone_sat: 0.08
+  highlight_hue: 204.0
   highlight_sat: 0.09
   balance: 0.05
 color:

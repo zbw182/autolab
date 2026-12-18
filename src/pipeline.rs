@@ -222,9 +222,7 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     // High specular shoulder (0.93+): keeps clean skies & whites airy bright (245-252) while rolling off extreme peaks
     let knee = (0.94 - hl_roll.clamp(0.0, 0.8) * 0.04).clamp(0.90, 0.95);
     let headroom = (1.0 - knee).max(0.05);
-    let toe_strength = (bp * 14.0).clamp(0.0, 0.55);
-    let toe_knee = (bp * 6.0).clamp(0.04, 0.20);
-    let post_sh = (look.tone.shadow_lift - 0.04).clamp(0.0, 0.85) * 0.20;
+    let post_sh = (look.tone.shadow_lift - 0.12).clamp(0.0, 0.85) * 0.22;
 
     let mut srgb = RgbBuffer::new(w, h);
     srgb.data
@@ -232,7 +230,6 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         .zip(work.data.par_chunks_exact(3))
         .for_each(|(dst, src)| {
             let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.94);
-            // High soft-knee specular shoulder: preserves airy bright skies & prevents flat clipping
             for ch in mapped.iter_mut() {
                 let v = (*ch * wp_scale).max(0.0);
                 *ch = if v <= knee {
@@ -242,30 +239,82 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
                     (knee + headroom * (over / (over + headroom))).clamp(0.0, 0.996)
                 };
             }
-            // Smooth filmic toe curve: anchors deep blacks without erasing dark architectural detail
-            if bp > 0.0 {
-                for ch in mapped.iter_mut() {
-                    let x = *ch;
-                    let t = (1.0 - (x / toe_knee).clamp(0.0, 1.0)).powi(2);
-                    *ch = (x * (1.0 - toe_strength * t)).clamp(0.0, 1.0);
-                }
-            }
-            // Post-AgX shadow detail recovery: lifts dark backlit architecture (x in 0.02..0.35)
-            // while keeping pure black (x = 0) anchored and midtones (x >= 0.35) untouched.
-            if post_sh > 1e-4 {
-                for ch in mapped.iter_mut() {
-                    let x = *ch;
-                    if x > 0.0 && x < 0.35 {
-                        let w_sh = (x / 0.045).clamp(0.0, 1.0)
-                            * (1.0 - (x / 0.35).clamp(0.0, 1.0)).powi(2);
-                        *ch = (x + post_sh * w_sh).clamp(0.0, 1.0);
-                    }
-                }
-            }
             dst[0] = mapped[0];
             dst[1] = mapped[1];
             dst[2] = mapped[2];
         });
+
+    // Scene-Adaptive Full-Span White & Black Anchoring (unlocks full 3..249 ink-wash tonal span on overcast/misty scenes
+    // without ever crushing already-dark backlit architecture!)
+    let mut hist = [0u64; 1024];
+    let n_pix = (w * h).max(1) as u64;
+    for px in srgb.data.chunks_exact(3) {
+        let luma = (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]).clamp(0.0, 1.0);
+        let bin = ((luma * 1023.0) as usize).min(1023);
+        hist[bin] += 1;
+    }
+    let mut acc = 0u64;
+    let mut p01 = 0.0f32;
+    let mut p99 = 1.0f32;
+    let mut got_p01 = false;
+    let t01 = (n_pix as f64 * 0.01) as u64;
+    let t99 = (n_pix as f64 * 0.99) as u64;
+    for (b, &cnt) in hist.iter().enumerate() {
+        acc += cnt;
+        if !got_p01 && acc >= t01 {
+            p01 = b as f32 / 1023.0;
+            got_p01 = true;
+        }
+        if acc >= t99 {
+            p99 = b as f32 / 1023.0;
+            break;
+        }
+    }
+
+    // 1. Adaptive white stretch: lifts veiled overcast/misty skies (p99 ~ 0.88..0.93) cleanly to ~0.976 (249/255)
+    let white_gain = if p99 > 0.68 && p99 < 0.972 && eff_contrast >= 0.98 {
+        (0.976 / p99).clamp(1.0, 1.13)
+    } else {
+        1.0
+    };
+    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~4/255),
+    //    while leaving already-dark scenes (p01 <= target) completely uncrushed (floor = 0.0)!
+    let black_floor = if bp > 0.0 && look.tone.matte_lift < 0.005 {
+        let target_p01 = (0.016 - bp * 0.40).clamp(0.004, 0.016);
+        let excess_veil = (p01 - target_p01).max(0.0);
+        (excess_veil * (bp * 56.0).clamp(0.0, 0.90)).min(0.060)
+    } else {
+        0.0
+    };
+
+    if white_gain > 1.001 || black_floor > 1e-4 || post_sh > 1e-4 {
+        let denom = (1.0 - black_floor).max(0.5);
+        srgb.data.par_chunks_exact_mut(3).for_each(|px| {
+            for ch in px.iter_mut() {
+                let mut x = *ch;
+                if black_floor > 1e-4 {
+                    // Smooth anchor: subtracts veil floor cleanly in shadows while tapering to 0 at highlights
+                    let veil_w = (1.0 - x).powf(1.4);
+                    x = ((x - black_floor * veil_w) / denom).clamp(0.0, 1.0);
+                }
+                if white_gain > 1.001 {
+                    let v = x * white_gain;
+                    x = if v <= 0.94 {
+                        v
+                    } else {
+                        let over = v - 0.94;
+                        (0.94 + 0.06 * (over / (over + 0.06))).clamp(0.0, 0.996)
+                    };
+                }
+                if post_sh > 1e-4 && x > 0.0 && x < 0.35 {
+                    let w_sh = (x / 0.045).clamp(0.0, 1.0)
+                        * (1.0 - (x / 0.35).clamp(0.0, 1.0)).powi(2);
+                    x = (x + post_sh * w_sh).clamp(0.0, 1.0);
+                }
+                *ch = x;
+            }
+        });
+    }
 
     // Optional Atmospheric Dehaze (cuts fog/mist veiling glare + restores color depth)
     let dehaze = look.tone.dehaze.clamp(-0.5, 1.0);
