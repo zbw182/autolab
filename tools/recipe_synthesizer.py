@@ -239,7 +239,7 @@ def clamp_recipe(recipe: dict[str, Any], base: dict[str, Any]) -> dict[str, Any]
 
     st = merged.get("split_tone", {})
     _cl(st, "shadow_sat", 0.0, 0.36)
-    _cl(st, "midtone_sat", 0.0, 0.14)
+    _cl(st, "midtone_sat", 0.0, 0.32)
     _cl(st, "highlight_sat", 0.0, 0.36)
     _cl(st, "balance", -0.35, 0.35)
 

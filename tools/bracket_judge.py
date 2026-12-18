@@ -112,65 +112,74 @@ def make_initial_bracket(
     is_arch = any(k in blob for k in ("architecture", "skyscraper", "tower", "vessel", "building", "cityscape"))
 
     if is_night_specular:
-        # Variant B: Specular-Protected & Shadow-Clean (tames bare bulbs & headlights)
+        # Variant B: Tight-Optics Specular-Safe & Clean Shadows (shrinks headlight/bulb bloom radius + lifts darks)
         patches_b = {
-            "tone.highlight_rolloff": min(0.74, round(float(tn.get("highlight_rolloff", 0.35)) + 0.24, 3)),
-            "tone.highlights": max(-0.85, round(float(tn.get("highlights", -0.10)) - 0.32, 3)),
-            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.08)) + 0.10, 3),
-            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.30, 3),
-            "optics.halation_strength": round(float(op.get("halation_strength", 0.04)) * 0.45, 3),
-            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.55, 3),
+            "tone.highlight_rolloff": min(0.74, round(float(tn.get("highlight_rolloff", 0.35)) + 0.20, 3)),
+            "tone.highlights": max(-0.85, round(float(tn.get("highlights", -0.10)) - 0.35, 3)),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.08)) + 0.18, 3),
+            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.18, 3),
+            "optics.bloom_radius": round(float(op.get("bloom_radius", 26.0)) * 0.40, 2),
+            "optics.halation_strength": round(float(op.get("halation_strength", 0.04)) * 0.35, 3),
+            "optics.halation_threshold": 0.94,
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.50, 3),
         }
-        # Variant C: Cinematic Warm-vs-Cool Dusk Pop (deeper twilight + crisp amber/red glow)
+        # Variant C: Cinematic Warm-vs-Cool Dusk Pop (tight bloom + rich twilight shadows & taxi amber)
         patches_c = {
-            "tone.highlight_rolloff": min(0.70, round(float(tn.get("highlight_rolloff", 0.35)) + 0.18, 3)),
-            "tone.highlights": max(-0.75, round(float(tn.get("highlights", -0.10)) - 0.20, 3)),
-            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
-            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.15)) + 0.05, 3),
-            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.45, 3),
+            "tone.highlight_rolloff": min(0.70, round(float(tn.get("highlight_rolloff", 0.35)) + 0.15, 3)),
+            "tone.highlights": max(-0.75, round(float(tn.get("highlights", -0.10)) - 0.25, 3)),
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.06, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.08)) + 0.12, 3),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.15)) + 0.06, 3),
+            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.25, 3),
+            "optics.bloom_radius": round(float(op.get("bloom_radius", 26.0)) * 0.45, 2),
+            "optics.halation_threshold": 0.92,
             "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.05)) + 0.08, 3),
             "split_tone.shadow_hue": 205.0,
-            "split_tone.shadow_sat": max(0.08, round(float(st.get("shadow_sat", 0.05)) + 0.04, 3)),
+            "split_tone.shadow_sat": max(0.09, round(float(st.get("shadow_sat", 0.05)) + 0.05, 3)),
         }
     elif is_mist_water and not is_arch:
-        # Variant B: Daniel West-Lake Jade-Teal Mist & Deep Forest Greens
+        # Variant B: True Daniel West-Lake Celadon / Jade-Teal Mist & Deep Forest Greens (keeps sky airy!)
         patches_b = {
-            "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.02)) - 0.025, 4),
-            "split_tone.midtone_hue": 176.0,
-            "split_tone.midtone_sat": 0.09,
-            "split_tone.highlight_hue": 180.0,
-            "split_tone.highlight_sat": 0.14,
-            "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", -0.08)) - 0.05, 3),
-            "color.hsl.cyan.sat_scale": round(float((hsl.get("cyan") or {}).get("sat_scale", 1.15)) + 0.10, 3),
-            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.06, 3),
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.12, 3),
+            "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.025)) - 0.045, 4),
+            "split_tone.midtone_hue": 184.0,
+            "split_tone.midtone_sat": 0.22,
+            "split_tone.highlight_hue": 186.0,
+            "split_tone.highlight_sat": 0.12,
+            "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", -0.10)) - 0.06, 3),
+            "color.hsl.cyan.sat_scale": round(float((hsl.get("cyan") or {}).get("sat_scale", 1.18)) + 0.12, 3),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.07, 3),
         }
-        # Variant C: Crisp High-DR Atmospheric Separation (anchored darks + luminous sky/water)
+        # Variant C: Subtle Cool Jade & Crisp High-DR Atmospheric Separation
         patches_c = {
-            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.05)) + 0.18, 3),
-            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.08, 3),
-            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.08, 3),
-            "tone.highlight_rolloff": min(0.68, round(float(tn.get("highlight_rolloff", 0.38)) + 0.16, 3)),
-            "split_tone.highlight_hue": 182.0,
-            "split_tone.highlight_sat": 0.10,
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.10)) + 0.18, 3),
+            "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.025)) - 0.025, 4),
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.12, 3),
+            "split_tone.midtone_hue": 182.0,
+            "split_tone.midtone_sat": 0.14,
+            "split_tone.highlight_hue": 184.0,
+            "split_tone.highlight_sat": 0.09,
             "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.45, 3),
         }
     elif is_arch:
-        # Variant B: Shadow-Detail Recovery & Clean Luminous Fog (prevents crushed dark facades)
+        # Variant B: Real Post-AgX Shadow-Detail Recovery & Airy Luminous Fog (recovers dark glass mullions!)
         patches_b = {
             "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.05)) + 0.22, 3),
-            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.20, 3),
-            "tone.black_point": 0.008,
-            "tone.highlight_rolloff": min(0.68, round(float(tn.get("highlight_rolloff", 0.38)) + 0.14, 3)),
-            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.30, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.34, 3),
+            "tone.black_point": 0.006,
+            "tone.contrast": max(1.02, round(float(tn.get("contrast", 1.14)) - 0.04, 3)),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.25, 3),
         }
-        # Variant C: Crisp Editorial Slate & Micro-Contrast
+        # Variant C: Crisp Editorial Slate with Clean Shadow Lift & Micro-Contrast
         patches_c = {
-            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
-            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.12, 3),
-            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.07, 3),
-            "tone.highlights": round(float(tn.get("highlights", -0.08)) - 0.10, 3),
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.05)) + 0.14, 3),
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.05, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.24, 3),
+            "tone.black_point": 0.009,
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.08, 3),
             "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.10)) + 0.08, 3),
-            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.50, 3),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.45, 3),
         }
     else:
         # Variant B: Luminous & Airy (fixes dim/heavy/vignetted renders)

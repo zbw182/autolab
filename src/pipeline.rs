@@ -219,10 +219,12 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     let ref_peak = agx_tonemap([2.2, 2.2, 2.2], eff_contrast, hl_roll, 0.94)[0].clamp(0.78, 0.99);
     let wp_scale = (0.975 / ref_peak).clamp(1.0, 1.14);
 
-    let knee = (0.88 - hl_roll.clamp(0.0, 0.8) * 0.14).clamp(0.76, 0.90);
+    // High specular shoulder (0.93+): keeps clean skies & whites airy bright (245-252) while rolling off extreme peaks
+    let knee = (0.94 - hl_roll.clamp(0.0, 0.8) * 0.04).clamp(0.90, 0.95);
     let headroom = (1.0 - knee).max(0.05);
-    let toe_strength = (bp * 16.0).clamp(0.0, 0.65);
-    let toe_knee = (bp * 6.0).clamp(0.04, 0.22);
+    let toe_strength = (bp * 14.0).clamp(0.0, 0.55);
+    let toe_knee = (bp * 6.0).clamp(0.04, 0.20);
+    let post_sh = (look.tone.shadow_lift - 0.04).clamp(0.0, 0.85) * 0.20;
 
     let mut srgb = RgbBuffer::new(w, h);
     srgb.data
@@ -230,7 +232,7 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         .zip(work.data.par_chunks_exact(3))
         .for_each(|(dst, src)| {
             let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.94);
-            // Soft-knee specular highlight shoulder: preserves round sun orbs, bulbs & headlights
+            // High soft-knee specular shoulder: preserves airy bright skies & prevents flat clipping
             for ch in mapped.iter_mut() {
                 let v = (*ch * wp_scale).max(0.0);
                 *ch = if v <= knee {
@@ -246,6 +248,18 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
                     let x = *ch;
                     let t = (1.0 - (x / toe_knee).clamp(0.0, 1.0)).powi(2);
                     *ch = (x * (1.0 - toe_strength * t)).clamp(0.0, 1.0);
+                }
+            }
+            // Post-AgX shadow detail recovery: lifts dark backlit architecture (x in 0.02..0.35)
+            // while keeping pure black (x = 0) anchored and midtones (x >= 0.35) untouched.
+            if post_sh > 1e-4 {
+                for ch in mapped.iter_mut() {
+                    let x = *ch;
+                    if x > 0.0 && x < 0.35 {
+                        let w_sh = (x / 0.045).clamp(0.0, 1.0)
+                            * (1.0 - (x / 0.35).clamp(0.0, 1.0)).powi(2);
+                        *ch = (x + post_sh * w_sh).clamp(0.0, 1.0);
+                    }
                 }
             }
             dst[0] = mapped[0];
@@ -409,23 +423,23 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             .clamp(0.0, 1.0)
             .powf(1.5);
         let mid_w = (1.0 - sh_w - hl_w).clamp(0.0, 1.0);
-        // Smooth taper at pure black/white
-        let end_taper = (4.0 * l * (1.0 - l) + 0.12).clamp(0.0, 1.0);
+        // Smooth taper at pure black/white (keeps bright airy skies clean white while letting midtones take rich jade-teal)
+        let end_taper = (4.0 * l * (1.0 - l)).clamp(0.0, 1.0).powf(0.85);
 
         let mut da = 0.0f32;
         let mut db = 0.0f32;
         if st.shadow_sat > 1e-4 {
-            let amp = sh_w * skin_shield * st.shadow_sat * 0.14;
+            let amp = sh_w * skin_shield * st.shadow_sat * 0.16;
             da += sh_rad.cos() * amp;
             db += sh_rad.sin() * amp;
         }
         if st.midtone_sat > 1e-4 {
-            let amp = mid_w * skin_shield * st.midtone_sat * 0.11;
+            let amp = mid_w * skin_shield * st.midtone_sat * 0.24;
             da += mid_rad.cos() * amp;
             db += mid_rad.sin() * amp;
         }
         if st.highlight_sat > 1e-4 {
-            let amp = hl_w * st.highlight_sat * 0.12;
+            let amp = hl_w * st.highlight_sat * 0.18;
             da += hl_rad.cos() * amp;
             db += hl_rad.sin() * amp;
         }
