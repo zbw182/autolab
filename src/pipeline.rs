@@ -271,27 +271,19 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         }
     }
 
-    // 1. Adaptive white stretch: lifts veiled overcast/misty skies (p99 ~ 0.88..0.93) cleanly to ~0.976 (249/255),
-    //    damped on high-key golden-hour portraits (target_key > 0.215) so sunlit sand stays creamy peach.
-    let is_highkey_look = look.auto_exposure.target_key > 0.215;
-    let max_wg = if is_highkey_look { 1.05 } else { 1.13 };
+    // 1. Adaptive white stretch: lifts veiled overcast/misty skies (p99 ~ 0.88..0.93) cleanly to ~0.976 (249/255)
     let white_gain = if p99 > 0.68 && p99 < 0.972 && eff_contrast >= 0.98 {
-        (0.976 / p99).clamp(1.0, max_wg)
+        (0.976 / p99).clamp(1.0, 1.13)
     } else {
         1.0
     };
-    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~3/255)
-    //    on travel/night/editorial looks, while protecting dreamy pastel shadow floors on high-key golden-hour portraits!
+    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~3-8/255)
+    //    across ALL genres (landscapes, night street, AND rich golden-hour portraits), while leaving already-dark
+    //    backlit architecture (p01 <= target) completely uncrushed (floor = 0.0)!
     let black_floor = if bp > 0.0 && look.tone.matte_lift < 0.005 {
-        if is_highkey_look {
-            let target_p01 = 0.065;
-            let excess_veil = (p01 - target_p01).max(0.0);
-            (excess_veil * 0.35).min(0.020)
-        } else {
-            let target_p01 = (0.012 - bp * 0.45).clamp(0.003, 0.012);
-            let excess_veil = (p01 - target_p01).max(0.0);
-            (excess_veil * (bp * 64.0).clamp(0.0, 0.94)).min(0.068)
-        }
+        let target_p01 = (0.012 - bp * 0.45).clamp(0.003, 0.012);
+        let excess_veil = (p01 - target_p01).max(0.0);
+        (excess_veil * (bp * 64.0).clamp(0.0, 0.94)).min(0.068)
     } else {
         0.0
     };
