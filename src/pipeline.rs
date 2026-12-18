@@ -277,12 +277,12 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     } else {
         1.0
     };
-    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~4/255),
+    // 2. Adaptive black anchor: pulls veiled milky shadows (p01 > target) down to velvety ink-black (~3/255),
     //    while leaving already-dark scenes (p01 <= target) completely uncrushed (floor = 0.0)!
     let black_floor = if bp > 0.0 && look.tone.matte_lift < 0.005 {
-        let target_p01 = (0.016 - bp * 0.40).clamp(0.004, 0.016);
+        let target_p01 = (0.012 - bp * 0.45).clamp(0.003, 0.012);
         let excess_veil = (p01 - target_p01).max(0.0);
-        (excess_veil * (bp * 56.0).clamp(0.0, 0.90)).min(0.060)
+        (excess_veil * (bp * 64.0).clamp(0.0, 0.94)).min(0.068)
     } else {
         0.0
     };
@@ -293,8 +293,8 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             for ch in px.iter_mut() {
                 let mut x = *ch;
                 if black_floor > 1e-4 {
-                    // Smooth anchor: subtracts veil floor cleanly in shadows while tapering to 0 at highlights
-                    let veil_w = (1.0 - x).powf(1.4);
+                    // Smooth ink-toe anchor: pulls veiled shadows cleanly to black while tapering fast above midtones
+                    let veil_w = (1.0 - x).powf(1.8);
                     x = ((x - black_floor * veil_w) / denom).clamp(0.0, 1.0);
                 }
                 if white_gain > 1.001 {
@@ -368,19 +368,27 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     }
 
     if look.tone.micro_contrast.abs() > 1e-4 {
-        let sigma = ((w.max(h) as f32) / 140.0).max(4.0);
+        // 2-Scale Edge-Safe Structural Clarity (fine texture + broad sculptural 3D depth, zero edge haloing)
+        let sigma_fine = ((w.max(h) as f32) / 150.0).max(3.5);
+        let sigma_mid = ((w.max(h) as f32) / 34.0).max(14.0);
         let luma = srgb.luminance();
-        let blurred = gaussian_blur_plane(&luma, w, h, sigma);
-        let mc = look.tone.micro_contrast * 1.05;
+        let blur_fine = gaussian_blur_plane(&luma, w, h, sigma_fine);
+        let blur_mid = gaussian_blur_plane(&luma, w, h, sigma_mid);
+        let mc = look.tone.micro_contrast * 1.12;
         srgb.data
             .par_chunks_exact_mut(3)
             .enumerate()
             .for_each(|(i, px)| {
                 let y = luma[i];
-                let detail = y - blurred[i];
+                let d_fine = y - blur_fine[i];
+                let d_mid = y - blur_mid[i];
+                // Soft edge-preserving suppression prevents bright/dark halos around silhouettes & roofs
+                let d_fine_s = d_fine / (1.0 + d_fine.abs() * 3.5);
+                let d_mid_s = d_mid / (1.0 + d_mid.abs() * 4.5);
+                let detail = 0.60 * d_fine_s + 0.40 * d_mid_s;
                 let mid_mask = (4.0 * y * (1.0 - y)).clamp(0.0, 1.0);
                 let y_adj = (y + detail * mc * mid_mask).clamp(0.0, 1.0);
-                let sc = (y_adj / y.max(1e-4)).clamp(0.55, 1.75);
+                let sc = (y_adj / y.max(1e-4)).clamp(0.58, 1.70);
                 px[0] = (px[0] * sc).clamp(0.0, 1.0);
                 px[1] = (px[1] * sc).clamp(0.0, 1.0);
                 px[2] = (px[2] * sc).clamp(0.0, 1.0);
@@ -475,6 +483,10 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
         // Smooth taper at pure black/white (keeps bright airy skies clean white while letting midtones take rich jade-teal)
         let end_taper = (4.0 * l * (1.0 - l)).clamp(0.0, 1.0).powf(0.85);
 
+        // Neutral-boosted split-tone purity: low-chroma mist/water/fog gets 1.55x stronger celadon/filmic tint,
+        // while saturated hero accents (crimson maples, yellow parasols, red dresses, skin) stay 100% pure!
+        let neutral_boost = 1.0 + 0.55 * (1.0 - (c / 0.10).clamp(0.0, 1.0));
+
         let mut da = 0.0f32;
         let mut db = 0.0f32;
         if st.shadow_sat > 1e-4 {
@@ -483,12 +495,12 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             db += sh_rad.sin() * amp;
         }
         if st.midtone_sat > 1e-4 {
-            let amp = mid_w * skin_shield * st.midtone_sat * 0.24;
+            let amp = mid_w * skin_shield * neutral_boost * st.midtone_sat * 0.24;
             da += mid_rad.cos() * amp;
             db += mid_rad.sin() * amp;
         }
         if st.highlight_sat > 1e-4 {
-            let amp = hl_w * st.highlight_sat * 0.18;
+            let amp = hl_w * neutral_boost * st.highlight_sat * 0.18;
             da += hl_rad.cos() * amp;
             db += hl_rad.sin() * amp;
         }
