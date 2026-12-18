@@ -87,33 +87,110 @@ def build_bracket_sheet(
     return buf.getvalue()
 
 
-def make_initial_bracket(recipe_a: dict[str, Any], base_look: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Create 3 meaningfully distinct Round-1 variants from the initial synthesized recipe."""
+def make_initial_bracket(
+    recipe_a: dict[str, Any],
+    base_look: dict[str, Any],
+    analysis: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Create 3 scene-aware, defect-targeted Round-1 variants from the initial synthesized recipe."""
     ae = recipe_a.get("auto_exposure") or {}
     tn = recipe_a.get("tone") or {}
     op = recipe_a.get("optics") or {}
     co = recipe_a.get("color") or {}
     hsl = co.get("hsl") or {}
+    st = recipe_a.get("split_tone") or {}
 
-    # Variant B: Luminous & Airy (fixes dim/heavy/vignetted renders)
-    patches_b = {
-        "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.0)) + 0.25, 3),
-        "tone.highlights": round(float(tn.get("highlights", 0.0)) + 0.10, 3),
-        "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.1)) + 0.08, 3),
-        "optics.vignette_strength": round(float(op.get("vignette_strength", 0.1)) * 0.35, 3),
-        "color.hsl.orange.lum_shift": round(float((hsl.get("orange") or {}).get("lum_shift", 0.0)) + 0.04, 3),
-    }
+    blob = " ".join([
+        str((analysis or {}).get("genre", "")),
+        str((analysis or {}).get("lighting", "")),
+        str((analysis or {}).get("mood", "")),
+        str((analysis or {}).get("subject", "")),
+    ]).lower()
 
-    # Variant C: Punchy Channel-Separated (fixes flat low-DR renders)
-    patches_c = {
-        "tone.contrast": round(float(tn.get("contrast", 1.1)) + 0.09, 3),
-        "tone.black_point": round(float(tn.get("black_point", 0.008)) + 0.009, 4),
-        "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.1)) + 0.06, 3),
-        "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", 0.0)) - 0.05, 3),
-        "color.hsl.cyan.lum_shift": round(float((hsl.get("cyan") or {}).get("lum_shift", 0.0)) + 0.06, 3),
-        "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.0)) + 0.06, 3),
-        "optics.vignette_strength": round(float(op.get("vignette_strength", 0.1)) * 0.5, 3),
-    }
+    is_night_specular = any(k in blob for k in ("night", "dusk", "headlight", "neon", "bulb", "izakaya", "lantern", "streetlamp", "twilight"))
+    is_mist_water = any(k in blob for k in ("mist", "fog", "lake", "water", "rain", "coast", "bridge", "pavilion", "haze", "pond"))
+    is_arch = any(k in blob for k in ("architecture", "skyscraper", "tower", "vessel", "building", "cityscape"))
+
+    if is_night_specular:
+        # Variant B: Specular-Protected & Shadow-Clean (tames bare bulbs & headlights)
+        patches_b = {
+            "tone.highlight_rolloff": min(0.74, round(float(tn.get("highlight_rolloff", 0.35)) + 0.24, 3)),
+            "tone.highlights": max(-0.85, round(float(tn.get("highlights", -0.10)) - 0.32, 3)),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.08)) + 0.10, 3),
+            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.30, 3),
+            "optics.halation_strength": round(float(op.get("halation_strength", 0.04)) * 0.45, 3),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.55, 3),
+        }
+        # Variant C: Cinematic Warm-vs-Cool Dusk Pop (deeper twilight + crisp amber/red glow)
+        patches_c = {
+            "tone.highlight_rolloff": min(0.70, round(float(tn.get("highlight_rolloff", 0.35)) + 0.18, 3)),
+            "tone.highlights": max(-0.75, round(float(tn.get("highlights", -0.10)) - 0.20, 3)),
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.15)) + 0.05, 3),
+            "optics.bloom_strength": round(float(op.get("bloom_strength", 0.05)) * 0.45, 3),
+            "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.05)) + 0.08, 3),
+            "split_tone.shadow_hue": 205.0,
+            "split_tone.shadow_sat": max(0.08, round(float(st.get("shadow_sat", 0.05)) + 0.04, 3)),
+        }
+    elif is_mist_water and not is_arch:
+        # Variant B: Daniel West-Lake Jade-Teal Mist & Deep Forest Greens
+        patches_b = {
+            "white_balance.temp_shift": round(float((recipe_a.get("white_balance") or {}).get("temp_shift", -0.02)) - 0.025, 4),
+            "split_tone.midtone_hue": 176.0,
+            "split_tone.midtone_sat": 0.09,
+            "split_tone.highlight_hue": 180.0,
+            "split_tone.highlight_sat": 0.14,
+            "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", -0.08)) - 0.05, 3),
+            "color.hsl.cyan.sat_scale": round(float((hsl.get("cyan") or {}).get("sat_scale", 1.15)) + 0.10, 3),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.06, 3),
+        }
+        # Variant C: Crisp High-DR Atmospheric Separation (anchored darks + luminous sky/water)
+        patches_c = {
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.05)) + 0.18, 3),
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.08, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.08, 3),
+            "tone.highlight_rolloff": min(0.68, round(float(tn.get("highlight_rolloff", 0.38)) + 0.16, 3)),
+            "split_tone.highlight_hue": 182.0,
+            "split_tone.highlight_sat": 0.10,
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.45, 3),
+        }
+    elif is_arch:
+        # Variant B: Shadow-Detail Recovery & Clean Luminous Fog (prevents crushed dark facades)
+        patches_b = {
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.05)) + 0.22, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.20, 3),
+            "tone.black_point": 0.008,
+            "tone.highlight_rolloff": min(0.68, round(float(tn.get("highlight_rolloff", 0.38)) + 0.14, 3)),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.30, 3),
+        }
+        # Variant C: Crisp Editorial Slate & Micro-Contrast
+        patches_c = {
+            "tone.contrast": round(float(tn.get("contrast", 1.14)) + 0.07, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.06)) + 0.12, 3),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.16)) + 0.07, 3),
+            "tone.highlights": round(float(tn.get("highlights", -0.08)) - 0.10, 3),
+            "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.10)) + 0.08, 3),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.12)) * 0.50, 3),
+        }
+    else:
+        # Variant B: Luminous & Airy (fixes dim/heavy/vignetted renders)
+        patches_b = {
+            "auto_exposure.ev_bias": round(float(ae.get("ev_bias", 0.0)) + 0.25, 3),
+            "tone.highlights": round(float(tn.get("highlights", 0.0)) + 0.10, 3),
+            "tone.shadow_lift": round(float(tn.get("shadow_lift", 0.1)) + 0.08, 3),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.1)) * 0.35, 3),
+            "color.hsl.orange.lum_shift": round(float((hsl.get("orange") or {}).get("lum_shift", 0.0)) + 0.04, 3),
+        }
+        # Variant C: Punchy Channel-Separated (fixes flat low-DR renders)
+        patches_c = {
+            "tone.contrast": round(float(tn.get("contrast", 1.1)) + 0.09, 3),
+            "tone.black_point": round(float(tn.get("black_point", 0.008)) + 0.009, 4),
+            "tone.micro_contrast": round(float(tn.get("micro_contrast", 0.1)) + 0.06, 3),
+            "color.hsl.green.lum_shift": round(float((hsl.get("green") or {}).get("lum_shift", 0.0)) - 0.05, 3),
+            "color.hsl.cyan.lum_shift": round(float((hsl.get("cyan") or {}).get("lum_shift", 0.0)) + 0.06, 3),
+            "color.hsl.orange.sat_scale": round(float((hsl.get("orange") or {}).get("sat_scale", 1.0)) + 0.06, 3),
+            "optics.vignette_strength": round(float(op.get("vignette_strength", 0.1)) * 0.5, 3),
+        }
 
     return {
         "A": clamp_recipe(recipe_a, base_look),

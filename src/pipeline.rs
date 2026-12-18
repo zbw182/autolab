@@ -89,8 +89,10 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
             .zip(work.data.par_chunks_exact(3))
             .for_each(|(((hr, hg), hb), px)| {
                 let luma = 0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2];
-                let excess = (luma - thresh).max(0.0);
-                if excess > 0.0 {
+                let raw_excess = (luma - thresh).max(0.0);
+                if raw_excess > 0.0 {
+                    // Soft-cap extreme specular energy (headlights/bare bulbs) so bloom glows instead of blowing flat
+                    let excess = raw_excess / (1.0 + raw_excess * 0.85);
                     let k = excess / (luma + 1e-5);
                     *hr = px[0] * k;
                     *hg = px[1] * k;
@@ -217,20 +219,34 @@ pub fn process_image(linear: &RgbBuffer, look: &LookProfile, seed: u64) -> Pipel
     let ref_peak = agx_tonemap([2.2, 2.2, 2.2], eff_contrast, hl_roll, 0.94)[0].clamp(0.78, 0.99);
     let wp_scale = (0.975 / ref_peak).clamp(1.0, 1.14);
 
+    let knee = (0.88 - hl_roll.clamp(0.0, 0.8) * 0.14).clamp(0.76, 0.90);
+    let headroom = (1.0 - knee).max(0.05);
+    let toe_strength = (bp * 16.0).clamp(0.0, 0.65);
+    let toe_knee = (bp * 6.0).clamp(0.04, 0.22);
+
     let mut srgb = RgbBuffer::new(w, h);
     srgb.data
         .par_chunks_exact_mut(3)
         .zip(work.data.par_chunks_exact(3))
         .for_each(|(dst, src)| {
             let mut mapped = agx_tonemap([src[0], src[1], src[2]], eff_contrast, hl_roll, 0.94);
-            mapped[0] = (mapped[0] * wp_scale).clamp(0.0, 1.0);
-            mapped[1] = (mapped[1] * wp_scale).clamp(0.0, 1.0);
-            mapped[2] = (mapped[2] * wp_scale).clamp(0.0, 1.0);
+            // Soft-knee specular highlight shoulder: preserves round sun orbs, bulbs & headlights
+            for ch in mapped.iter_mut() {
+                let v = (*ch * wp_scale).max(0.0);
+                *ch = if v <= knee {
+                    v
+                } else {
+                    let over = v - knee;
+                    (knee + headroom * (over / (over + headroom))).clamp(0.0, 0.996)
+                };
+            }
+            // Smooth filmic toe curve: anchors deep blacks without erasing dark architectural detail
             if bp > 0.0 {
-                let denom = (1.0 - bp).max(1e-3);
-                mapped[0] = ((mapped[0] - bp) / denom).clamp(0.0, 1.0);
-                mapped[1] = ((mapped[1] - bp) / denom).clamp(0.0, 1.0);
-                mapped[2] = ((mapped[2] - bp) / denom).clamp(0.0, 1.0);
+                for ch in mapped.iter_mut() {
+                    let x = *ch;
+                    let t = (1.0 - (x / toe_knee).clamp(0.0, 1.0)).powi(2);
+                    *ch = (x * (1.0 - toe_strength * t)).clamp(0.0, 1.0);
+                }
             }
             dst[0] = mapped[0];
             dst[1] = mapped[1];

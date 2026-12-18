@@ -25,17 +25,17 @@ tone:
   shadow_lift: 0.06
   highlights: -0.08
   dehaze: 0.03
-  highlight_rolloff: 0.38
+  highlight_rolloff: 0.44
   black_point: 0.016
   matte_lift: 0.0
   micro_contrast: 0.18
 split_tone:
-  shadow_hue: 200.0
-  shadow_sat: 0.04
-  midtone_hue: 32.0
-  midtone_sat: 0.01
-  highlight_hue: 185.0
-  highlight_sat: 0.06
+  shadow_hue: 198.0
+  shadow_sat: 0.05
+  midtone_hue: 178.0
+  midtone_sat: 0.045
+  highlight_hue: 182.0
+  highlight_sat: 0.09
   balance: 0.05
 color:
   saturation: 1.02

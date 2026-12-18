@@ -98,8 +98,8 @@ def run_bracket_v6(
     """AutoLab v6: 2-Round Parallel 3-Variant Bracketing + Side-by-Side gemini-4-neon Judge."""
     rounds_log: list[dict] = []
 
-    # Round 1: Render A (baseline), B (luminous/airy), C (punchy channel-separated)
-    r1_recipes = make_initial_bracket(initial_recipe, base_look)
+    # Round 1: Render A (baseline) + B/C (scene-aware defect-targeted variants)
+    r1_recipes = make_initial_bracket(initial_recipe, base_look, analysis=analysis)
     t_r1 = time.time()
     r1_rendered = render_bracket_parallel(photo_path, r1_recipes, out_dir, "r1")
     r1_render_s = round(time.time() - t_r1, 2)
