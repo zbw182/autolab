@@ -114,6 +114,8 @@ def run_bracket_v6(
         analysis=analysis,
         round_num=1,
         model=model,
+        max_rounds=max_rounds,
+        target_score=target_score,
     )
     r1_judge_s = round(time.time() - t_j1, 2)
 
@@ -180,6 +182,8 @@ def run_bracket_v6(
             analysis=analysis,
             round_num=rnum,
             model=model,
+            max_rounds=max_rounds,
+            target_score=target_score,
         )
         rn_judge_s = round(time.time() - t_jn, 2)
 

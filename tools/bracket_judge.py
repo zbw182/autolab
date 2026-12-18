@@ -215,6 +215,8 @@ def judge_bracket(
     analysis: dict[str, Any],
     round_num: int,
     model: str = DEFAULT_MODEL,
+    max_rounds: int = 4,
+    target_score: float = 9.0,
 ) -> dict[str, Any]:
     """Compare 3 rendered variants side-by-side against REF using gemini-4-neon."""
     api_key = load_api_key()
@@ -238,7 +240,7 @@ def judge_bracket(
     taste = load_taste_rules()
     taste_blk = f"PHOTOGRAPHER TASTE RULES:\n{taste}\n\n" if taste else ""
     prompt = (
-        f"ROUND: {round_num} of 2\n"
+        f"ROUND: {round_num} of {max_rounds}\n"
         f"TOP-LEFT [REF]: {ref_label}\n"
         f"{taste_blk}"
         f"SCENE CONTEXT:\n{json.dumps(analysis.get('scene_context') or {}, indent=2)}\n\n"
@@ -246,8 +248,9 @@ def judge_bracket(
         f"KEY PARAMETERS FOR [A], [B], [C]:\n{json.dumps(compact_recipes, indent=2)}\n\n"
         "Inspect the 2x2 sheet ruthlessly, pick the best frame, score it honestly, and "
         + (
-            "provide 3 surgical Round-2 patch variants (R1, R2, R3) if score < 8.8."
-            if round_num == 1
+            f"provide 3 bold, surgical Round-{round_num + 1} patch variants (R1, R2, R3) if score < {target_score:.1f} "
+            f"to fix EVERY remaining flaw and push the grade to >= {target_score:.1f}/10."
+            if round_num < max_rounds
             else "return the final winning verdict (set next_variants to {})."
         )
     )
