@@ -334,12 +334,20 @@ pub fn save_image(
         std::fs::create_dir_all(parent)?;
     }
 
-    let mut rng = StdRng::seed_from_u64(42);
-    let mut bytes = vec![0u8; srgb.data.len()];
-    for (dst, &v) in bytes.iter_mut().zip(srgb.data.iter()) {
-        let dither: f32 = rng.gen_range(-0.5..0.5) / 255.0;
-        *dst = ((v + dither).clamp(0.0, 1.0) * 255.0).round() as u8;
-    }
+    // Rayon-parallel fast deterministic hash dither (replaces single-threaded ChaCha20 StdRng over 150M samples!)
+    let bytes: Vec<u8> = srgb
+        .data
+        .par_iter()
+        .enumerate()
+        .map(|(i, &v)| {
+            let mut x = (i as u64).wrapping_add(0x9E37_79B9_7F4A_7C15);
+            x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            let u = ((x ^ (x >> 31)) >> 40) as f32 * (1.0 / 16_777_216.0); // [0, 1)
+            let dither = (u - 0.5) / 255.0;
+            ((v + dither).clamp(0.0, 1.0) * 255.0).round() as u8
+        })
+        .collect();
 
     let mut im = RgbImage::from_raw(srgb.width as u32, srgb.height as u32, bytes)
         .ok_or_else(|| anyhow!("Failed to construct output RgbImage"))?;
@@ -357,8 +365,9 @@ pub fn save_image(
     let dims = (im.width(), im.height());
     match fmt.to_ascii_lowercase().as_str() {
         "jpg" | "jpeg" => {
-            let mut f = std::fs::File::create(output_path)?;
-            let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut f, quality);
+            let f = std::fs::File::create(output_path)?;
+            let mut bw = std::io::BufWriter::with_capacity(1 << 20, f);
+            let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut bw, quality);
             enc.encode_image(&DynamicImage::ImageRgb8(im))?;
         }
         "png" => {

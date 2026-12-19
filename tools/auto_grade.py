@@ -28,6 +28,7 @@ def render_with_yaml(
     out_dir: Path,
     half_size: bool = True,
     max_edge: int | None = 1600,
+    linear_cache: Path | None = None,
 ) -> Path:
     cmd = [
         "autolab",
@@ -42,6 +43,8 @@ def render_with_yaml(
         cmd.append("--half-size")
     if max_edge:
         cmd.extend(["--max-edge", str(max_edge)])
+    if linear_cache is not None:
+        cmd.extend(["--linear-cache", str(linear_cache)])
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
     if res.returncode != 0:
         raise RuntimeError(f"autolab process failed: {res.stderr.strip() or res.stdout.strip()}")
@@ -72,17 +75,27 @@ def render_bracket_parallel(
     """Render 3 bracket variants in parallel (half-size 1600px, ~10-12s total)."""
     stem = photo_path.stem
 
+    cache_path = out_dir / f"{stem}_1600.lin"
+    items = list(variants.items())
+
     def _one(item: tuple[str, dict]) -> tuple[str, Path, dict]:
         tag, rec = item
         rec_copy = json.loads(json.dumps(rec))
         rec_copy["name"] = f"{prefix}_{tag}"
         yp = out_dir / f"{stem}_{prefix}_{tag}.yaml"
         yp.write_text(dump_yaml(rec_copy) + "\n", encoding="utf-8")
-        jpg = render_with_yaml(photo_path, yp, out_dir, half_size=True, max_edge=1600)
+        jpg = render_with_yaml(photo_path, yp, out_dir, half_size=True, max_edge=1600, linear_cache=cache_path)
         return tag, jpg, rec_copy
 
+    # First render populates the 1600px linear cache once; all subsequent parallel renders read it in ~3ms!
+    if not cache_path.exists() and items:
+        first = _one(items[0])
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            rest = list(ex.map(_one, items[1:]))
+        return [first] + rest
+
     with ThreadPoolExecutor(max_workers=3) as ex:
-        res = list(ex.map(_one, variants.items()))
+        res = list(ex.map(_one, items))
     return res
 
 

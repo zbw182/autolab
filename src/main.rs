@@ -13,7 +13,7 @@ mod xmp;
 use anyhow::{bail, Result};
 use clap::{Parser, Subcommand};
 use config::{list_builtin_looks, load_look, LookOverrides, LookProfile};
-use image_buf::linear_to_srgb_buf;
+use image_buf::{linear_to_srgb_buf, RgbBuffer};
 use io_raw::{is_supported_path, load_image, load_preview_linear, save_image};
 use kitty::{
     clear_via_rawcat, display_image_via_rawcat, make_comparison_image, make_grid_2x2,
@@ -129,6 +129,8 @@ enum Commands {
         max_edge: Option<u32>,
         #[arg(long)]
         half_size: bool,
+        #[arg(long)]
+        linear_cache: Option<PathBuf>,
         #[arg(long)]
         workers: Option<usize>,
         #[arg(long)]
@@ -271,6 +273,40 @@ fn collect_inputs(inputs: &[PathBuf], recursive: bool) -> Vec<PathBuf> {
     files
 }
 
+fn read_linear_cache(path: &Path) -> Option<RgbBuffer> {
+    let bytes = std::fs::read(path).ok()?;
+    if bytes.len() < 8 {
+        return None;
+    }
+    let w = u32::from_le_bytes(bytes[0..4].try_into().ok()?) as usize;
+    let h = u32::from_le_bytes(bytes[4..8].try_into().ok()?) as usize;
+    let expected = 8usize.checked_add(w.checked_mul(h)?.checked_mul(12)?)?;
+    if bytes.len() != expected || w == 0 || h == 0 {
+        return None;
+    }
+    let mut data = Vec::with_capacity(w * h * 3);
+    for chunk in bytes[8..].chunks_exact(4) {
+        data.push(f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]));
+    }
+    Some(RgbBuffer::from_vec(w, h, data))
+}
+
+fn write_linear_cache(path: &Path, buf: &RgbBuffer) {
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let mut bytes = Vec::with_capacity(8 + buf.data.len() * 4);
+    bytes.extend_from_slice(&(buf.width as u32).to_le_bytes());
+    bytes.extend_from_slice(&(buf.height as u32).to_le_bytes());
+    for &v in &buf.data {
+        bytes.extend_from_slice(&v.to_le_bytes());
+    }
+    let tmp = path.with_extension(format!("lin.tmp.{}", std::process::id()));
+    if std::fs::write(&tmp, &bytes).is_ok() {
+        let _ = std::fs::rename(&tmp, path);
+    }
+}
+
 fn process_single(
     src_path: &Path,
     out_dir: &Path,
@@ -281,11 +317,42 @@ fn process_single(
     half_size: bool,
     min_sharpness: Option<f32>,
     write_sidecar: bool,
+    linear_cache: Option<&Path>,
 ) -> Result<ProcessRecord> {
     let t0 = Instant::now();
-    let loaded = load_image(src_path, half_size)?;
-    let seed = hash_seed(&loaded.metadata.filename);
-    let result = process_image(&loaded.linear_rgb, look, seed);
+    let (linear_rgb, is_raw, metadata) = if let Some(buf) = linear_cache.and_then(read_linear_cache) {
+        let fname = src_path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("image")
+            .to_string();
+        let ext = src_path
+            .extension()
+            .and_then(|s| s.to_str())
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        let meta = crate::io_raw::ImageMetadata {
+            filename: fname,
+            extension: ext,
+            make: None,
+            model: None,
+            decoded_shape: [buf.height, buf.width],
+        };
+        (buf, crate::io_raw::is_raw_path(src_path), meta)
+    } else {
+        let loaded = load_image(src_path, half_size)?;
+        let buf = if let Some(me) = max_edge {
+            loaded.linear_rgb.downsample_to_max_edge(me as usize)
+        } else {
+            loaded.linear_rgb
+        };
+        if let Some(cp) = linear_cache {
+            write_linear_cache(cp, &buf);
+        }
+        (buf, loaded.is_raw, loaded.metadata)
+    };
+    let seed = hash_seed(&metadata.filename);
+    let result = process_image(&linear_rgb, look, seed);
     let elapsed_ms = (t0.elapsed().as_secs_f64() * 1000.0 * 10.0).round() / 10.0;
 
     if let Some(min_sh) = min_sharpness {
@@ -293,10 +360,10 @@ fn process_single(
             return Ok(ProcessRecord {
                 source: src_path.display().to_string(),
                 look: look.name.clone(),
-                is_raw: loaded.is_raw,
+                is_raw,
                 elapsed_ms,
                 analysis: result.analysis,
-                metadata: loaded.metadata,
+                metadata,
                 status: "skipped_blurry".to_string(),
                 output: None,
                 output_size: None,
@@ -320,10 +387,10 @@ fn process_single(
     let rec = ProcessRecord {
         source: src_path.display().to_string(),
         look: look.name.clone(),
-        is_raw: loaded.is_raw,
+        is_raw,
         elapsed_ms,
         analysis: result.analysis,
-        metadata: loaded.metadata,
+        metadata,
         status: "processed".to_string(),
         output: Some(out_path.display().to_string()),
         output_size: Some([ow, oh]),
@@ -389,6 +456,7 @@ fn main() -> Result<()> {
                 quality: 94,
                 max_edge: cli.max_edge,
                 half_size: false,
+                linear_cache: None,
                 workers: None,
                 min_sharpness: None,
                 sidecar: false,
@@ -474,7 +542,7 @@ fn main() -> Result<()> {
             let results: Vec<Result<ProcessRecord>> = selected
                 .par_iter()
                 .map(|f| {
-                    process_single(f, &output, &profile, "jpeg", 94, max_edge, false, None, false)
+                    process_single(f, &output, &profile, "jpeg", 94, max_edge, false, None, false, None)
                 })
                 .collect();
             for r in results {
@@ -586,6 +654,7 @@ fn main() -> Result<()> {
             quality,
             max_edge,
             half_size,
+            linear_cache,
             workers,
             min_sharpness,
             sidecar,
@@ -639,6 +708,7 @@ fn main() -> Result<()> {
                         half_size,
                         min_sharpness,
                         sidecar,
+                        linear_cache.as_deref(),
                     )
                 })
                 .collect();
@@ -813,7 +883,7 @@ fn main() -> Result<()> {
             for (name, _) in list_builtin_looks() {
                 let prof = load_look(&name, &LookOverrides::default())?;
                 let rec = process_single(
-                    &src, &output, &prof, "jpeg", 94, None, false, None, true,
+                    &src, &output, &prof, "jpeg", 94, None, false, None, true, None,
                 )?;
                 println!(
                     "  -> {:<12} | regime={} | ev={:+.2} | {:.0}ms | {}",
