@@ -1,0 +1,92 @@
+name: "final"
+description: "Tailored Kohki Brisker architectural grade for foggy worm's-eye NYC skyscrapers: anchored charcoal mullions, crisp steel-blue glass micro-contrast, and luminous silver-slate morning mist."
+auto_exposure:
+  enabled: true
+  target_key: 0.15
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 0.8
+  max_ev_cut: -1.5
+  highlight_protect: 0.94
+  ev_bias: 0.05
+white_balance:
+  auto_correct_strength: 0.1
+  temp_shift: -0.04
+  tint_shift: -0.01
+calibration:
+  red_hue: 10.0
+  red_sat: 10.0
+  green_hue: 10.0
+  green_sat: -10.0
+  blue_hue: 0.0
+  blue_sat: 0.0
+tone:
+  contrast: 1.2
+  shadow_lift: 0.24
+  highlight_rolloff: 0.4
+  black_point: 0.006
+  matte_lift: 0.003
+  micro_contrast: 0.16
+  highlights: 0.08
+  dehaze: 0.14
+curves:
+  red: [[0.0, 0.0], [37.0, 7.0], [55.0, 24.0], [107.0, 113.0], [171.0, 205.0], [255.0, 255.0]]
+  green: [[0.0, 0.0], [37.0, 8.0], [54.0, 24.0], [105.0, 114.0], [169.0, 205.0], [255.0, 251.0]]
+  blue: [[0.0, 0.0], [50.0, 30.0], [103.0, 117.0], [172.0, 202.0], [255.0, 244.0]]
+split_tone:
+  shadow_hue: 216.0
+  shadow_sat: 0.09
+  midtone_hue: 212.0
+  midtone_sat: 0.02
+  highlight_hue: 222.0
+  highlight_sat: 0.06
+  balance: -0.05
+color:
+  saturation: 0.9
+  vibrance: 0.02
+  color_density: 0.24
+  skin_protect: 0.0
+  hsl:
+    blue:
+      hue_shift: -6.0
+      sat_scale: 0.82
+      lum_shift: -0.06
+    cyan:
+      hue_shift: -4.0
+      sat_scale: 0.85
+      lum_shift: -0.05
+    green:
+      hue_shift: 6.0
+      sat_scale: 0.68
+      lum_shift: 0.0
+    orange:
+      hue_shift: -4.0
+      sat_scale: 0.85
+      lum_shift: 0.02
+    red:
+      hue_shift: 8.0
+      sat_scale: 0.8
+      lum_shift: -0.04
+    yellow:
+      hue_shift: 4.0
+      sat_scale: 0.72
+      lum_shift: 0.02
+optics:
+  halation_strength: 0.02
+  halation_threshold: 0.85
+  halation_radius: 12.0
+  bloom_strength: 0.08
+  bloom_radius: 22.0
+  grain_amount: 0.012
+  grain_size: 1.25
+  vignette_strength: 0.0
+  output_sharpen: 0.16
+local:
+  sky_ev: -0.08
+  sky_temp: -0.04
+  sky_end_y: 0.35
+  subject_cx: 0.5
+  subject_cy: 0.5
+  subject_radius: 0.35
+  subject_ev: 0.0
+  subject_warmth: 0.0

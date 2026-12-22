@@ -1,0 +1,141 @@
+name: brisker_2
+description: Imported from Lightroom XMP preset (Brisker II.xmp).
+auto_exposure:
+  enabled: true
+  target_key: 0.165
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 2.5
+  max_ev_cut: -2.0
+  highlight_protect: 0.9
+  ev_bias: 0.0
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.0
+  tint_shift: 0.0
+calibration:
+  red_hue: 10.0
+  red_sat: 10.0
+  green_hue: 10.0
+  green_sat: -10.0
+  blue_hue: 0.0
+  blue_sat: 0.0
+tone:
+  contrast: 1.0
+  shadow_lift: 0.1505
+  highlights: 0.0
+  dehaze: 0.0
+  highlight_rolloff: 0.507
+  black_point: 0.0
+  matte_lift: 0.0
+  micro_contrast: -0.060000002
+curves:
+  master:
+  - - 0.0
+    - 0.0
+  - - 33.0
+    - 31.0
+  - - 93.0
+    - 95.0
+  - - 129.0
+    - 138.0
+  - - 164.0
+    - 179.0
+  - - 199.0
+    - 215.0
+  - - 255.0
+    - 255.0
+  red:
+  - - 0.0
+    - 0.0
+  - - 37.0
+    - 7.0
+  - - 55.0
+    - 24.0
+  - - 107.0
+    - 113.0
+  - - 171.0
+    - 205.0
+  - - 255.0
+    - 255.0
+  green:
+  - - 0.0
+    - 0.0
+  - - 37.0
+    - 8.0
+  - - 54.0
+    - 24.0
+  - - 105.0
+    - 114.0
+  - - 169.0
+    - 205.0
+  - - 255.0
+    - 251.0
+  blue:
+  - - 0.0
+    - 0.0
+  - - 50.0
+    - 30.0
+  - - 103.0
+    - 117.0
+  - - 172.0
+    - 202.0
+  - - 255.0
+    - 244.0
+split_tone:
+  shadow_hue: 33.0
+  shadow_sat: 0.26
+  midtone_hue: 219.0
+  midtone_sat: 0.11
+  highlight_hue: 220.0
+  highlight_sat: 0.1
+  balance: 0.0
+color:
+  saturation: 1.03
+  vibrance: 0.040000003
+  color_density: 0.18
+  skin_protect: 0.72
+  hsl:
+    blue:
+      hue_shift: -10.8
+      sat_scale: 0.43
+      lum_shift: -0.066
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: -0.033
+    green:
+      hue_shift: 7.7
+      sat_scale: 0.86
+      lum_shift: 0.024
+    orange:
+      hue_shift: -3.5
+      sat_scale: 1.16
+      lum_shift: -0.004
+    red:
+      hue_shift: 16.1
+      sat_scale: 0.93
+      lum_shift: -0.022
+    yellow:
+      hue_shift: 6.3
+      sat_scale: 0.48
+      lum_shift: 0.046
+optics:
+  halation_strength: 0.120000005
+  halation_threshold: 0.78
+  halation_radius: 14.0
+  bloom_strength: 0.099999994
+  bloom_radius: 28.0
+  grain_amount: 0.01375
+  grain_size: 1.4200001
+  vignette_strength: 0.14
+  output_sharpen: 0.12
+local:
+  sky_ev: 0.0
+  sky_temp: 0.0
+  sky_end_y: 0.42
+  subject_cx: 0.5
+  subject_cy: 0.52
+  subject_radius: 0.28
+  subject_ev: 0.0
+  subject_warmth: 0.0

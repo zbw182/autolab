@@ -1,0 +1,77 @@
+name: golden_hour
+description: "Clean Portra 400 golden-hour portrait look (luminous rosy skin, crisp whites, true lavender/blue contrast, anchored hair/eye blacks, subtle specular-only rim glow)."
+auto_exposure:
+  enabled: true
+  target_key: 0.21
+  ev_bias: 0.25
+  highlight_protect: 0.85
+white_balance:
+  auto_correct_strength: 0.0
+  temp_shift: 0.04
+  tint_shift: 0.02
+tone:
+  contrast: 1.12
+  shadow_lift: 0.24
+  highlights: -0.35
+  dehaze: 0.04
+  highlight_rolloff: 0.48
+  black_point: 0.008
+  matte_lift: 0.0
+  micro_contrast: 0.08
+split_tone:
+  shadow_hue: 30.0
+  shadow_sat: 0.03
+  midtone_hue: 36.0
+  midtone_sat: 0.0
+  highlight_hue: 40.0
+  highlight_sat: 0.06
+  balance: 0.10
+color:
+  saturation: 1.08
+  vibrance: 0.14
+  color_density: 0.18
+  skin_protect: 0.86
+  hsl:
+    red:
+      hue_shift: 1.0
+      sat_scale: 1.04
+      lum_shift: 0.02
+    orange:
+      hue_shift: -1.0
+      sat_scale: 0.96
+      lum_shift: 0.05
+    yellow:
+      hue_shift: -3.0
+      sat_scale: 1.06
+      lum_shift: 0.03
+    green:
+      hue_shift: -5.0
+      sat_scale: 1.00
+      lum_shift: 0.02
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 1.04
+      lum_shift: 0.02
+    blue:
+      hue_shift: -2.0
+      sat_scale: 1.04
+      lum_shift: 0.02
+optics:
+  halation_strength: 0.05
+  halation_threshold: 0.84
+  halation_radius: 14.0
+  bloom_strength: 0.03
+  bloom_radius: 22.0
+  grain_amount: 0.007
+  grain_size: 1.0
+  vignette_strength: 0.04
+  output_sharpen: 0.10
+local:
+  sky_ev: 0.0
+  sky_temp: 0.04
+  sky_end_y: 0.35
+  subject_cx: 0.5
+  subject_cy: 0.48
+  subject_radius: 0.28
+  subject_ev: 0.15
+  subject_warmth: 0.02

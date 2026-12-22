@@ -1,0 +1,84 @@
+name: "final"
+description: "Tailored golden-hour coastal twilight portrait look: warm peach-gold skin and sunlit sandstone cliffs balanced against cool slate-aqua ocean waves, airy pastel twilight sky, cleanly anchored shadows, and subtle filmic halation."
+auto_exposure:
+  enabled: true
+  target_key: 0.19
+  ev_bias: -0.08
+  highlight_protect: 0.88
+white_balance:
+  auto_correct_strength: 0.0
+  temp_shift: 0.06
+  tint_shift: 0.015
+calibration:
+  red_hue: 10.0
+  red_sat: 8.0
+  green_hue: 12.0
+  green_sat: 6.0
+  blue_hue: -42.0
+  blue_sat: 20.0
+tone:
+  contrast: 1.26
+  shadow_lift: 0.0
+  highlights: -0.04
+  dehaze: 0.1
+  highlight_rolloff: 0.44
+  black_point: 0.036
+  matte_lift: 0.0
+  micro_contrast: 0.16
+split_tone:
+  shadow_hue: 30.0
+  shadow_sat: 0.05
+  midtone_hue: 36.0
+  midtone_sat: 0.02
+  highlight_hue: 44.0
+  highlight_sat: 0.12
+  balance: 0.1
+color:
+  saturation: 1.02
+  vibrance: 0.14
+  color_density: 0.16
+  skin_protect: 0.85
+  hsl:
+    red:
+      hue_shift: 4.0
+      sat_scale: 1.02
+      lum_shift: 0.02
+    orange:
+      hue_shift: -1.0
+      sat_scale: 1.04
+      lum_shift: 0.08
+    yellow:
+      hue_shift: -10.0
+      sat_scale: 1.12
+      lum_shift: 0.05
+    green:
+      hue_shift: -14.0
+      sat_scale: 0.82
+      lum_shift: -0.11
+    cyan:
+      hue_shift: -8.0
+      sat_scale: 1.08
+      lum_shift: 0.1
+    blue:
+      hue_shift: -22.0
+      sat_scale: 0.94
+      lum_shift: 0.08
+optics:
+  halation_strength: 0.13
+  halation_threshold: 0.78
+  halation_radius: 16.0
+  bloom_strength: 0.12
+  bloom_radius: 28.0
+  grain_amount: 0.008
+  grain_size: 1.0
+  vignette_strength: 0.0
+  output_sharpen: 0.15
+local:
+  sky_ev: -0.05
+  sky_temp: -0.02
+  sky_end_y: 0.36
+  subject_cx: 0.44
+  subject_cy: 0.47
+  subject_radius: 0.3
+  subject_ev: 0.18
+  subject_warmth: 0.04

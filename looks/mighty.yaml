@@ -1,0 +1,77 @@
+name: mighty
+description: >
+  Busan 35mm cinematic film portrait look inspired by @mightyworks_
+  (MW01 Temple Dusk / MW02 Lantern Glow). Teal shadows paired with warm amber
+  highlights, rich warm reds, protected skin tones, lifted matte blacks, and film grain.
+
+auto_exposure:
+  enabled: true
+  target_key: 0.17
+  night_target_key: 0.055
+  highkey_target_key: 0.21
+  highlight_protect: 0.88
+  ev_bias: 0.0
+
+white_balance:
+  auto_correct_strength: 0.22
+  temp_shift: 0.08
+  tint_shift: 0.02
+
+tone:
+  contrast: 1.04
+  shadow_lift: 0.08
+  highlight_rolloff: 0.42
+  black_point: 0.0
+  matte_lift: 0.026
+  micro_contrast: 0.04
+
+split_tone:
+  shadow_hue: 192.0
+  shadow_sat: 0.14
+  midtone_hue: 34.0
+  midtone_sat: 0.03
+  highlight_hue: 40.0
+  highlight_sat: 0.12
+  balance: 0.04
+
+color:
+  saturation: 0.96
+  vibrance: 0.06
+  color_density: 0.24
+  skin_protect: 0.88
+  hsl:
+    red:
+      hue_shift: 4.0
+      sat_scale: 1.05
+      lum_shift: -0.04
+    orange:
+      hue_shift: 2.0
+      sat_scale: 0.98
+      lum_shift: 0.03
+    yellow:
+      hue_shift: -8.0
+      sat_scale: 0.85
+      lum_shift: 0.0
+    green:
+      hue_shift: -12.0
+      sat_scale: 0.70
+      lum_shift: -0.05
+    cyan:
+      hue_shift: -6.0
+      sat_scale: 0.92
+      lum_shift: -0.03
+    blue:
+      hue_shift: -8.0
+      sat_scale: 0.88
+      lum_shift: -0.05
+
+optics:
+  halation_strength: 0.18
+  halation_threshold: 0.78
+  halation_radius: 14.0
+  bloom_strength: 0.14
+  bloom_radius: 30.0
+  grain_amount: 0.024
+  grain_size: 1.25
+  vignette_strength: 0.18
+  output_sharpen: 0.08

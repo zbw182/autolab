@@ -1,0 +1,77 @@
+name: halsbana
+description: >
+  Wong Kar Wai / Chungking Express 35mm cinema portrait aesthetic inspired by
+  Korean film photographer @snap_halsbana. Nostalgic emerald-cyan shadows, warm
+  tungsten/amber highlights, creamy protected skin tones, film halation, and organic grain.
+
+auto_exposure:
+  enabled: true
+  target_key: 0.165
+  night_target_key: 0.050
+  highkey_target_key: 0.21
+  highlight_protect: 0.90
+  ev_bias: 0.0
+
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.05
+  tint_shift: -0.04
+
+tone:
+  contrast: 1.06
+  shadow_lift: 0.06
+  highlight_rolloff: 0.45
+  black_point: 0.0
+  matte_lift: 0.024
+  micro_contrast: 0.03
+
+split_tone:
+  shadow_hue: 162.0
+  shadow_sat: 0.15
+  midtone_hue: 155.0
+  midtone_sat: 0.02
+  highlight_hue: 38.0
+  highlight_sat: 0.13
+  balance: 0.02
+
+color:
+  saturation: 0.98
+  vibrance: 0.06
+  color_density: 0.26
+  skin_protect: 0.85
+  hsl:
+    red:
+      hue_shift: 3.0
+      sat_scale: 1.08
+      lum_shift: -0.04
+    orange:
+      hue_shift: 2.0
+      sat_scale: 1.00
+      lum_shift: 0.02
+    yellow:
+      hue_shift: -6.0
+      sat_scale: 0.94
+      lum_shift: 0.0
+    green:
+      hue_shift: 8.0
+      sat_scale: 0.92
+      lum_shift: -0.04
+    cyan:
+      hue_shift: -10.0
+      sat_scale: 1.04
+      lum_shift: -0.03
+    blue:
+      hue_shift: -12.0
+      sat_scale: 0.88
+      lum_shift: -0.05
+
+optics:
+  halation_strength: 0.26
+  halation_threshold: 0.72
+  halation_radius: 16.0
+  bloom_strength: 0.15
+  bloom_radius: 30.0
+  grain_amount: 0.028
+  grain_size: 1.25
+  vignette_strength: 0.20
+  output_sharpen: 0.08

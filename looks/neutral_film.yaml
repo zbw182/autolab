@@ -1,0 +1,76 @@
+name: neutral_film
+description: >
+  Colorimetrically faithful AgX filmic baseline (Portra-inspired neutrality)
+  for clean zero-touch Sony ARW development and ground-truth reference.
+
+auto_exposure:
+  enabled: true
+  target_key: 0.175
+  night_target_key: 0.055
+  highkey_target_key: 0.22
+  highlight_protect: 0.90
+  ev_bias: 0.0
+
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.0
+  tint_shift: 0.0
+
+tone:
+  contrast: 1.02
+  shadow_lift: 0.03
+  highlight_rolloff: 0.25
+  black_point: 0.0
+  matte_lift: 0.008
+  micro_contrast: 0.06
+
+split_tone:
+  shadow_hue: 205.0
+  shadow_sat: 0.0
+  midtone_hue: 35.0
+  midtone_sat: 0.0
+  highlight_hue: 40.0
+  highlight_sat: 0.0
+  balance: 0.0
+
+color:
+  saturation: 1.00
+  vibrance: 0.03
+  color_density: 0.10
+  skin_protect: 0.80
+  hsl:
+    red:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    orange:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    yellow:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    green:
+      hue_shift: 0.0
+      sat_scale: 0.96
+      lum_shift: 0.0
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    blue:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+
+optics:
+  halation_strength: 0.0
+  halation_threshold: 0.85
+  halation_radius: 12.0
+  bloom_strength: 0.0
+  bloom_radius: 24.0
+  grain_amount: 0.010
+  grain_size: 1.10
+  vignette_strength: 0.08
+  output_sharpen: 0.12

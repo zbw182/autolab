@@ -1,0 +1,139 @@
+name: ks_classic_2
+description: Imported from Lightroom XMP preset (KS Classic II.xmp).
+auto_exposure:
+  enabled: true
+  target_key: 0.165
+  night_target_key: 0.05
+  highkey_target_key: 0.23
+  max_ev_boost: 2.5
+  max_ev_cut: -2.0
+  highlight_protect: 0.9
+  ev_bias: 0.0
+white_balance:
+  auto_correct_strength: 0.15
+  temp_shift: 0.0
+  tint_shift: 0.0
+calibration:
+  red_hue: 0.0
+  red_sat: 0.0
+  green_hue: 0.0
+  green_sat: 0.0
+  blue_hue: 0.0
+  blue_sat: 0.0
+tone:
+  contrast: 0.85
+  shadow_lift: 0.1225
+  highlights: 0.0
+  dehaze: 0.0
+  highlight_rolloff: 0.4225
+  black_point: 0.009000001
+  matte_lift: 0.0
+  micro_contrast: -0.060000002
+curves:
+  master:
+  - - 0.0
+    - 21.0
+  - - 63.0
+    - 64.0
+  - - 130.0
+    - 134.0
+  - - 191.0
+    - 210.0
+  - - 255.0
+    - 255.0
+  red:
+  - - 0.0
+    - 0.0
+  - - 39.0
+    - 9.0
+  - - 89.0
+    - 60.0
+  - - 127.0
+    - 120.0
+  - - 197.0
+    - 206.0
+  - - 255.0
+    - 255.0
+  green:
+  - - 0.0
+    - 0.0
+  - - 39.0
+    - 11.0
+  - - 91.0
+    - 63.0
+  - - 130.0
+    - 121.0
+  - - 198.0
+    - 205.0
+  - - 255.0
+    - 255.0
+  blue:
+  - - 0.0
+    - 0.0
+  - - 40.0
+    - 13.0
+  - - 88.0
+    - 63.0
+  - - 128.0
+    - 120.0
+  - - 197.0
+    - 206.0
+  - - 255.0
+    - 255.0
+split_tone:
+  shadow_hue: 215.0
+  shadow_sat: 0.06
+  midtone_hue: 139.0
+  midtone_sat: 0.02
+  highlight_hue: 215.0
+  highlight_sat: 0.12
+  balance: 0.0
+color:
+  saturation: 1.018
+  vibrance: 0.008
+  color_density: 0.18
+  skin_protect: 0.72
+  hsl:
+    blue:
+      hue_shift: 1.8
+      sat_scale: 0.77
+      lum_shift: 0.0
+    cyan:
+      hue_shift: 0.0
+      sat_scale: 0.66
+      lum_shift: -0.084
+    green:
+      hue_shift: -1.8
+      sat_scale: 0.38
+      lum_shift: -0.141
+    orange:
+      hue_shift: 0.0
+      sat_scale: 0.96
+      lum_shift: 0.055
+    red:
+      hue_shift: 0.0
+      sat_scale: 1.0
+      lum_shift: 0.0
+    yellow:
+      hue_shift: 1.8
+      sat_scale: 1.0
+      lum_shift: 0.0
+optics:
+  halation_strength: 0.120000005
+  halation_threshold: 0.78
+  halation_radius: 14.0
+  bloom_strength: 0.099999994
+  bloom_radius: 28.0
+  grain_amount: 0.0275
+  grain_size: 1.36
+  vignette_strength: 0.14
+  output_sharpen: 0.12
+local:
+  sky_ev: 0.0
+  sky_temp: 0.0
+  sky_end_y: 0.42
+  subject_cx: 0.5
+  subject_cy: 0.52
+  subject_radius: 0.28
+  subject_ev: 0.0
+  subject_warmth: 0.0
